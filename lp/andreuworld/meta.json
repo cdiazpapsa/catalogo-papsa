@@ -1,9 +1,13 @@
 {
- "seating_latam_2026.pdf": {"titulo": "Seating — Sillería (págs. 1–531)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
- "seating_telas_1.pdf": {"titulo": "Seating — Telas y pieles, parte 1 (págs. 532–571)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
- "seating_telas_2.pdf": {"titulo": "Seating — Telas y pieles, parte 2 (págs. 572–611)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
+ "seating_sillas_1.pdf": {"titulo": "Seating — Sillería, parte 1 (págs. 1–265)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
+ "seating_sillas_2.pdf": {"titulo": "Seating — Sillería, parte 2 (págs. 266–531)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
+ "seating_telas_1.pdf": {"titulo": "Seating — Telas y pieles, parte 1 (págs. 532–551)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
+ "seating_telas_2.pdf": {"titulo": "Seating — Telas y pieles, parte 2 (págs. 552–571)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
+ "seating_telas_3.pdf": {"titulo": "Seating — Telas y pieles, parte 3 (págs. 572–611)", "vigencia": "Lista PVP Latam · act. 14-ago-2026", "tag": "Seating"},
  "tables_mesas_1.pdf": {"titulo": "Tables — Mesas, parte 1 (págs. 1–348)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Tables"},
- "tables_mesas_2.pdf": {"titulo": "Tables — Mesas, parte 2 (págs. 349–695)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Tables"},
+ "tables_mesas_2.pdf": {"titulo": "Tables — Mesas, parte 2 (págs. 349–520)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Tables"},
+ "tables_mesas_3.pdf": {"titulo": "Tables — Mesas, parte 3 (págs. 521–695)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Tables"},
  "tables_ocasionales_cafe.pdf": {"titulo": "Tables — Ocasionales y Café/Bar (págs. 696–1073)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Tables"},
- "outdoor_latam_2026.pdf": {"titulo": "Outdoor — Sillería, mesas y telas", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Outdoor"}
+ "outdoor_1.pdf": {"titulo": "Outdoor — parte 1 (págs. 1–165)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Outdoor"},
+ "outdoor_2.pdf": {"titulo": "Outdoor — parte 2 (págs. 166–329)", "vigencia": "Lista PVP Latam · act. 31-jul-2026", "tag": "Outdoor"}
 }
