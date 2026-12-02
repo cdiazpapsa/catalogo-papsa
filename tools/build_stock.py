@@ -44,6 +44,8 @@ def leer(path, grupo):
     for r in range(hdr + 1, ws.max_row + 1):
         g = lambda k: ws.cell(r, cols[k]) if k in cols else None
         q = g('qty')
+        if all(ws.cell(r, c).value in (None, '') for c in range(2, 9)):  # fila en blanco: termina la sección
+            cur = {'modelo': '', 'clave': '', 'desc': '', 'acab': ''}; continue
         if q is None or not isinstance(q.value, (int, float)):
             continue
         for k in ('modelo', 'clave', 'desc', 'acab'):
@@ -70,8 +72,8 @@ def agrupar(filas):
         k = (f['grupo'], f['modelo'], f['clave'], f['acab'], f['po'])
         it = items.setdefault(k, dict(grupo=f['grupo'], modelo=f['modelo'], clave=f['clave'], desc=f['desc'], acab=f['acab'], po=f['po'], bodega=0, transito=0, etas=[]))
         if f['transito']:
-            if f['qty'] > 0: it['transito'] += f['qty']
-            if f['eta'] and f['qty'] > 0: it['etas'].append(f['eta'])
+            it['transito'] += f['qty']
+            if f['eta']: it['etas'].append(f['eta'])
         else:
             it['bodega'] += f['qty']
     for it in items.values():
@@ -101,7 +103,7 @@ KITS = {'Zody I Std (Kits)': 'Zody I Std · kit'}  # modelo → nombre de la tar
 VARIOS = {'EPURE': 'ePure', 'CAJONERAS TAIWAN': 'Cajoneras Taiwán', 'CAJONERAS M SERIES': 'Cajoneras M Series', 'RECEPTACULOS': 'Receptáculos',
           'PORTAMONITORES': 'Portamonitores', 'BASES ABATIBLES': 'Bases abatibles', 'BASES ALTURA AJUSTABLE': 'Bases de altura ajustable',
           'VERTEBRAS NEGRAS': 'Vértebras negras', 'CLIPS': 'Clips'}  # sección del Excel de Varios → nombre publicado
-NOTAS = {'ePure': 'Aprox. 47 estaciones disponibles para armar'}  # dato de Compras; actualizar a mano
+EPURE_PATA, PATAS_POR_ESTACION = 'SYEPAL', 4  # estaciones ePure armables = patas SYEPAL en bodega ÷ 4
 MODELOS = ['Charles', 'James', 'Andy', 'Very', 'Zody Basic', 'Zody I Std (Kits)', 'Zody II', 'Bolton']
 
 def main(p_sil, p_var):
@@ -174,6 +176,7 @@ def pagina(c1, c2, items, img_for, imgs):
     head = re.sub(r'<body[^>]*>', '<body>', head)
     orden = {'disp': 0, 'poco': 1, 'trans': 2, 'agot': 3}
     grupos, side, n = {}, '', {'disp': 0, 'poco': 0, 'trans': 0, 'agot': 0}
+    EP_P = sum(x['bodega'] for x in items if x['clave'].upper() == EPURE_PATA); EP_N = EP_P // PATAS_POR_ESTACION
     for it in items: grupos.setdefault(it['grupo'], {}).setdefault(cap(it['modelo']), []).append(it)
     body = ''
     for g, mods in grupos.items():
@@ -183,17 +186,17 @@ def pagina(c1, c2, items, img_for, imgs):
         for mod, its in mods.items():
             import unicodedata
             mid = gid + '-' + re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', mod.lower()).encode('ascii', 'ignore').decode()).strip('-')
-            its.sort(key=lambda x: (x['clave'], orden[estado(x)[0]], x['po']))
+            # se respeta el orden del Excel
             tot = sum(x['bodega'] for x in its)
             unidad = 'sillas en bodega' if any(x.get('comps') for x in its) else 'pzas en bodega'
             side += f'<a class="nav-pill" href="#{mid}" style="--accent:#001D34">{H.escape(mod)}</a>\n'
-            nota = f'<div class="st-nota"><b>{H.escape(NOTAS[mod].split(" estaciones")[0].replace("Aprox. ", "≈ "))}</b> estaciones disponibles para armar</div>' if mod in NOTAS else ''
+            nota = f'<div class="st-nota"><b>{EP_N}</b> estaciones disponibles para armar <span>· {EP_P:,} patas {EPURE_PATA} ÷ {PATAS_POR_ESTACION}</span></div>' if mod == 'ePure' else ''
             body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} {unidad}</span></div>{nota}<div class="st-grid">\n'
             for it in its:
                 e, lab = estado(it); n[e] += 1
                 i = img_for(it['clave'], it['modelo'])
                 pic = f'<img data-i="{i}" alt="{H.escape(it["clave"])}" loading="lazy">' if i is not None else '<span class="st-ph">Sin imagen</span>'
-                tr = (f'<div class="st-tr">+{it["transito"]:,} en tránsito · llega {fecha(it["eta"])}</div>' if it['transito'] else '')
+                tr = (f'<div class="st-tr">{"+" if it["transito"] > 0 else ""}{it["transito"]:,} en tránsito · llega {fecha(it["eta"])}</div>' if it['transito'] else '')
                 body += (f'        <div class="st-card est-{e}" data-est="{e}"><div class="st-img">{pic}</div><div class="st-body">'
                          f'<span class="st-chip"><i></i>{lab}</span>'
                          + (f'<div class="st-clave">{H.escape(it["clave"])}</div>' if it.get('comps') else f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>')
@@ -204,7 +207,6 @@ def pagina(c1, c2, items, img_for, imgs):
                          f'<div class="st-qty"><b>{it["bodega"]:,}</b> {"sillas armables" if it.get("comps") else "pzas"} en bodega</div>{tr}</div></div>\n')
             body += '      </div></div>\n'
         body += '    </div>\n'
-    EP_N = ''.join(ch for ch in NOTAS.get('ePure', '') if ch.isdigit())
     tb = sum(x['bodega'] for x in items if x['grupo'] == 'Sillería'); tt = sum(x['transito'] for x in items if x['grupo'] == 'Sillería')
     vb = sum(x['bodega'] for x in items if x['grupo'] == 'Varios'); vt = sum(x['transito'] for x in items if x['grupo'] == 'Varios')
     corte = lambda c: f'<span class="st-corte" data-f="{c.isoformat()}"></span>{fecha(c.isoformat())}'
@@ -213,10 +215,10 @@ def pagina(c1, c2, items, img_for, imgs):
             f'<p class="st-cortes">Sillería al {corte(c1)} · Varios al {corte(c2)}</p></div>\n'
             f'    <div class="lt-resumen st-kpis"><a class="lt-card est-verde" href="#g-silleria"><b>{tb:,}</b><span>sillas en bodega</span></a>'
             f'<a class="lt-card st-k-tr" href="#g-silleria"><b>{tt:,}</b><span>sillas en tránsito</span></a>'
-            f'<a class="lt-card est-amarillo" href="#g-varios-epure"><b>≈ {EP_N}</b><span>estaciones ePure para armar</span></a>'
+            f'<a class="lt-card est-amarillo" href="#g-varios-epure"><b>{EP_N}</b><span>estaciones ePure para armar</span></a>'
             f'<a class="lt-card est-cot" href="#g-varios"><b>{vb:,}</b><span>piezas de Varios en bodega' + (f' · {vt:,} en tránsito' if vt else '') + '</span></a></div>\n'
             '    <div class="hub-filters"><div class="chips" id="f-est"><span class="chips-l">Mostrar</span>'
-            '<button class="chip on" data-v="exist">Con existencia o en tránsito</button><button class="chip" data-v="">Todo</button>'
+            '<button class="chip on" data-v="">Todo</button><button class="chip" data-v="exist">Con existencia o en tránsito</button>'
             '<button class="chip" data-v="disp">Disponible</button><button class="chip" data-v="poco">Pocas piezas</button>'
             '<button class="chip" data-v="trans">En tránsito</button><button class="chip" data-v="agot">Agotado</button></div></div>\n'
             '    <div class="search-wrap">\n      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n'
@@ -230,7 +232,7 @@ def pagina(c1, c2, items, img_for, imgs):
 (function(){
   const I = JSON.parse(document.getElementById('imgdata').textContent);
   document.querySelectorAll('img[data-i]').forEach(e => { e.src = I[+e.dataset.i]; });
-  let f = 'exist';
+  let f = '';
   function apply(){
     const q = document.getElementById('search').value.toLowerCase().trim(); let n = 0;
     document.querySelectorAll('.st-mod').forEach(m => {
