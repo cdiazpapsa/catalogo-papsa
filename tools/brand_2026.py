@@ -103,6 +103,7 @@ def run(fn):
                 return f'<a class="hbtn" href="acabados.html#g-{p}" onclick="event.stopPropagation()">Acabados</a>' if S[p][2] else ''
             return f'<a class="hbtn" href="{p + "-lp.html" if has_pdf(p) else "listas.html#" + p}" onclick="event.stopPropagation()">Lista de precios</a>'
         s = re.sub(r'<a class="hbtn[^"]*" href="([a-z]+)(-acabados|-lp)\.html"[^>]*>[^<]*</a>', hb, s)
+        s = re.sub(r'<div class="home-actions">(?:<a class="hbtn[^"]*"[^>]*>[^<]*</a>)*</div>', '', s)  # la tarjeta entera liga al catálogo
         s = re.sub(r'<a class="hbtn" href="(?:acabados\.html#g-[a-z]+|listas\.html#[a-z]+|[a-z]+-lp\.html)"[^>]*>[^<]*</a>', '', s)
     vjs = f'<script id="hw-vig">window.HW_VIG={json.dumps(V, ensure_ascii=False)};\n{VJS}</script>'
     if '<script id="hw-vig">' in s: s = re.sub(r'<script id="hw-vig">.*?</script>', lambda m: vjs, s, flags=re.S)
