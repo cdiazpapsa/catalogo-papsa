@@ -39,3 +39,12 @@ def row(m):
 t = re.sub(r'\{"p": "HWSEATING", "id": "[^"]+", "t": "(?:[^"\\]|\\.)*", "n": "(?:[^"\\]|\\.)*", "c": "[^"]*", "d": "(?:[^"\\]|\\.)*"\}', row, t)
 open(IX, 'w').write(t)
 print('tarjetas', len(cl), 'sin texto', sum(1 for v in cl.values() if not v))
+# conteo de productos de Haworth Seating en todas las páginas
+import glob
+n = len(re.findall(r'<div id="p-[^"]+" class="card', open(FN).read()))
+for f in glob.glob(f'{R}/*.html'):
+    x = open(f).read()
+    y = re.sub(r'(href="hwseating\.html">Haworth \| Seating<span class="pi-n">)\d+(</span>)', lambda m: m.group(1) + str(n) + m.group(2), x)
+    y = re.sub(r'(href="hwseating\.html">Catálogo de productos<span class="ptab-n">)\d+(</span>)', lambda m: m.group(1) + str(n) + m.group(2), y)
+    if y != x: open(f, 'w').write(y)
+print('productos Haworth Seating:', n)

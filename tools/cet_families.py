@@ -17,6 +17,17 @@ FAMS = {
        ('Base', 'Aluminum (Hard/Soft) · Plastic (Hard/Soft/Two-tone) · Aluminum Standard (Two-tone/White)'),
        ('Opcionales', 'Headrest · Stain Repellent')]},
   ]},
+  'HWSEATING_ZODY_LX': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
+    {'pre': 'S2UC', 'n': 'Zody LX Task Chair', 'feats': [('Seat', SEAT), ('Back', SEAT), ('Arms', ARMS), ('Lumbar', 'None · Height Adjustable'),
+       ('Base', 'Aluminum (Hard/Soft) · Aluminum Low (Hard/Soft) · Plastic (Hard/Soft/Two-tone) · Aluminum Standard (Two-tone/White)'),
+       ('Opcionales', 'Backlock & Forward Tilt · Stain Repellent')]},
+    {'pre': 'S2UD', 'n': 'Zody LX Dual Posture', 'feats': [('Seat', SEAT), ('Back', SEAT), ('Arms', 'Fixed · Height Adjustable · 4D'), ('Lumbar', 'None · Height Adjustable'),
+       ('Base', 'Aluminum (Hard/Soft) · Aluminum Standard (Two-tone/White)'),
+       ('Opcionales', 'Up Position · Stain Repellent')]},
+    {'pre': 'S2US', 'n': 'Zody LX Task Stool', 'feats': [('Seat', SEAT), ('Back', SEAT), ('Arms', ARMS), ('Lumbar', 'None · Height Adjustable'),
+       ('Base', 'Aluminum (Hard/Soft) · Plastic (Hard/Soft/Two-tone) · Aluminum Standard (Two-tone/White)'),
+       ('Opcionales', 'Stain Repellent')]},
+  ]},
 }
 CSS = ('<style id="hw-cet">.card.cetcard .feats{margin-top:4px;padding-top:6px;border-top:1px solid var(--border);font-size:.72rem;line-height:1.4;color:var(--petrol,#001D34)}'
        '.card.cetcard .feats b{display:block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:3px}'
@@ -29,6 +40,7 @@ for sid, F in FAMS.items():
     i = s.index(f'id="{sid}"'); i = s.rfind('<div class="section"', 0, i); j = s.find('<div class="section"', i + 10)
     if j < 0: j = s.index('</main>', i)
     sec = s[i:j]
+    if 'cetcard' in sec: print(sid, 'ya agrupada'); continue
     cards = re.findall(r'<div id="p-([^"]+)" class="card[^"]*" data-pg="(\d+)">\s*<div class="card-img"><img data-i="(\d+)"[^>]*></div>.*?<div class="dims">(.*?)</div>', sec, re.S)
     out = []; rows = []
     for t in F['tipos']:
