@@ -63,7 +63,7 @@ def header(h, kind, prov):
     elif kind == 'listas':
         band = [('Vigentes', '#f-verde'), ('Por revisar', '#f-amarillo'), ('Vencidas', '#f-rojo'), ('Por cotización', '#f-cot'), ('Todas', '#f-')]
     elif kind == 'stock':
-        band = [(t, '#g-silleria-' + a) for t, a in [('Charles', 'charles'), ('James', 'james'), ('Andy', 'andy'), ('Very', 'very'), ('Zody Basic', 'zody-basic'), ('Zody I', 'zody-i-std-kits'), ('Zody II', 'zody-ii'), ('Bolton', 'bolton')]] + [('Buscar', '#search')]
+        band = [(t, '#g-silleria-' + a) for t, a in [('Charles', 'charles'), ('James', 'james'), ('Andy', 'andy'), ('Very', 'very'), ('Zody Basic', 'zody-basic'), ('Zody I', 'zody-i-std-kits'), ('Zody II', 'zody-ii'), ('Bolton', 'bolton')]] + [('Varios', '#g-varios'), ('Buscar', '#search')]
     else:
         band = [('Todos los catálogos', 'index.html')] + ([('Buscar', '#search')] if kind == 'prov' else [])
     right = f'<span class="badge-year">{yr.group(1)}</span>' if yr and kind in ('prov', 'provlp') else '<span>Haworth by Papsa</span>'

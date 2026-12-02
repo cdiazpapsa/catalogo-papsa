@@ -98,6 +98,10 @@ def imagenes():
 
 # Modelos publicados (solo de Stock Sillería). Para agregar uno, añádelo aquí con el nombre de la columna Modelo.
 KITS = {'Zody I Std (Kits)': 'Zody I Std · kit'}  # modelo → nombre de la tarjeta
+VARIOS = {'EPURE': 'ePure', 'CAJONERAS TAIWAN': 'Cajoneras Taiwán', 'CAJONERAS M SERIES': 'Cajoneras M Series', 'RECEPTACULOS': 'Receptáculos',
+          'PORTAMONITORES': 'Portamonitores', 'BASES ABATIBLES': 'Bases abatibles', 'BASES ALTURA AJUSTABLE': 'Bases de altura ajustable',
+          'VERTEBRAS NEGRAS': 'Vértebras negras', 'CLIPS': 'Clips'}  # sección del Excel de Varios → nombre publicado
+NOTAS = {'ePure': 'Aprox. 47 estaciones disponibles para armar'}  # dato de Compras; actualizar a mano
 MODELOS = ['Charles', 'James', 'Andy', 'Very', 'Zody Basic', 'Zody I Std (Kits)', 'Zody II', 'Bolton']
 
 def main(p_sil, p_var):
@@ -107,6 +111,10 @@ def main(p_sil, p_var):
     items = [it for it in agrupar(f1) if re.sub(r'\s+', ' ', it['modelo']).strip().lower() in want]
     orden_m = {m.lower(): i for i, m in enumerate(MODELOS)}
     items.sort(key=lambda it: orden_m[re.sub(r'\s+', ' ', it['modelo']).strip().lower()])
+    var = [it for it in agrupar(f2) if it['modelo'].strip().upper() in VARIOS]
+    ov = {k: i for i, k in enumerate(VARIOS)}
+    var.sort(key=lambda it: ov[it['modelo'].strip().upper()])
+    for it in var: it['modelo'] = VARIOS[it['modelo'].strip().upper()]
     # Kits por componentes: una silla = un juego completo de componentes (sillas armables = el mínimo entre componentes)
     for kit in KITS:
         comps = [it for it in items if it['modelo'].strip().lower() == kit.lower()]
@@ -116,6 +124,7 @@ def main(p_sil, p_var):
                    bodega=min(c['bodega'] for c in comps), transito=min(c['transito'] for c in comps), eta='',
                    comps=[(c['clave'], c['acab'], c['bodega']) for c in comps])
         i0 = items.index(comps[0]); items = [it for it in items if it not in comps]; items.insert(i0, uno)
+    items = items + var
     IMG = imagenes(); imgs = []; imap = {}
     # respaldo por modelo: foto whitesweep del catálogo Haworth | Seating
     hs = open(R + 'hwseating.html', encoding='utf-8').read(); a = hs.find('>', hs.find('<script id="imgdata"')) + 1
@@ -169,15 +178,17 @@ def pagina(c1, c2, items, img_for, imgs):
     body = ''
     for g, mods in grupos.items():
         gid = 'g-' + re.sub(r'[^a-z]', '', g.lower().replace('í', 'i'))
-        body += f'    <div class="st-group" id="{gid}">\n'
-        side += '    <div class="sidebar-label">Modelos</div>\n'
+        body += f'    <div class="st-group" id="{gid}"><div class="prov-group-head"><h2>{g}</h2></div>\n'
+        side += f'    <div class="sidebar-label">{g}</div>\n'
         for mod, its in mods.items():
-            mid = gid + '-' + re.sub(r'[^a-z0-9]+', '-', mod.lower()).strip('-')
+            import unicodedata
+            mid = gid + '-' + re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', mod.lower()).encode('ascii', 'ignore').decode()).strip('-')
             its.sort(key=lambda x: (x['clave'], orden[estado(x)[0]], x['po']))
             tot = sum(x['bodega'] for x in its)
             unidad = 'sillas en bodega' if any(x.get('comps') for x in its) else 'pzas en bodega'
             side += f'<a class="nav-pill" href="#{mid}" style="--accent:#001D34">{H.escape(mod)}</a>\n'
-            body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} {unidad}</span></div><div class="st-grid">\n'
+            nota = f'<div class="st-nota"><b>{H.escape(NOTAS[mod].split(" estaciones")[0].replace("Aprox. ", "≈ "))}</b> estaciones disponibles para armar</div>' if mod in NOTAS else ''
+            body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} {unidad}</span></div>{nota}<div class="st-grid">\n'
             for it in its:
                 e, lab = estado(it); n[e] += 1
                 i = img_for(it['clave'], it['modelo'])
@@ -186,28 +197,31 @@ def pagina(c1, c2, items, img_for, imgs):
                 body += (f'        <div class="st-card est-{e}" data-est="{e}"><div class="st-img">{pic}</div><div class="st-body">'
                          f'<span class="st-chip"><i></i>{lab}</span>'
                          + (f'<div class="st-clave">{H.escape(it["clave"])}</div>' if it.get('comps') else f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>')
+                         + (f'<div class="st-desc">{H.escape(it["desc"])}</div>' if it['grupo'] == 'Varios' and it['desc'] else '')
                          + f'<div class="st-po">PO {H.escape(it["po"] or "—")}</div>'
                          + (f'<div class="st-acab">{H.escape(it["acab"])}</div>' if it['acab'] else '')
                          + (('<ul class="st-comps">' + ''.join(f'<li><span>{H.escape(c)}</span>{H.escape(a.replace(chr(10), " "))} · {q}</li>' for c, a, q in it['comps']) + '</ul>') if it.get('comps') else '') +
                          f'<div class="st-qty"><b>{it["bodega"]:,}</b> {"sillas armables" if it.get("comps") else "pzas"} en bodega</div>{tr}</div></div>\n')
             body += '      </div></div>\n'
         body += '    </div>\n'
-    tb = sum(x['bodega'] for x in items); tt = sum(x['transito'] for x in items)
+    EP_N = ''.join(ch for ch in NOTAS.get('ePure', '') if ch.isdigit())
+    tb = sum(x['bodega'] for x in items if x['grupo'] == 'Sillería'); tt = sum(x['transito'] for x in items if x['grupo'] == 'Sillería')
+    vb = sum(x['bodega'] for x in items if x['grupo'] == 'Varios'); vt = sum(x['transito'] for x in items if x['grupo'] == 'Varios')
     corte = lambda c: f'<span class="st-corte" data-f="{c.isoformat()}"></span>{fecha(c.isoformat())}'
-    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de sillería en la bodega Toluca para entrega inmediata, tomadas del archivo «Stock Sillería Toluca (En Vivo)» '
-            f'(hoja Stock Actual): Charles, James, Andy, Very, Zody Basic, Zody I (kits), Zody II y Bolton, separados por PO original. Confirma disponibilidad con Compras antes de comprometer cantidades con el cliente.</p>'
-            f'<p class="st-cortes">Existencias al {corte(c1)}</p></div>\n'
-            f'    <div class="lt-resumen st-kpis"><div class="lt-card est-verde"><b>{tb:,}</b><span>piezas en bodega</span></div>'
-            f'<div class="lt-card st-k-tr"><b>{tt:,}</b><span>piezas en tránsito</span></div>'
-            f'<div class="lt-card est-amarillo"><b>{n["disp"] + n["poco"]}</b><span>PO con existencia</span></div>'
-            f'<div class="lt-card est-cot"><b>{n["agot"]}</b><span>PO sin existencia</span></div></div>\n'
+    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de la bodega Toluca para entrega inmediata, tomadas de la hoja Stock Actual de «Stock Sillería Toluca (En Vivo)» '
+            f'y «Stock Varios Toluca (En Vivo)», separadas por PO original. Confirma disponibilidad con Compras antes de comprometer cantidades con el cliente.</p>'
+            f'<p class="st-cortes">Sillería al {corte(c1)} · Varios al {corte(c2)}</p></div>\n'
+            f'    <div class="lt-resumen st-kpis"><a class="lt-card est-verde" href="#g-silleria"><b>{tb:,}</b><span>sillas en bodega</span></a>'
+            f'<a class="lt-card st-k-tr" href="#g-silleria"><b>{tt:,}</b><span>sillas en tránsito</span></a>'
+            f'<a class="lt-card est-amarillo" href="#g-varios-epure"><b>≈ {EP_N}</b><span>estaciones ePure para armar</span></a>'
+            f'<a class="lt-card est-cot" href="#g-varios"><b>{vb:,}</b><span>piezas de Varios en bodega' + (f' · {vt:,} en tránsito' if vt else '') + '</span></a></div>\n'
             '    <div class="hub-filters"><div class="chips" id="f-est"><span class="chips-l">Mostrar</span>'
             '<button class="chip on" data-v="exist">Con existencia o en tránsito</button><button class="chip" data-v="">Todo</button>'
             '<button class="chip" data-v="disp">Disponible</button><button class="chip" data-v="poco">Pocas piezas</button>'
             '<button class="chip" data-v="trans">En tránsito</button><button class="chip" data-v="agot">Agotado</button></div></div>\n'
             '    <div class="search-wrap">\n      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n'
             '        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n      </svg>\n'
-            '      <input type="text" id="search" placeholder="Buscar en stock por modelo, clave, PO o acabado…">\n'
+            '      <input type="text" id="search" placeholder="Buscar en stock por modelo, clave, PO, acabado o descripción…">\n'
             '      <span id="result-count"></span>\n    </div>\n' + body +
             '    <p class="pie-vigencia">Stock de uso interno Haworth by Papsa. Existencias sujetas a confirmación; sin precios publicados. '
             'Para actualizar: tools/build_stock.py con los archivos en vivo más recientes.</p>\n')
