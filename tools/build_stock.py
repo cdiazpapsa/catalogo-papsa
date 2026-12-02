@@ -46,7 +46,8 @@ def leer(path, grupo):
         fill = q.fill.fgColor.rgb if q.fill and q.fill.fill_type == 'solid' and isinstance(q.fill.fgColor.rgb, str) else ''
         fut = isinstance(eta, dt.datetime) and eta.date() > (corte or dt.date.today())
         tr = fill in TRANSITO or fut or (isinstance(eta, str) and eta.strip().upper() == 'TBD' and q.value > 0)
-        filas.append(dict(grupo=grupo, modelo=cur['modelo'].replace('\n', ' '), clave=cur['clave'].split(',')[0].strip(),
+        po = norm(g('po').value) if g('po') is not None else ''
+        filas.append(dict(grupo=grupo, po=po, modelo=cur['modelo'].replace('\n', ' '), clave=cur['clave'].split(',')[0].strip(),
                           desc=cur['desc'], acab=cur['acab'], qty=int(q.value), transito=tr,
                           eta=eta.date().isoformat() if isinstance(eta, dt.datetime) and fut else (eta if isinstance(eta, str) and eta.strip().upper() == 'TBD' else '')))
     return corte, filas
@@ -54,8 +55,8 @@ def leer(path, grupo):
 def agrupar(filas):
     items = {}
     for f in filas:
-        k = (f['grupo'], f['modelo'], f['clave'], f['acab'])
-        it = items.setdefault(k, dict(grupo=f['grupo'], modelo=f['modelo'], clave=f['clave'], desc=f['desc'], acab=f['acab'], bodega=0, transito=0, etas=[]))
+        k = (f['grupo'], f['modelo'], f['clave'], f['acab'], f['po'])
+        it = items.setdefault(k, dict(grupo=f['grupo'], modelo=f['modelo'], clave=f['clave'], desc=f['desc'], acab=f['acab'], po=f['po'], bodega=0, transito=0, etas=[]))
         if f['transito']:
             if f['qty'] > 0: it['transito'] += f['qty']
             if f['eta'] and f['qty'] > 0: it['etas'].append(f['eta'])
@@ -83,10 +84,16 @@ def imagenes():
             if k and k not in out: out[k] = (I[int(m.group(1))], p.endswith('stockmerx.html'))
     return out
 
+# Modelos publicados (solo de Stock Sillería). Para agregar uno, añádelo aquí con el nombre de la columna Modelo.
+MODELOS = ['Charles', 'James', 'Andy', 'Very', 'Zody Basic', 'Zody I Std (Kits)', 'Zody II', 'Bolton']
+
 def main(p_sil, p_var):
     c1, f1 = leer(p_sil, 'Sillería')
     c2, f2 = leer(p_var, 'Varios')
-    items = agrupar(f1 + f2)
+    want = {m.lower() for m in MODELOS}
+    items = [it for it in agrupar(f1) if re.sub(r'\s+', ' ', it['modelo']).strip().lower() in want]
+    orden_m = {m.lower(): i for i, m in enumerate(MODELOS)}
+    items.sort(key=lambda it: orden_m[re.sub(r'\s+', ' ', it['modelo']).strip().lower()])
     IMG = imagenes(); imgs = []; imap = {}
     # respaldo por modelo: foto whitesweep del catálogo Haworth | Seating
     hs = open(R + 'hwseating.html', encoding='utf-8').read(); a = hs.find('>', hs.find('<script id="imgdata"')) + 1
@@ -135,11 +142,11 @@ def pagina(c1, c2, items, img_for, imgs):
     body = ''
     for g, mods in grupos.items():
         gid = 'g-' + re.sub(r'[^a-z]', '', g.lower().replace('í', 'i'))
-        body += f'    <div class="st-group" id="{gid}"><div class="prov-group-head"><h2>{g}</h2><span>{sum(len(v) for v in mods.values())} claves</span></div>\n'
-        side += f'    <div class="sidebar-label">{g}</div>\n'
+        body += f'    <div class="st-group" id="{gid}">\n'
+        side += '    <div class="sidebar-label">Modelos</div>\n'
         for mod, its in mods.items():
             mid = gid + '-' + re.sub(r'[^a-z0-9]+', '-', mod.lower()).strip('-')
-            its.sort(key=lambda x: (orden[estado(x)[0]], -x['bodega']))
+            its.sort(key=lambda x: (x['clave'], orden[estado(x)[0]], x['po']))
             tot = sum(x['bodega'] for x in its)
             side += f'<a class="nav-pill" href="#{mid}" style="--accent:#001D34">{H.escape(mod)}</a>\n'
             body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} pzas en bodega</span></div><div class="st-grid">\n'
@@ -151,27 +158,27 @@ def pagina(c1, c2, items, img_for, imgs):
                 body += (f'        <div class="st-card est-{e}" data-est="{e}"><div class="st-img">{pic}</div><div class="st-body">'
                          f'<span class="st-chip"><i></i>{lab}</span>'
                          f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>'
-                         f'<div class="st-desc">{H.escape(it["desc"])}</div>'
+                         f'<div class="st-po">PO {H.escape(it["po"] or "—")}</div>'
                          + (f'<div class="st-acab">{H.escape(it["acab"])}</div>' if it['acab'] else '') +
                          f'<div class="st-qty"><b>{it["bodega"]:,}</b> pzas en bodega</div>{tr}</div></div>\n')
             body += '      </div></div>\n'
         body += '    </div>\n'
     tb = sum(x['bodega'] for x in items); tt = sum(x['transito'] for x in items)
     corte = lambda c: f'<span class="st-corte" data-f="{c.isoformat()}"></span>{fecha(c.isoformat())}'
-    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de la bodega Toluca para entrega inmediata, tomadas de los archivos «Stock Sillería Toluca (En Vivo)» '
-            f'y «Stock Varios Toluca (En Vivo)». Confirma disponibilidad con Compras antes de comprometer cantidades con el cliente.</p>'
-            f'<p class="st-cortes">Sillería al {corte(c1)} · Varios al {corte(c2)}</p></div>\n'
+    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de sillería en la bodega Toluca para entrega inmediata, tomadas del archivo «Stock Sillería Toluca (En Vivo)» '
+            f'(hoja Stock Actual): Charles, James, Andy, Very, Zody Basic, Zody I (kits), Zody II y Bolton, separados por PO original. Confirma disponibilidad con Compras antes de comprometer cantidades con el cliente.</p>'
+            f'<p class="st-cortes">Existencias al {corte(c1)}</p></div>\n'
             f'    <div class="lt-resumen st-kpis"><div class="lt-card est-verde"><b>{tb:,}</b><span>piezas en bodega</span></div>'
             f'<div class="lt-card st-k-tr"><b>{tt:,}</b><span>piezas en tránsito</span></div>'
-            f'<div class="lt-card est-amarillo"><b>{n["disp"] + n["poco"]}</b><span>claves con existencia</span></div>'
-            f'<div class="lt-card est-cot"><b>{n["agot"]}</b><span>claves agotadas</span></div></div>\n'
+            f'<div class="lt-card est-amarillo"><b>{n["disp"] + n["poco"]}</b><span>PO con existencia</span></div>'
+            f'<div class="lt-card est-cot"><b>{n["agot"]}</b><span>PO sin existencia</span></div></div>\n'
             '    <div class="hub-filters"><div class="chips" id="f-est"><span class="chips-l">Mostrar</span>'
             '<button class="chip on" data-v="exist">Con existencia o en tránsito</button><button class="chip" data-v="">Todo</button>'
             '<button class="chip" data-v="disp">Disponible</button><button class="chip" data-v="poco">Pocas piezas</button>'
             '<button class="chip" data-v="trans">En tránsito</button><button class="chip" data-v="agot">Agotado</button></div></div>\n'
             '    <div class="search-wrap">\n      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n'
             '        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n      </svg>\n'
-            '      <input type="text" id="search" placeholder="Buscar en stock por clave, modelo, descripción o acabado…">\n'
+            '      <input type="text" id="search" placeholder="Buscar en stock por modelo, clave, PO o acabado…">\n'
             '      <span id="result-count"></span>\n    </div>\n' + body +
             '    <p class="pie-vigencia">Stock de uso interno Haworth by Papsa. Existencias sujetas a confirmación; sin precios publicados. '
             'Para actualizar: tools/build_stock.py con los archivos en vivo más recientes.</p>\n')
@@ -194,7 +201,7 @@ def pagina(c1, c2, items, img_for, imgs):
       m.style.display = v ? '' : 'none'; n += v;
     });
     document.querySelectorAll('.st-group').forEach(g => g.style.display = [...g.querySelectorAll('.st-mod')].some(m => m.style.display !== 'none') ? '' : 'none');
-    document.getElementById('result-count').textContent = n + ' clave' + (n !== 1 ? 's' : '');
+    document.getElementById('result-count').textContent = n + ' PO';
   }
   document.querySelectorAll('#f-est .chip').forEach(b => b.addEventListener('click', () => {
     f = b.dataset.v; document.querySelectorAll('#f-est .chip').forEach(x => x.classList.toggle('on', x === b)); apply();
