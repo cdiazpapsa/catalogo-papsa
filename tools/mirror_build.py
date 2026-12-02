@@ -1,10 +1,10 @@
-"""Prepara en /tmp/mirror las páginas para el espejo en artifact (ver tools/artifact.json).
+"""Prepara en /home/claude/mirror las páginas para el espejo en artifact (ver tools/artifact.json).
 Copia todos los .html y aplica las variantes del espejo: andreuworld-lp.html sin iframe y con PDF en GitHub Pages;
 allermuir-lp.html sin botones Descargar. Uso: python3 tools/mirror_build.py [archivo.html ...]"""
 import re, os, sys, glob, shutil
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 G = 'https://cdiazpapsa.github.io/catalogo-papsa/'
-OUT = '/tmp/mirror/'
+OUT = '/home/claude/mirror/'
 os.makedirs(OUT, exist_ok=True)
 fs = sys.argv[1:] or [os.path.basename(f) for f in glob.glob(R + '*.html')]
 for f in fs:
