@@ -1,0 +1,240 @@
+/* Haworth 2026 · nuevo look (haworth.com, nov 2026). Capa sobre el estilo base. */
+:root{
+  --hw-petrol:#001D34; --hw-cream:#EFECE3; --hw-ivory:#F3F2EE; --hw-brown:#36302B;
+  --hw-line:#D9D4C7; --hw-line-soft:#E7E3D8; --hw-grey:#5C6670;
+  --bg:var(--hw-cream); --border:var(--hw-line); --text-mid:var(--hw-grey); --text-lo:#7A8088;
+  --shadow:none; --radius:0;
+  --serif:'Plantin MT Pro',Century,Georgia,serif;
+}
+body{background:var(--hw-cream);color:var(--hw-petrol);-webkit-font-smoothing:antialiased}
+
+/* Encabezado blanco, logo Petrol */
+.masthead{background:#fff;color:var(--hw-petrol);border-bottom:1px solid var(--hw-line);height:68px}
+.logo-chip img{height:32px}
+.hw-sub{color:var(--hw-grey);font-size:.8rem;letter-spacing:0;text-transform:none;padding-left:20px;border-left:1px solid var(--hw-line)}
+.btn-home{border:1px solid var(--hw-petrol);color:var(--hw-petrol);border-radius:0;font-weight:500;font-size:.8rem;letter-spacing:0;text-transform:none;padding:8px 16px}
+.btn-home:hover{background:var(--hw-petrol);color:#fff;border-color:var(--hw-petrol)}
+.prov-current{background:var(--hw-petrol);color:#fff;border-radius:0;font-weight:500;font-size:.8rem;letter-spacing:0;text-transform:none;padding:8px 16px}
+.badge-year{border:none;color:var(--hw-grey);font-size:.78rem;letter-spacing:0;padding:0 0 0 8px;border-radius:0}
+
+/* Barra lateral clara */
+.layout{min-height:calc(100vh - 68px)}
+.sidebar{background:var(--hw-ivory);border-right:1px solid var(--hw-line);top:68px;height:calc(100vh - 68px)}
+.sidebar-label{color:var(--hw-grey);font-weight:500;font-size:.68rem;letter-spacing:.12em}
+#cats-label{border-top-color:var(--hw-line)}
+.prov-item{color:var(--hw-petrol);font-weight:400;font-size:.86rem;letter-spacing:0;padding:7px 20px}
+.prov-item:hover{background:#E9E6DC;color:var(--hw-petrol)}
+.prov-item.active{background:#fff;color:var(--hw-petrol);font-weight:500;border-left-color:var(--hw-petrol)}
+.pi-n{background:transparent;color:var(--hw-grey);font-weight:400;font-size:.72rem;padding:0}
+.nav-pill{color:var(--hw-petrol);font-size:.8rem;letter-spacing:0;padding:6px 20px}
+.nav-pill::before{opacity:.9}
+.nav-pill:hover{background:#E9E6DC;color:var(--hw-petrol)}
+.nav-pill.current{background:#fff;color:var(--hw-petrol);font-weight:500}
+.sidebar::-webkit-scrollbar-thumb{background:var(--hw-line)}
+
+/* Contenido */
+.main{padding:32px 40px}
+.prov-tabs{border-bottom:1px solid var(--hw-line);gap:4px}
+.ptab{font-weight:500;font-size:.88rem;letter-spacing:0;text-transform:none;color:var(--hw-grey);border-bottom-width:2px;padding:10px 14px}
+.ptab:hover{color:var(--hw-petrol)}
+.ptab.active{color:var(--hw-petrol);border-bottom-color:var(--hw-petrol)}
+.ptab-n{background:transparent;color:var(--hw-grey);padding:0;font-size:.74rem}
+.ptab.active .ptab-n{background:transparent;color:var(--hw-petrol)}
+
+.search-wrap{border:none;border-bottom:1px solid var(--hw-petrol);border-radius:0;background:transparent;box-shadow:none;padding:12px 2px;margin-bottom:32px}
+.search-wrap svg{color:var(--hw-petrol)}
+.search-wrap input{font-size:1rem;color:var(--hw-petrol)}
+.search-wrap input::placeholder{color:#8A8F95}
+#viewtoggle{border-radius:0;border-color:var(--hw-line);color:var(--hw-petrol)}
+#viewtoggle:hover,#viewtoggle.active{background:var(--hw-petrol);border-color:var(--hw-petrol);color:#fff}
+
+/* Secciones: titular serif, sin franjas de color */
+.section{border:none;border-radius:0;box-shadow:none;margin-bottom:44px;overflow:visible}
+.section-header{background:transparent!important;color:var(--hw-petrol);padding:0 0 12px;border-bottom:1px solid var(--hw-line);margin-bottom:0;align-items:baseline}
+.section-title{font-family:var(--serif);font-weight:400;font-size:1.65rem;letter-spacing:0;text-transform:none;line-height:1.1}
+.section-count{background:transparent;opacity:1;color:var(--hw-grey);font-size:.8rem;letter-spacing:0;padding:0}
+
+/* Tarjetas tipo haworth.com: foto sobre blanco, texto limpio */
+.grid{background:transparent;gap:12px;padding-top:16px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{background:#fff}
+.card:hover{box-shadow:inset 0 0 0 1px var(--hw-petrol)}
+.card-img{height:150px;padding:14px 12px 6px}
+.card-img img{max-height:130px}
+.card:hover .card-img img{transform:scale(1.04)}
+.card-body{border-top:none;padding:6px 14px 14px;gap:3px}
+.nombre{font-size:.86rem;font-weight:500;color:var(--hw-petrol);text-transform:none;letter-spacing:0;line-height:1.25}
+.clave{font-size:.72rem;font-weight:400;color:var(--hw-grey)}
+.dims{font-size:.68rem;color:#7A8088;line-height:1.35}
+.grupo-badge{border-radius:0;font-weight:500;letter-spacing:.08em;font-size:.58rem}
+.cp:hover{color:var(--hw-petrol)}
+.card.destacado{box-shadow:inset 0 0 0 2px var(--hw-petrol)}
+
+/* Rangos de precio */
+.tier-head{border-top-color:var(--hw-line)}
+.tier-name{font-family:var(--serif);font-weight:400;font-size:1.35rem;letter-spacing:0;text-transform:none}
+
+/* Ficha ampliada */
+#ficha{background:rgba(54,48,43,.6)}
+.ficha-box{border-radius:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ficha-meta{color:var(--hw-grey);letter-spacing:.06em}
+.ficha-nombre{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.15}
+.ficha-clave{color:var(--hw-petrol);font-weight:500}
+.ficha-link{background:var(--hw-petrol);border-radius:0;font-weight:500;font-size:.8rem;letter-spacing:0;padding:10px 18px}
+.ficha-link.ok{background:#006B66}
+.ficha-close{background:transparent;color:var(--hw-petrol);border-radius:0;font-size:1.2rem}
+
+/* Portada */
+.home-hero{padding:24px 0 32px}
+.home-hero h1{font-family:var(--serif)!important;font-weight:400!important;font-size:2.8rem!important;line-height:1.05!important;text-transform:none!important;letter-spacing:-.005em!important;color:var(--hw-petrol)}
+.home-hero p{font-family:'Founders Grotesk',sans-serif!important;font-size:1.05rem!important;color:var(--hw-grey);margin-top:12px}
+.home-grid{gap:24px}
+.home-card{border:none;border-top:none;border-radius:0;box-shadow:none;background:#fff;padding:24px}
+.home-card:hover{transform:none;box-shadow:inset 0 0 0 1px var(--hw-petrol)}
+.home-card-name{font-family:var(--serif);font-weight:400;font-size:1.45rem;letter-spacing:0}
+.home-card-sub{color:var(--hw-grey);letter-spacing:.04em}
+.home-thumbs img{border-radius:0}
+.home-card-desc{font-size:.84rem;color:var(--hw-grey)}
+.home-chip{border-radius:0;background:var(--hw-ivory);color:var(--hw-petrol);font-weight:400;font-size:.7rem;letter-spacing:0}
+.home-chip:hover{background:var(--hw-petrol);color:#fff}
+.home-card-cta{color:var(--hw-petrol);font-weight:500;font-size:.84rem;letter-spacing:0;text-transform:none}
+.home-card-cta::after{content:' →'}
+.home-hits{background:var(--hw-petrol);border-radius:0}
+
+/* Botones de la portada */
+.mast-btn{background:var(--hw-petrol);border-radius:0;font-weight:500;font-size:.85rem;padding:10px 18px}
+.mast-btn:hover{background:#00324F}
+.home-actions{gap:6px}
+.hbtn{border-radius:0;background:transparent;border:1px solid var(--hw-line);color:var(--hw-petrol);font-weight:400;font-size:.82rem;letter-spacing:0;text-transform:none;padding:9px 14px}
+.hbtn:hover{background:var(--hw-ivory);color:var(--hw-petrol);border-color:var(--hw-petrol)}
+.hbtn:hover span{color:var(--hw-grey)}
+.hbtn-main{background:var(--hw-petrol);border-color:var(--hw-petrol);color:#fff;font-weight:500}
+.hbtn-main:hover{background:#00324F;color:#fff;border-color:#00324F}
+.hbtn-main span{color:#B8C4CE}
+.tier-sign{font-size:1rem}
+
+/* Varios */
+#topbtn{border-radius:0;box-shadow:none}
+.empty-state{border-radius:0;border-color:var(--hw-line)}
+.pie-vigencia{color:var(--hw-grey);font-size:.74rem}
+.lp-item,.lp-btn,.lp-tag,.lp-view{border-radius:0!important}
+.lp-btn{background:var(--hw-petrol)!important}
+.lp-btn.lp-dl{background:transparent!important;color:var(--hw-petrol)!important;border:1px solid var(--hw-petrol)}
+@media (max-width:860px){.main{padding:16px}.masthead{height:auto}.hw-sub{display:none}}
+
+/* R01 · fondo blanco limpio (como el buscador de productos de haworth.com) */
+:root{--bg:#FFFFFF}
+body,.main{background:#fff}
+.sidebar{background:#fff;border-right:1px solid var(--hw-line-soft)}
+.prov-item:hover,.nav-pill:hover{background:var(--hw-ivory)}
+.prov-item.active,.nav-pill.current{background:var(--hw-ivory)}
+/* pestañas tipo botón */
+.prov-tabs{border-bottom:none;gap:0;margin-bottom:28px}
+.ptab{border:1px solid var(--hw-petrol);margin:0 -1px 0 0;padding:12px 26px;color:var(--hw-petrol);font-weight:500;font-size:.86rem;letter-spacing:.06em}
+.ptab:hover{background:var(--hw-ivory);color:var(--hw-petrol)}
+.ptab.active{background:var(--hw-petrol);color:#fff;border-color:var(--hw-petrol)}
+.ptab.active .ptab-n{color:#B8C4CE}
+/* productos directo sobre blanco, sin recuadros */
+.grid{gap:28px 20px;padding-top:24px}
+.card,.card:hover{background:transparent;box-shadow:none}
+.card-img{background:#fff;height:170px;padding:8px}
+.card-img img{max-height:150px}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-body{padding:10px 2px 0}
+.nombre{font-size:.9rem}
+.card.destacado{box-shadow:0 0 0 2px var(--hw-petrol)}
+.section-header{border-bottom-color:var(--hw-line-soft)}
+.tableview .card{border-bottom:1px solid var(--hw-line-soft)}
+/* portada: tarjetas sin caja, separadas por línea fina */
+.home-grid{gap:40px 32px}
+.home-card{background:transparent;padding:20px 0 0;border-top:1px solid var(--hw-line)}
+.home-card:hover{box-shadow:none}
+.home-card:hover .home-card-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.home-chip{background:#fff;border:1px solid var(--hw-line-soft)}
+.empty-state{background:#fff}
+.lp-item{background:#fff!important}
+
+/* R02 · encabezado como haworth.com: barra utilitaria + logo centrado + navegación */
+.masthead.hw26{position:relative;display:block;height:auto;padding:0;background:#fff;border-bottom:none;z-index:200}
+.hw-util{display:flex;justify-content:space-between;align-items:stretch;height:44px;padding:0 40px;background:var(--hw-cream);border-bottom:1px solid #B3B3B3}
+.hw-util-l{display:flex;align-items:stretch}
+.hw-tab{display:flex;align-items:center;padding:0 19px 0 16px;font-size:.875rem;color:var(--hw-petrol);text-decoration:none;border-right:1px solid #B3B3B3}
+.hw-tab:first-child{border-left:1px solid #B3B3B3}
+.hw-tab:hover{background:#fff}
+.hw-util-r{display:flex;align-items:center;font-size:.875rem;color:var(--hw-petrol)}
+.hw-util-r .badge-year{font-size:.875rem;color:var(--hw-petrol);padding:0}
+.hw-logo-bar{display:flex;justify-content:center;padding:28px 40px 6px;background:#fff}
+.hw-logo-bar .logo-chip img{height:40px}
+.hw-sec{display:flex;justify-content:center;align-items:center;gap:44px;height:58px;padding:0 40px;background:#fff;border-bottom:1px solid #B3B3B3}
+.hw-sec a{background:none;border:none;border-radius:0;padding:4px 0;color:var(--hw-petrol);font-size:.875rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent}
+.hw-sec a:hover{border-bottom-color:var(--hw-petrol)}
+.hw-sec a.active{border-bottom-color:var(--hw-petrol)}
+.hw-sec .prov-current{display:none}
+.layout{min-height:100vh}
+.sidebar{top:0;height:100vh}
+@media (max-width:860px){.hw-util{padding:0 12px}.hw-util-r{display:none}.hw-tab{padding:0 10px;font-size:.78rem}.hw-logo-bar{padding:18px 12px 4px}.hw-logo-bar .logo-chip img{height:30px}.hw-sec{gap:20px;height:48px;padding:0 12px}}
+
+/* R03 · franja café de herramientas (como MyHaworth) */
+.hw-sec{border-bottom:none}
+.hw-band{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 40px;background:#2D2A2B}
+.hw-mono{position:absolute;left:24px;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;background:#F3F2EE;color:var(--hw-petrol);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.45rem;letter-spacing:.02em}
+.hw-band-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:88px;row-gap:12px}
+.hw-band-links a{color:#F3F2EE;font-size:.82rem;text-decoration:none;white-space:nowrap}
+.hw-band-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.hw-mono{display:none}.hw-band{padding:12px}.hw-band-links{column-gap:20px;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(3,auto)}}
+
+/* R05 · secciones Acabados y Listas, título de proveedor con vigencia */
+.prov-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin:0 0 20px}
+.prov-title{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1.05;color:var(--hw-petrol)}
+.vig-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--hw-grey);font-size:.82rem}
+.vig-link:hover .vig-doc{text-decoration:underline}
+.vig-chip{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:500;color:var(--hw-petrol);white-space:nowrap}
+.vig-chip i{width:9px;height:9px;border-radius:50%;background:#B3B3B3;display:inline-block}
+.vig-chip.est-verde i{background:#2E8B57}.vig-chip.est-amarillo i{background:#E0A526}.vig-chip.est-rojo i{background:#C8102E}.vig-chip.est-cot i{background:#8A8F95}
+.home-card-sub .vig-chip{margin-right:8px;font-size:.62rem;letter-spacing:0;text-transform:none}
+.home-card-sub .vig-chip i{width:8px;height:8px}
+.ficha-aviso{font-size:.8rem;line-height:1.45;padding:10px 12px;border-left:3px solid #E0A526;background:#FBF6E9;color:var(--hw-petrol)}
+.ficha-aviso.est-rojo{border-left-color:#C8102E;background:#FBEDEF}
+.ficha-link.ficha-acab{background:transparent;color:var(--hw-petrol);border:1px solid var(--hw-petrol)}
+.ficha-link.ficha-acab:hover{background:var(--hw-ivory)}
+.hub-head{margin:0 0 28px}
+.hub-head h1{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1.05;color:var(--hw-petrol)}
+.hub-head p{margin-top:12px;max-width:78ch;font-size:.95rem;line-height:1.55;color:var(--hw-grey)}
+.hub-filters{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chips-l{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hw-grey);width:86px}
+.chip{font-family:var(--font);font-size:.8rem;color:var(--hw-petrol);background:#fff;border:1px solid var(--hw-line);border-radius:0;padding:7px 14px;cursor:pointer}
+.chip:hover{border-color:var(--hw-petrol)}
+.chip.on{background:var(--hw-petrol);border-color:var(--hw-petrol);color:#fff}
+.prov-group{margin-top:12px}
+.prov-group-head{display:flex;align-items:baseline;gap:16px;padding:22px 0 6px;border-bottom:1px solid var(--hw-petrol);margin-bottom:22px}
+.prov-group-head h2{font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--hw-petrol)}
+.prov-group-head span{font-size:.8rem;color:var(--hw-grey)}
+.prov-group-head a{margin-left:auto;font-size:.82rem;color:var(--hw-petrol);text-decoration:none}
+.prov-group-head a:hover{text-decoration:underline}
+.prov-group .section-title{font-size:1.3rem}
+.lt-resumen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.lt-card{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--hw-line);text-decoration:none;color:var(--hw-petrol);border-top:4px solid #B3B3B3}
+.lt-card b{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1}
+.lt-card span{font-size:.82rem;color:var(--hw-grey)}
+.lt-card.est-verde{border-top-color:#2E8B57}.lt-card.est-amarillo{border-top-color:#E0A526}.lt-card.est-rojo{border-top-color:#C8102E}.lt-card.est-cot{border-top-color:#8A8F95}
+.lt-card:hover{border-color:var(--hw-petrol)}
+.lt-wrap{overflow-x:auto}
+.lt{width:100%;border-collapse:collapse;font-size:.86rem;color:var(--hw-petrol)}
+.lt th{text-align:left;font-weight:500;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hw-grey);padding:10px 12px;border-bottom:1px solid var(--hw-petrol);white-space:nowrap}
+.lt td{padding:14px 12px;border-bottom:1px solid var(--hw-line-soft);vertical-align:middle}
+.lt tr:hover td{background:var(--hw-ivory)}
+.lt tr.lt-hl td{background:#FBF6E9}
+.lt-prov a{font-weight:500;color:var(--hw-petrol);text-decoration:none}
+.lt-prov a:hover,.lt td a:hover{text-decoration:underline}
+.lt td a{color:var(--hw-petrol)}
+.lt-num{text-align:right;font-variant-numeric:tabular-nums}
+.lt-fecha{white-space:nowrap}
+.lt-edad{color:var(--hw-grey);white-space:nowrap}
+.lt-na{color:#8A8F95;font-size:.8rem}
+.lt-btn{display:inline-block;background:var(--hw-petrol);color:#fff!important;text-decoration:none!important;font-size:.78rem;font-weight:500;padding:7px 12px;white-space:nowrap}
+.prov-item.lt-f.active{background:var(--hw-ivory);border-left-color:var(--hw-petrol);font-weight:500}
+@media (max-width:860px){.lt-resumen{grid-template-columns:repeat(2,1fr)}.prov-title,.hub-head h1{font-size:1.9rem}}
+.ficha-link{text-decoration:none}
+.home-card-top{flex-direction:column;align-items:flex-start;gap:6px}
+.home-card-sub{white-space:normal}
+.lp-btn,.lp-tag{text-transform:none!important;letter-spacing:0!important}

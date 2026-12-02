@@ -327,7 +327,248 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-hi); }
   text-align: center; color: var(--text-mid); font-size: 0.9rem; line-height: 1.5; }
 .empty-state b { display: block; color: var(--petrol); font-size: 1rem; margin-bottom: 6px; }
 </style>
-<style>
+<style id="hw-type">.home-hero h1{font-family:'Founders Grotesk XCond','Founders Grotesk',sans-serif;font-weight:700;font-size:3rem;line-height:.95;text-transform:uppercase;letter-spacing:.01em}.home-hero p{font-family:'Plantin MT Pro',Century,Georgia,serif;font-size:1rem}.clave,.ficha-clave,.tier-sign,.card-tier{font-variant-numeric:tabular-nums}</style>
+<style id="hw-2026">/* Haworth 2026 · nuevo look (haworth.com, nov 2026). Capa sobre el estilo base. */
+:root{
+  --hw-petrol:#001D34; --hw-cream:#EFECE3; --hw-ivory:#F3F2EE; --hw-brown:#36302B;
+  --hw-line:#D9D4C7; --hw-line-soft:#E7E3D8; --hw-grey:#5C6670;
+  --bg:var(--hw-cream); --border:var(--hw-line); --text-mid:var(--hw-grey); --text-lo:#7A8088;
+  --shadow:none; --radius:0;
+  --serif:'Plantin MT Pro',Century,Georgia,serif;
+}
+body{background:var(--hw-cream);color:var(--hw-petrol);-webkit-font-smoothing:antialiased}
+
+/* Encabezado blanco, logo Petrol */
+.masthead{background:#fff;color:var(--hw-petrol);border-bottom:1px solid var(--hw-line);height:68px}
+.logo-chip img{height:32px}
+.hw-sub{color:var(--hw-grey);font-size:.8rem;letter-spacing:0;text-transform:none;padding-left:20px;border-left:1px solid var(--hw-line)}
+.btn-home{border:1px solid var(--hw-petrol);color:var(--hw-petrol);border-radius:0;font-weight:500;font-size:.8rem;letter-spacing:0;text-transform:none;padding:8px 16px}
+.btn-home:hover{background:var(--hw-petrol);color:#fff;border-color:var(--hw-petrol)}
+.prov-current{background:var(--hw-petrol);color:#fff;border-radius:0;font-weight:500;font-size:.8rem;letter-spacing:0;text-transform:none;padding:8px 16px}
+.badge-year{border:none;color:var(--hw-grey);font-size:.78rem;letter-spacing:0;padding:0 0 0 8px;border-radius:0}
+
+/* Barra lateral clara */
+.layout{min-height:calc(100vh - 68px)}
+.sidebar{background:var(--hw-ivory);border-right:1px solid var(--hw-line);top:68px;height:calc(100vh - 68px)}
+.sidebar-label{color:var(--hw-grey);font-weight:500;font-size:.68rem;letter-spacing:.12em}
+#cats-label{border-top-color:var(--hw-line)}
+.prov-item{color:var(--hw-petrol);font-weight:400;font-size:.86rem;letter-spacing:0;padding:7px 20px}
+.prov-item:hover{background:#E9E6DC;color:var(--hw-petrol)}
+.prov-item.active{background:#fff;color:var(--hw-petrol);font-weight:500;border-left-color:var(--hw-petrol)}
+.pi-n{background:transparent;color:var(--hw-grey);font-weight:400;font-size:.72rem;padding:0}
+.nav-pill{color:var(--hw-petrol);font-size:.8rem;letter-spacing:0;padding:6px 20px}
+.nav-pill::before{opacity:.9}
+.nav-pill:hover{background:#E9E6DC;color:var(--hw-petrol)}
+.nav-pill.current{background:#fff;color:var(--hw-petrol);font-weight:500}
+.sidebar::-webkit-scrollbar-thumb{background:var(--hw-line)}
+
+/* Contenido */
+.main{padding:32px 40px}
+.prov-tabs{border-bottom:1px solid var(--hw-line);gap:4px}
+.ptab{font-weight:500;font-size:.88rem;letter-spacing:0;text-transform:none;color:var(--hw-grey);border-bottom-width:2px;padding:10px 14px}
+.ptab:hover{color:var(--hw-petrol)}
+.ptab.active{color:var(--hw-petrol);border-bottom-color:var(--hw-petrol)}
+.ptab-n{background:transparent;color:var(--hw-grey);padding:0;font-size:.74rem}
+.ptab.active .ptab-n{background:transparent;color:var(--hw-petrol)}
+
+.search-wrap{border:none;border-bottom:1px solid var(--hw-petrol);border-radius:0;background:transparent;box-shadow:none;padding:12px 2px;margin-bottom:32px}
+.search-wrap svg{color:var(--hw-petrol)}
+.search-wrap input{font-size:1rem;color:var(--hw-petrol)}
+.search-wrap input::placeholder{color:#8A8F95}
+#viewtoggle{border-radius:0;border-color:var(--hw-line);color:var(--hw-petrol)}
+#viewtoggle:hover,#viewtoggle.active{background:var(--hw-petrol);border-color:var(--hw-petrol);color:#fff}
+
+/* Secciones: titular serif, sin franjas de color */
+.section{border:none;border-radius:0;box-shadow:none;margin-bottom:44px;overflow:visible}
+.section-header{background:transparent!important;color:var(--hw-petrol);padding:0 0 12px;border-bottom:1px solid var(--hw-line);margin-bottom:0;align-items:baseline}
+.section-title{font-family:var(--serif);font-weight:400;font-size:1.65rem;letter-spacing:0;text-transform:none;line-height:1.1}
+.section-count{background:transparent;opacity:1;color:var(--hw-grey);font-size:.8rem;letter-spacing:0;padding:0}
+
+/* Tarjetas tipo haworth.com: foto sobre blanco, texto limpio */
+.grid{background:transparent;gap:12px;padding-top:16px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{background:#fff}
+.card:hover{box-shadow:inset 0 0 0 1px var(--hw-petrol)}
+.card-img{height:150px;padding:14px 12px 6px}
+.card-img img{max-height:130px}
+.card:hover .card-img img{transform:scale(1.04)}
+.card-body{border-top:none;padding:6px 14px 14px;gap:3px}
+.nombre{font-size:.86rem;font-weight:500;color:var(--hw-petrol);text-transform:none;letter-spacing:0;line-height:1.25}
+.clave{font-size:.72rem;font-weight:400;color:var(--hw-grey)}
+.dims{font-size:.68rem;color:#7A8088;line-height:1.35}
+.grupo-badge{border-radius:0;font-weight:500;letter-spacing:.08em;font-size:.58rem}
+.cp:hover{color:var(--hw-petrol)}
+.card.destacado{box-shadow:inset 0 0 0 2px var(--hw-petrol)}
+
+/* Rangos de precio */
+.tier-head{border-top-color:var(--hw-line)}
+.tier-name{font-family:var(--serif);font-weight:400;font-size:1.35rem;letter-spacing:0;text-transform:none}
+
+/* Ficha ampliada */
+#ficha{background:rgba(54,48,43,.6)}
+.ficha-box{border-radius:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ficha-meta{color:var(--hw-grey);letter-spacing:.06em}
+.ficha-nombre{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.15}
+.ficha-clave{color:var(--hw-petrol);font-weight:500}
+.ficha-link{background:var(--hw-petrol);border-radius:0;font-weight:500;font-size:.8rem;letter-spacing:0;padding:10px 18px}
+.ficha-link.ok{background:#006B66}
+.ficha-close{background:transparent;color:var(--hw-petrol);border-radius:0;font-size:1.2rem}
+
+/* Portada */
+.home-hero{padding:24px 0 32px}
+.home-hero h1{font-family:var(--serif)!important;font-weight:400!important;font-size:2.8rem!important;line-height:1.05!important;text-transform:none!important;letter-spacing:-.005em!important;color:var(--hw-petrol)}
+.home-hero p{font-family:'Founders Grotesk',sans-serif!important;font-size:1.05rem!important;color:var(--hw-grey);margin-top:12px}
+.home-grid{gap:24px}
+.home-card{border:none;border-top:none;border-radius:0;box-shadow:none;background:#fff;padding:24px}
+.home-card:hover{transform:none;box-shadow:inset 0 0 0 1px var(--hw-petrol)}
+.home-card-name{font-family:var(--serif);font-weight:400;font-size:1.45rem;letter-spacing:0}
+.home-card-sub{color:var(--hw-grey);letter-spacing:.04em}
+.home-thumbs img{border-radius:0}
+.home-card-desc{font-size:.84rem;color:var(--hw-grey)}
+.home-chip{border-radius:0;background:var(--hw-ivory);color:var(--hw-petrol);font-weight:400;font-size:.7rem;letter-spacing:0}
+.home-chip:hover{background:var(--hw-petrol);color:#fff}
+.home-card-cta{color:var(--hw-petrol);font-weight:500;font-size:.84rem;letter-spacing:0;text-transform:none}
+.home-card-cta::after{content:' →'}
+.home-hits{background:var(--hw-petrol);border-radius:0}
+
+/* Botones de la portada */
+.mast-btn{background:var(--hw-petrol);border-radius:0;font-weight:500;font-size:.85rem;padding:10px 18px}
+.mast-btn:hover{background:#00324F}
+.home-actions{gap:6px}
+.hbtn{border-radius:0;background:transparent;border:1px solid var(--hw-line);color:var(--hw-petrol);font-weight:400;font-size:.82rem;letter-spacing:0;text-transform:none;padding:9px 14px}
+.hbtn:hover{background:var(--hw-ivory);color:var(--hw-petrol);border-color:var(--hw-petrol)}
+.hbtn:hover span{color:var(--hw-grey)}
+.hbtn-main{background:var(--hw-petrol);border-color:var(--hw-petrol);color:#fff;font-weight:500}
+.hbtn-main:hover{background:#00324F;color:#fff;border-color:#00324F}
+.hbtn-main span{color:#B8C4CE}
+.tier-sign{font-size:1rem}
+
+/* Varios */
+#topbtn{border-radius:0;box-shadow:none}
+.empty-state{border-radius:0;border-color:var(--hw-line)}
+.pie-vigencia{color:var(--hw-grey);font-size:.74rem}
+.lp-item,.lp-btn,.lp-tag,.lp-view{border-radius:0!important}
+.lp-btn{background:var(--hw-petrol)!important}
+.lp-btn.lp-dl{background:transparent!important;color:var(--hw-petrol)!important;border:1px solid var(--hw-petrol)}
+@media (max-width:860px){.main{padding:16px}.masthead{height:auto}.hw-sub{display:none}}
+
+/* R01 · fondo blanco limpio (como el buscador de productos de haworth.com) */
+:root{--bg:#FFFFFF}
+body,.main{background:#fff}
+.sidebar{background:#fff;border-right:1px solid var(--hw-line-soft)}
+.prov-item:hover,.nav-pill:hover{background:var(--hw-ivory)}
+.prov-item.active,.nav-pill.current{background:var(--hw-ivory)}
+/* pestañas tipo botón */
+.prov-tabs{border-bottom:none;gap:0;margin-bottom:28px}
+.ptab{border:1px solid var(--hw-petrol);margin:0 -1px 0 0;padding:12px 26px;color:var(--hw-petrol);font-weight:500;font-size:.86rem;letter-spacing:.06em}
+.ptab:hover{background:var(--hw-ivory);color:var(--hw-petrol)}
+.ptab.active{background:var(--hw-petrol);color:#fff;border-color:var(--hw-petrol)}
+.ptab.active .ptab-n{color:#B8C4CE}
+/* productos directo sobre blanco, sin recuadros */
+.grid{gap:28px 20px;padding-top:24px}
+.card,.card:hover{background:transparent;box-shadow:none}
+.card-img{background:#fff;height:170px;padding:8px}
+.card-img img{max-height:150px}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-body{padding:10px 2px 0}
+.nombre{font-size:.9rem}
+.card.destacado{box-shadow:0 0 0 2px var(--hw-petrol)}
+.section-header{border-bottom-color:var(--hw-line-soft)}
+.tableview .card{border-bottom:1px solid var(--hw-line-soft)}
+/* portada: tarjetas sin caja, separadas por línea fina */
+.home-grid{gap:40px 32px}
+.home-card{background:transparent;padding:20px 0 0;border-top:1px solid var(--hw-line)}
+.home-card:hover{box-shadow:none}
+.home-card:hover .home-card-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.home-chip{background:#fff;border:1px solid var(--hw-line-soft)}
+.empty-state{background:#fff}
+.lp-item{background:#fff!important}
+
+/* R02 · encabezado como haworth.com: barra utilitaria + logo centrado + navegación */
+.masthead.hw26{position:relative;display:block;height:auto;padding:0;background:#fff;border-bottom:none;z-index:200}
+.hw-util{display:flex;justify-content:space-between;align-items:stretch;height:44px;padding:0 40px;background:var(--hw-cream);border-bottom:1px solid #B3B3B3}
+.hw-util-l{display:flex;align-items:stretch}
+.hw-tab{display:flex;align-items:center;padding:0 19px 0 16px;font-size:.875rem;color:var(--hw-petrol);text-decoration:none;border-right:1px solid #B3B3B3}
+.hw-tab:first-child{border-left:1px solid #B3B3B3}
+.hw-tab:hover{background:#fff}
+.hw-util-r{display:flex;align-items:center;font-size:.875rem;color:var(--hw-petrol)}
+.hw-util-r .badge-year{font-size:.875rem;color:var(--hw-petrol);padding:0}
+.hw-logo-bar{display:flex;justify-content:center;padding:28px 40px 6px;background:#fff}
+.hw-logo-bar .logo-chip img{height:40px}
+.hw-sec{display:flex;justify-content:center;align-items:center;gap:44px;height:58px;padding:0 40px;background:#fff;border-bottom:1px solid #B3B3B3}
+.hw-sec a{background:none;border:none;border-radius:0;padding:4px 0;color:var(--hw-petrol);font-size:.875rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent}
+.hw-sec a:hover{border-bottom-color:var(--hw-petrol)}
+.hw-sec a.active{border-bottom-color:var(--hw-petrol)}
+.hw-sec .prov-current{display:none}
+.layout{min-height:100vh}
+.sidebar{top:0;height:100vh}
+@media (max-width:860px){.hw-util{padding:0 12px}.hw-util-r{display:none}.hw-tab{padding:0 10px;font-size:.78rem}.hw-logo-bar{padding:18px 12px 4px}.hw-logo-bar .logo-chip img{height:30px}.hw-sec{gap:20px;height:48px;padding:0 12px}}
+
+/* R03 · franja café de herramientas (como MyHaworth) */
+.hw-sec{border-bottom:none}
+.hw-band{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 40px;background:#2D2A2B}
+.hw-mono{position:absolute;left:24px;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;background:#F3F2EE;color:var(--hw-petrol);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.45rem;letter-spacing:.02em}
+.hw-band-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:88px;row-gap:12px}
+.hw-band-links a{color:#F3F2EE;font-size:.82rem;text-decoration:none;white-space:nowrap}
+.hw-band-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.hw-mono{display:none}.hw-band{padding:12px}.hw-band-links{column-gap:20px;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(3,auto)}}
+
+/* R05 · secciones Acabados y Listas, título de proveedor con vigencia */
+.prov-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin:0 0 20px}
+.prov-title{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1.05;color:var(--hw-petrol)}
+.vig-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--hw-grey);font-size:.82rem}
+.vig-link:hover .vig-doc{text-decoration:underline}
+.vig-chip{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:500;color:var(--hw-petrol);white-space:nowrap}
+.vig-chip i{width:9px;height:9px;border-radius:50%;background:#B3B3B3;display:inline-block}
+.vig-chip.est-verde i{background:#2E8B57}.vig-chip.est-amarillo i{background:#E0A526}.vig-chip.est-rojo i{background:#C8102E}.vig-chip.est-cot i{background:#8A8F95}
+.home-card-sub .vig-chip{margin-right:8px;font-size:.62rem;letter-spacing:0;text-transform:none}
+.home-card-sub .vig-chip i{width:8px;height:8px}
+.ficha-aviso{font-size:.8rem;line-height:1.45;padding:10px 12px;border-left:3px solid #E0A526;background:#FBF6E9;color:var(--hw-petrol)}
+.ficha-aviso.est-rojo{border-left-color:#C8102E;background:#FBEDEF}
+.ficha-link.ficha-acab{background:transparent;color:var(--hw-petrol);border:1px solid var(--hw-petrol)}
+.ficha-link.ficha-acab:hover{background:var(--hw-ivory)}
+.hub-head{margin:0 0 28px}
+.hub-head h1{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1.05;color:var(--hw-petrol)}
+.hub-head p{margin-top:12px;max-width:78ch;font-size:.95rem;line-height:1.55;color:var(--hw-grey)}
+.hub-filters{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chips-l{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hw-grey);width:86px}
+.chip{font-family:var(--font);font-size:.8rem;color:var(--hw-petrol);background:#fff;border:1px solid var(--hw-line);border-radius:0;padding:7px 14px;cursor:pointer}
+.chip:hover{border-color:var(--hw-petrol)}
+.chip.on{background:var(--hw-petrol);border-color:var(--hw-petrol);color:#fff}
+.prov-group{margin-top:12px}
+.prov-group-head{display:flex;align-items:baseline;gap:16px;padding:22px 0 6px;border-bottom:1px solid var(--hw-petrol);margin-bottom:22px}
+.prov-group-head h2{font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--hw-petrol)}
+.prov-group-head span{font-size:.8rem;color:var(--hw-grey)}
+.prov-group-head a{margin-left:auto;font-size:.82rem;color:var(--hw-petrol);text-decoration:none}
+.prov-group-head a:hover{text-decoration:underline}
+.prov-group .section-title{font-size:1.3rem}
+.lt-resumen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.lt-card{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--hw-line);text-decoration:none;color:var(--hw-petrol);border-top:4px solid #B3B3B3}
+.lt-card b{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1}
+.lt-card span{font-size:.82rem;color:var(--hw-grey)}
+.lt-card.est-verde{border-top-color:#2E8B57}.lt-card.est-amarillo{border-top-color:#E0A526}.lt-card.est-rojo{border-top-color:#C8102E}.lt-card.est-cot{border-top-color:#8A8F95}
+.lt-card:hover{border-color:var(--hw-petrol)}
+.lt-wrap{overflow-x:auto}
+.lt{width:100%;border-collapse:collapse;font-size:.86rem;color:var(--hw-petrol)}
+.lt th{text-align:left;font-weight:500;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hw-grey);padding:10px 12px;border-bottom:1px solid var(--hw-petrol);white-space:nowrap}
+.lt td{padding:14px 12px;border-bottom:1px solid var(--hw-line-soft);vertical-align:middle}
+.lt tr:hover td{background:var(--hw-ivory)}
+.lt tr.lt-hl td{background:#FBF6E9}
+.lt-prov a{font-weight:500;color:var(--hw-petrol);text-decoration:none}
+.lt-prov a:hover,.lt td a:hover{text-decoration:underline}
+.lt td a{color:var(--hw-petrol)}
+.lt-num{text-align:right;font-variant-numeric:tabular-nums}
+.lt-fecha{white-space:nowrap}
+.lt-edad{color:var(--hw-grey);white-space:nowrap}
+.lt-na{color:#8A8F95;font-size:.8rem}
+.lt-btn{display:inline-block;background:var(--hw-petrol);color:#fff!important;text-decoration:none!important;font-size:.78rem;font-weight:500;padding:7px 12px;white-space:nowrap}
+.prov-item.lt-f.active{background:var(--hw-ivory);border-left-color:var(--hw-petrol);font-weight:500}
+@media (max-width:860px){.lt-resumen{grid-template-columns:repeat(2,1fr)}.prov-title,.hub-head h1{font-size:1.9rem}}
+.ficha-link{text-decoration:none}
+.home-card-top{flex-direction:column;align-items:flex-start;gap:6px}
+.home-card-sub{white-space:normal}
+.lp-btn,.lp-tag{text-transform:none!important;letter-spacing:0!important}
+</style><style>
 .lp-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .lp-item { cursor: pointer; display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border);
   border-radius: 6px; padding: 12px 16px; }
@@ -341,23 +582,13 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-hi); }
 .lp-btn.lp-dl { background: var(--bright-red); }
 .lp-view { width: 100%; height: 78vh; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
 </style>
-<style id="hw-type">.home-hero h1{font-family:'Founders Grotesk XCond','Founders Grotesk',sans-serif;font-weight:700;font-size:3rem;line-height:.95;text-transform:uppercase;letter-spacing:.01em}.home-hero p{font-family:'Plantin MT Pro',Century,Georgia,serif;font-size:1rem}.clave,.ficha-clave,.tier-sign,.card-tier{font-variant-numeric:tabular-nums}</style>
 </head>
-<body>
-<header class="masthead">
-  <div class="masthead-left">
-    <a class="logo-chip" href="index.html"><img src="data:image/png;base64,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" alt="Haworth by Papsa"></a>
-    <span class="hw-sub">Catálogos de Proveedores</span>
-  </div>
-  <div class="masthead-right">
-    <a class="btn-home" href="index.html">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-        <path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
-      Inicio
-    </a>
-    <span class="prov-current">Allermuir · Lista de precios</span>
-    <span class="badge-year">Price List 2026 V1</span>
-  </div>
+<body data-prov="allermuir" data-fecha="2026" data-tipo="lista">
+<header class="masthead hw26">
+  <div class="hw-util"><div class="hw-util-l"><a class="hw-tab" href="index.html">Catálogos de Proveedores</a><a class="hw-tab" href="https://claude.ai/artifact/VUAyMPupePWpr486zVaUw2" target="_blank" rel="noopener">Entrada de Proyecto</a></div><div class="hw-util-r"><span class="badge-year">Price List 2026 V1</span></div></div>
+  <div class="hw-logo-bar"><a class="logo-chip" href="index.html"><img src="brand/logo-papsa-petrol.png" alt="Haworth by Papsa"></a></div>
+  <nav class="hw-sec"><a href="index.html">Catálogos</a><a href="acabados.html">Acabados</a><a href="listas.html" class="active">Listas de precios</a><span class="prov-current" hidden>Allermuir · Lista de precios</span></nav>
+  <div class="hw-band"><nav class="hw-band-links"><a href="allermuir-lp.html">Lista de precios de Allermuir</a><a href="index.html">Todos los catálogos</a></nav></div>
 </header>
 <div class="layout">
   <nav class="sidebar">
@@ -388,16 +619,16 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-hi); }
 
     <div class="sidebar-label">Categorías</div>
     <div class="nav-group active">
-    <a href="allermuir.html#ALLERMUIR_CHAIRS_STOOLS" class="nav-pill" style="--accent:#004A78">CHAIRS & STOOLS</a>
-    <a href="allermuir.html#ALLERMUIR_LOUNGE_SOFAS" class="nav-pill" style="--accent:#A12A3F">LOUNGE & SOFAS</a>
-    <a href="allermuir.html#ALLERMUIR_CUSHIONS" class="nav-pill" style="--accent:#DA5B2B">CUSHIONS</a>
-    <a href="allermuir.html#ALLERMUIR_TABLES_STORAGE" class="nav-pill" style="--accent:#006B66">TABLES & STORAGE</a>
-    <a href="allermuir.html#ALLERMUIR_ACOUSTICS" class="nav-pill" style="--accent:#001D34">ACOUSTICS</a>
-    <a href="allermuir.html#ALLERMUIR_SPACE_DIVISION" class="nav-pill" style="--accent:#DA5B2B">SPACE DIVISION</a>
+    <a href="allermuir.html#ALLERMUIR_CHAIRS_STOOLS" class="nav-pill" style="--accent:#004A78">Chairs & Stools</a>
+    <a href="allermuir.html#ALLERMUIR_LOUNGE_SOFAS" class="nav-pill" style="--accent:#A12A3F">Lounge & Sofas</a>
+    <a href="allermuir.html#ALLERMUIR_CUSHIONS" class="nav-pill" style="--accent:#DA5B2B">Cushions</a>
+    <a href="allermuir.html#ALLERMUIR_TABLES_STORAGE" class="nav-pill" style="--accent:#006B66">Tables & Storage</a>
+    <a href="allermuir.html#ALLERMUIR_ACOUSTICS" class="nav-pill" style="--accent:#001D34">Acoustics</a>
+    <a href="allermuir.html#ALLERMUIR_SPACE_DIVISION" class="nav-pill" style="--accent:#DA5B2B">Space Division</a>
     </div>
   </nav>
   <main class="main">
-    <nav class="prov-tabs"><a class="ptab" href="allermuir.html">Catálogo de productos<span class="ptab-n">1236</span></a><a class="ptab" href="allermuir-acabados.html">Acabados<span class="ptab-n">0</span></a><a class="ptab active" href="allermuir-lp.html">Lista de precios</a></nav>
+    <div class="prov-head"><h1 class="prov-title">Allermuir · Lista de precios</h1><a class="vig-link" href="listas.html#allermuir" title="Ver vigencia de listas"><span class="vig-chip"></span><span class="vig-doc">Price List V1 · USD</span></a></div><!--/prov-head-->
     <div class="lp-list">
       <div class="lp-item" onclick="document.querySelector('.lp-view').src='lp/allermuir/allermuir_2026_v1.pdf#view=FitH'"><span class="lp-tag">Lista general</span><span class="lp-tit">Allermuir — Lista de precios general 2026 (V1)</span><span class="lp-vig">2026 · USD · 299 págs.</span><a class="lp-btn" onclick="event.stopPropagation()" href="lp/allermuir/allermuir_2026_v1.pdf" target="_blank" rel="noopener">Abrir</a><a class="lp-btn lp-dl" onclick="event.stopPropagation()" href="lp/allermuir/allermuir_2026_v1.pdf" download>Descargar</a></div>
       <div class="lp-item" onclick="document.querySelector('.lp-view').src='lp/allermuir/aldo_2026.pdf#view=FitH'"><span class="lp-tag lp-old">Complemento</span><span class="lp-tit">Aldo</span><span class="lp-vig">2026 · USD</span><a class="lp-btn" onclick="event.stopPropagation()" href="lp/allermuir/aldo_2026.pdf" target="_blank" rel="noopener">Abrir</a><a class="lp-btn lp-dl" onclick="event.stopPropagation()" href="lp/allermuir/aldo_2026.pdf" download>Descargar</a></div>
@@ -412,5 +643,57 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-hi); }
     <p class="pie-vigencia">Allermuir — Lista de precios de uso interno Haworth by Papsa. Confirmar vigencia con el proveedor antes de cotizar.</p>
   </main>
 </div>
+<script id="hw-vig">window.HW_VIG={"ais": {"fecha": "2026-03", "tipo": "lista", "doc": "Express Seating"}, "allermuir": {"fecha": "2026", "tipo": "lista", "doc": "Price List V1 · USD"}, "andreuworld": {"fecha": "2026", "tipo": "lista", "doc": "Lista PVP Latam"}, "byrneesp": {"fecha": "2026", "tipo": "cotizacion", "doc": "Cotizaciones de especiales"}, "dimob": {"fecha": "2025-01", "tipo": "lista", "doc": "Lista de precios"}, "emeco": {"fecha": "2024-01", "tipo": "lista", "doc": "Pricelist · USD"}, "forma": {"fecha": "2026-08-28", "tipo": "lista", "doc": "Lista de precios"}, "formaesp": {"fecha": "2026", "tipo": "cotizacion", "doc": "Cotizaciones de especiales"}, "hwseating": {"fecha": "2025-12", "tipo": "lista", "doc": "Price List"}, "hwmx": {"fecha": "2025-01", "tipo": "lista", "doc": "Social Spaces"}, "nardi": {"fecha": "2023-05", "tipo": "lista", "doc": "Exteriores"}, "wemeet": {"fecha": "2026-10", "tipo": "lista", "doc": "Lista de precios"}, "labenze": {"fecha": "2026", "tipo": "lista", "doc": "Lista de precios"}, "panorama": {"fecha": "2025-09", "tipo": "lista", "doc": "Especiales"}, "lospatrones": {"fecha": "2026", "tipo": "cotizacion", "doc": "Cotizaciones de especiales"}, "made": {"fecha": "2026-08", "tipo": "lista", "doc": "Tarifa"}, "nacionalbancas": {"fecha": "2023", "tipo": "lista", "doc": "Catálogo"}, "quinti": {"fecha": "2026", "tipo": "lista", "doc": "Price List"}, "requiez": {"fecha": "2026", "tipo": "lista", "doc": "Lista A26"}, "stockmerx": {"fecha": "2025-11", "tipo": "lista", "doc": "Lista de stock"}, "technochairs": {"fecha": "2026-08", "tipo": "lista", "doc": "Lista de precios"}, "vaiven": {"fecha": "2026-02", "tipo": "lista", "doc": "Catálogo (incluye modelos 2025/2024)"}, "vycisa": {"fecha": "2025-07", "tipo": "lista", "doc": "Lista V3"}};
+(function(){
+  const MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const LAB = {verde: 'Vigente', amarillo: 'Por revisar', rojo: 'Vencida', cot: 'Por cotización'};
+  // fecha: AAAA, AAAA-MM o AAAA-MM-DD · tipo: lista | cotizacion
+  window.hwVig = function(f, tipo){
+    const p = String(f).split('-').map(Number), now = new Date(), y = now.getFullYear();
+    let txt, m = null, est;
+    if (p.length === 1) txt = p[0] + ' · mes por confirmar';
+    else { txt = (p[2] ? p[2] + ' ' : '') + MES[p[1] - 1] + ' ' + p[0]; m = (y - p[0]) * 12 + (now.getMonth() + 1 - p[1]); }
+    if (tipo === 'cotizacion') est = 'cot';
+    else if (m === null) est = p[0] >= y ? 'amarillo' : 'rojo';
+    else est = m <= 9 ? 'verde' : m <= 12 ? 'amarillo' : 'rojo';
+    return {txt: txt, m: m, est: est, lab: LAB[est]};
+  };
+  window.hwChip = function(el, v, conFecha){
+    if (!el) return;
+    el.className = 'vig-chip est-' + v.est;
+    el.innerHTML = '<i></i>' + v.lab + (conFecha ? ' · ' + v.txt : '');
+  };
+  const b = document.body.dataset;
+  if (b.fecha) {
+    const v = hwVig(b.fecha, b.tipo);
+    document.querySelectorAll('.prov-head .vig-chip').forEach(el => hwChip(el, v, true));
+    const fb = document.querySelector('#ficha .ficha-body');
+    if (fb) {
+      if (v.est === 'rojo' || v.est === 'amarillo') {
+        const a = document.createElement('div');
+        a.className = 'ficha-aviso est-' + v.est;
+        a.innerHTML = v.est === 'rojo'
+          ? '<b>Lista vencida (' + v.txt + ').</b> Confirma precio y disponibilidad con el proveedor antes de cotizar.'
+          : '<b>Lista por revisar (' + v.txt + ').</b> Verifica con el proveedor que siga vigente.';
+        fb.insertBefore(a, fb.firstChild);
+      }
+      if (b.acab) {
+        const l = document.createElement('a');
+        l.className = 'ficha-link ficha-acab'; l.href = 'acabados.html#g-' + b.prov;
+        l.textContent = 'Ver acabados de este proveedor →';
+        fb.appendChild(l);
+      }
+    }
+  }
+  // portada: semáforo en cada proveedor
+  const VD = window.HW_VIG || {};
+  document.querySelectorAll('.home-card[data-prov-card]').forEach(c => {
+    const k = c.dataset.provCard.toLowerCase(), d = VD[k], sub = c.querySelector('.home-card-sub');
+    if (!d || !sub) return;
+    const v = hwVig(d.fecha, d.tipo), s = document.createElement('span');
+    hwChip(s, v, false); s.title = v.txt; sub.prepend(s);
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,19 +1,20 @@
-"""Genera X-lp.html para cada proveedor a partir de los PDF en lp/<proveedor>/.
+"""Después de correr este script: tools/build_hubs.py y tools/brand_2026.py.
+Genera X-lp.html para cada proveedor a partir de los PDF en lp/<proveedor>/.
 Opcional lp/<proveedor>/meta.json: {"archivo.pdf": {"titulo": "...", "vigencia": "..."}}. El primero listado es la lista actual."""
 import re, json, os, html as H
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 S = json.load(open(R + 'tools/split_summary.json'))
 for p, (label, n_prod, n_acab, _) in S.items():
     h = open(R + p + '.html').read()
-    a = h.find('    <nav class="prov-tabs">'); main_open = h[:a]
+    a = h.find('    <div class="search-wrap">'); main_open = re.sub(r'\s*<div class="prov-head">.*?</div><!--/prov-head-->', '', h[:a], flags=re.S)
     main_open = main_open.replace(f'<span class="prov-current">{label}</span>', f'<span class="prov-current">{label} · Lista de precios</span>')
     main_open = re.sub(r'href="#([^"]+)" class="nav-pill"', lambda m: f'href="{p}.html#{m.group(1)}" class="nav-pill"', main_open)
-    tabs = re.search(r'    <nav class="prov-tabs">.*?</nav>\n', h, re.S).group(0)
-    tabs = tabs.replace('class="ptab active"', 'class="ptab"').replace(f'class="ptab" href="{p}-lp.html"', f'class="ptab active" href="{p}-lp.html"')
+    tabs = ''  # 2026: sin pestañas; la navegación va en el encabezado (tools/brand_2026.py)
     d = R + 'lp/' + p + '/'
     pdfs = sorted([x for x in os.listdir(d) if x.lower().endswith('.pdf')], reverse=True) if os.path.isdir(d) else []
     meta = json.load(open(d + 'meta.json')) if os.path.exists(d + 'meta.json') else {}
     order = [k for k in meta if k in pdfs] + [x for x in pdfs if x not in meta]
+    if not order: continue  # sin PDF: X-lp.html redirige a listas.html (tools/build_hubs.py)
     if order:
         body = '    <div class="lp-list">\n'
         for k, fn in enumerate(order):
