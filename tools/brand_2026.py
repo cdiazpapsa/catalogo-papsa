@@ -34,7 +34,7 @@ def has_pdf(p):
 
 def kind_of(fn):
     b = os.path.basename(fn)[:-5]
-    if b in ('index', 'acabados', 'listas'): return b, None
+    if b in ('index', 'acabados', 'listas', 'stock'): return b, None
     if b in S: return 'prov', b
     m = re.match(r'(.+)-lp$', b)
     if m and m.group(1) in S: return 'provlp', m.group(1)
@@ -48,13 +48,13 @@ def header(h, kind, prov):
     label = S[prov][0] if prov else (cur.group(1) if cur else '')
     if kind == 'provlp': label += ' · Lista de precios'
     yr = re.search(r'<span class="badge-year">([^<]*)</span>', h)
-    act = {'index': 0, 'prov': 0, 'acabados': 1, 'listas': 2, 'provlp': 2}[kind]
+    act = {'index': 0, 'prov': 0, 'acabados': 1, 'listas': 2, 'provlp': 2, 'stock': 3}[kind]
     u_acab, u_lp = 'acabados.html', 'listas.html'
     if prov:  # en un proveedor, las pestañas llevan a sus acabados y a su lista
         if S[prov][2]: u_acab = f'acabados.html#g-{prov}'
         u_lp = f'{prov}-lp.html' if has_pdf(prov) else f'listas.html#{prov}'
     sec = ''.join(f'<a href="{u}"' + (' class="active"' if i == act else '') + f'>{t}</a>'
-                  for i, (t, u) in enumerate([('Catálogos', 'index.html'), ('Acabados', u_acab), ('Listas de precios', u_lp)]))
+                  for i, (t, u) in enumerate([('Catálogos', 'index.html'), ('Acabados', u_acab), ('Listas de precios', u_lp), ('Stock', 'stock.html')]))
     sec += f'<span class="prov-current" hidden>{label}</span>'
     if kind == 'index':
         band = [('Good', '#tier-1'), ('Better', '#tier-2'), ('Best', '#tier-3'), ('Especiales', '#tier-4'), ('Buscar', '#search')]
@@ -62,6 +62,8 @@ def header(h, kind, prov):
         band = [(S[p][0], f'#g-{p}') for p in S if S[p][2]] + [('Buscar', '#search')]
     elif kind == 'listas':
         band = [('Vigentes', '#f-verde'), ('Por revisar', '#f-amarillo'), ('Vencidas', '#f-rojo'), ('Por cotización', '#f-cot'), ('Todas', '#f-')]
+    elif kind == 'stock':
+        band = [('Sillería', '#g-silleria'), ('Varios', '#g-varios'), ('Buscar', '#search')]
     else:
         band = [('Todos los catálogos', 'index.html')] + ([('Buscar', '#search')] if kind == 'prov' else [])
     right = f'<span class="badge-year">{yr.group(1)}</span>' if yr and kind in ('prov', 'provlp') else '<span>Haworth by Papsa</span>'

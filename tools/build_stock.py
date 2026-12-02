@@ -1,0 +1,230 @@
+"""Genera stock.html (sección STOCK) a partir de los archivos en vivo de Toluca:
+  'Stock Sillería Toluca (En Vivo).xlsx' y 'Stock Varios Toluca (En Vivo).xlsx' (hoja STOCK ACTUAL).
+No publica precios ni costos (P. Lista, Dealer Discount, Dealer Net, Valor Stock): el sitio es público.
+En tránsito = celda de existencia con relleno rosa (leyenda del archivo) o fecha de llegada futura.
+Uso: python3 tools/build_stock.py <Stock Sillería.xlsx> <Stock Varios.xlsx>   y después tools/brand_2026.py"""
+import re, os, sys, json, glob, datetime as dt, html as H
+import openpyxl
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+TRANSITO = {'FFF9E7F7', 'FFFFE1FF'}
+
+def norm(v): return re.sub(r'\s+', ' ', str(v)).strip() if v is not None else ''
+
+def leer(path, grupo):
+    wb = openpyxl.load_workbook(path, data_only=True)
+    ws = [w for w in wb.worksheets if 'stock actual' in w.title.lower()][0]
+    corte, hdr, cols = None, None, {}
+    for row in ws.iter_rows(min_row=1, max_row=12):
+        for c in row:
+            if isinstance(c.value, dt.datetime) and corte is None: corte = c.value.date()
+            if norm(c.value).upper() == 'CLAVE': hdr = c.row
+        if hdr: break
+    for c in ws[hdr]:
+        k = norm(c.value).upper()
+        if k.startswith('MODELO'): cols['modelo'] = c.column
+        elif k == 'CLAVE': cols['clave'] = c.column
+        elif k.startswith('DESCRIPCI'): cols['desc'] = c.column
+        elif k.startswith('ACABADO'): cols['acab'] = c.column
+        elif k.startswith('PO'): cols['po'] = c.column
+        elif 'DISPONIBLE' in k or 'EXISTENCIA' in k: cols['qty'] = c.column
+        elif 'LLEGADA' in k: cols['eta'] = c.column
+    cur = {'modelo': '', 'clave': '', 'desc': '', 'acab': ''}
+    filas = []
+    for r in range(hdr + 1, ws.max_row + 1):
+        g = lambda k: ws.cell(r, cols[k]) if k in cols else None
+        q = g('qty')
+        if q is None or not isinstance(q.value, (int, float)):
+            continue
+        for k in ('modelo', 'clave', 'desc', 'acab'):
+            v = norm(g(k).value) if g(k) is not None else ''
+            if v:
+                if k == 'clave' and v != cur['clave']: cur['acab'] = ''
+                if k == 'modelo' and v != cur['modelo']: cur.update(clave='', desc='', acab='')
+                cur[k] = v
+        if not cur['clave']: continue
+        eta = g('eta').value if g('eta') is not None else None
+        fill = q.fill.fgColor.rgb if q.fill and q.fill.fill_type == 'solid' and isinstance(q.fill.fgColor.rgb, str) else ''
+        fut = isinstance(eta, dt.datetime) and eta.date() > (corte or dt.date.today())
+        tr = fill in TRANSITO or fut or (isinstance(eta, str) and eta.strip().upper() == 'TBD' and q.value > 0)
+        filas.append(dict(grupo=grupo, modelo=cur['modelo'].replace('\n', ' '), clave=cur['clave'].split(',')[0].strip(),
+                          desc=cur['desc'], acab=cur['acab'], qty=int(q.value), transito=tr,
+                          eta=eta.date().isoformat() if isinstance(eta, dt.datetime) and fut else (eta if isinstance(eta, str) and eta.strip().upper() == 'TBD' else '')))
+    return corte, filas
+
+def agrupar(filas):
+    items = {}
+    for f in filas:
+        k = (f['grupo'], f['modelo'], f['clave'], f['acab'])
+        it = items.setdefault(k, dict(grupo=f['grupo'], modelo=f['modelo'], clave=f['clave'], desc=f['desc'], acab=f['acab'], bodega=0, transito=0, etas=[]))
+        if f['transito']:
+            if f['qty'] > 0: it['transito'] += f['qty']
+            if f['eta'] and f['qty'] > 0: it['etas'].append(f['eta'])
+        else:
+            it['bodega'] += f['qty']
+    for it in items.values():
+        it['bodega'] = max(it['bodega'], 0)
+        e = sorted(x for x in it['etas'] if x != 'TBD')
+        it['eta'] = e[0] if e else ('TBD' if it['etas'] else '')
+    return list(items.values())
+
+def imagenes():
+    """Imagen por clave tomada de las tarjetas del catálogo (primero Stock Merx)."""
+    out = {}
+    pages = ['stockmerx.html'] + sorted(p for p in glob.glob(R + '*.html') if os.path.basename(p) not in ('stockmerx.html', 'acabados.html', 'listas.html', 'stock.html', 'index.html'))
+    for p in pages:
+        h = open(p if p.startswith('/') else R + p, encoding='utf-8').read()
+        a = h.find('<script id="imgdata"')
+        if a < 0: continue
+        a = h.find('>', a) + 1; b = h.find('</script>', a)
+        try: I = json.loads(h[a:b])
+        except Exception: continue
+        for m in re.finditer(r'<img data-i="(\d+)"[^>]*>.*?<div class="clave">([^<]+)', h, re.S):
+            k = m.group(2).strip().upper()
+            if k and k not in out: out[k] = (I[int(m.group(1))], p.endswith('stockmerx.html'))
+    return out
+
+def main(p_sil, p_var):
+    c1, f1 = leer(p_sil, 'Sillería')
+    c2, f2 = leer(p_var, 'Varios')
+    items = agrupar(f1 + f2)
+    IMG = imagenes(); imgs = []; imap = {}
+    # respaldo por modelo: foto whitesweep del catálogo Haworth | Seating
+    hs = open(R + 'hwseating.html', encoding='utf-8').read(); a = hs.find('>', hs.find('<script id="imgdata"')) + 1
+    HI = json.loads(hs[a:hs.find('</script>', a)])
+    NOM = {}
+    for m in re.finditer(r'<img data-i="(\d+)"[^>]*>.*?<div class="nombre">([^<]+)', hs, re.S): NOM.setdefault(m.group(2).strip(), HI[int(m.group(1))])
+    MODELO = {'very': 'Very Task Chair', 'zody basic': 'Zody Task Chair'}
+    def img_for(clave, modelo=''):
+        mm = MODELO.get(modelo.lower().strip())
+        if mm and mm in NOM and not IMG.get(clave.upper()):
+            cand = NOM[mm]
+            if cand not in imap: imap[cand] = len(imgs); imgs.append(cand)
+            return imap[cand]
+        k = clave.upper()
+        hit = IMG.get(k) or next((v for kk, v in IMG.items() if v[1] and len(kk) >= 6 and (k.startswith(kk) or kk.startswith(k))), None)
+        if not hit: return None
+        cand = hit[0]
+        if cand not in imap: imap[cand] = len(imgs); imgs.append(cand)
+        return imap[cand]
+    return c1, c2, items, img_for, imgs
+
+MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']
+def fecha(iso):
+    if not iso or iso == 'TBD': return 'fecha por confirmar'
+    y, m, d = map(int, iso.split('-')); return f'{d} {MES[m-1]} {y}'
+
+def estado(it):
+    if it['bodega'] >= 10: return 'disp', 'Disponible'
+    if it['bodega'] > 0: return 'poco', 'Pocas piezas'
+    if it['transito'] > 0: return 'trans', 'En tránsito'
+    return 'agot', 'Agotado'
+
+def cap(t):
+    t = t.strip()
+    return t if re.search(r'[a-z]', t) else t.title()
+
+def pagina(c1, c2, items, img_for, imgs):
+    T = open(R + 'forma.html', encoding='utf-8').read()
+    head = T[:T.find('<div class="layout">')]
+    head = re.sub(r'<title>[^<]*</title>', '<title>Stock — Catálogos de Proveedores Papsa</title>', head)
+    head = re.sub(r'<span class="prov-current"[^>]*>[^<]*</span>', '<span class="prov-current">Stock</span>', head)
+    head = re.sub(r'<body[^>]*>', '<body>', head)
+    orden = {'disp': 0, 'poco': 1, 'trans': 2, 'agot': 3}
+    grupos, side, n = {}, '', {'disp': 0, 'poco': 0, 'trans': 0, 'agot': 0}
+    for it in items: grupos.setdefault(it['grupo'], {}).setdefault(cap(it['modelo']), []).append(it)
+    body = ''
+    for g, mods in grupos.items():
+        gid = 'g-' + re.sub(r'[^a-z]', '', g.lower().replace('í', 'i'))
+        body += f'    <div class="st-group" id="{gid}"><div class="prov-group-head"><h2>{g}</h2><span>{sum(len(v) for v in mods.values())} claves</span></div>\n'
+        side += f'    <div class="sidebar-label">{g}</div>\n'
+        for mod, its in mods.items():
+            mid = gid + '-' + re.sub(r'[^a-z0-9]+', '-', mod.lower()).strip('-')
+            its.sort(key=lambda x: (orden[estado(x)[0]], -x['bodega']))
+            tot = sum(x['bodega'] for x in its)
+            side += f'<a class="nav-pill" href="#{mid}" style="--accent:#001D34">{H.escape(mod)}</a>\n'
+            body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} pzas en bodega</span></div><div class="st-grid">\n'
+            for it in its:
+                e, lab = estado(it); n[e] += 1
+                i = img_for(it['clave'], it['modelo'])
+                pic = f'<img data-i="{i}" alt="{H.escape(it["clave"])}" loading="lazy">' if i is not None else '<span class="st-ph">Sin imagen</span>'
+                tr = (f'<div class="st-tr">+{it["transito"]:,} en tránsito · llega {fecha(it["eta"])}</div>' if it['transito'] else '')
+                body += (f'        <div class="st-card est-{e}" data-est="{e}"><div class="st-img">{pic}</div><div class="st-body">'
+                         f'<span class="st-chip"><i></i>{lab}</span>'
+                         f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>'
+                         f'<div class="st-desc">{H.escape(it["desc"])}</div>'
+                         + (f'<div class="st-acab">{H.escape(it["acab"])}</div>' if it['acab'] else '') +
+                         f'<div class="st-qty"><b>{it["bodega"]:,}</b> pzas en bodega</div>{tr}</div></div>\n')
+            body += '      </div></div>\n'
+        body += '    </div>\n'
+    tb = sum(x['bodega'] for x in items); tt = sum(x['transito'] for x in items)
+    corte = lambda c: f'<span class="st-corte" data-f="{c.isoformat()}"></span>{fecha(c.isoformat())}'
+    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de la bodega Toluca para entrega inmediata, tomadas de los archivos «Stock Sillería Toluca (En Vivo)» '
+            f'y «Stock Varios Toluca (En Vivo)». Confirma disponibilidad con Compras antes de comprometer cantidades con el cliente.</p>'
+            f'<p class="st-cortes">Sillería al {corte(c1)} · Varios al {corte(c2)}</p></div>\n'
+            f'    <div class="lt-resumen st-kpis"><div class="lt-card est-verde"><b>{tb:,}</b><span>piezas en bodega</span></div>'
+            f'<div class="lt-card st-k-tr"><b>{tt:,}</b><span>piezas en tránsito</span></div>'
+            f'<div class="lt-card est-amarillo"><b>{n["disp"] + n["poco"]}</b><span>claves con existencia</span></div>'
+            f'<div class="lt-card est-cot"><b>{n["agot"]}</b><span>claves agotadas</span></div></div>\n'
+            '    <div class="hub-filters"><div class="chips" id="f-est"><span class="chips-l">Mostrar</span>'
+            '<button class="chip on" data-v="exist">Con existencia o en tránsito</button><button class="chip" data-v="">Todo</button>'
+            '<button class="chip" data-v="disp">Disponible</button><button class="chip" data-v="poco">Pocas piezas</button>'
+            '<button class="chip" data-v="trans">En tránsito</button><button class="chip" data-v="agot">Agotado</button></div></div>\n'
+            '    <div class="search-wrap">\n      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n'
+            '        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n      </svg>\n'
+            '      <input type="text" id="search" placeholder="Buscar en stock por clave, modelo, descripción o acabado…">\n'
+            '      <span id="result-count"></span>\n    </div>\n' + body +
+            '    <p class="pie-vigencia">Stock de uso interno Haworth by Papsa. Existencias sujetas a confirmación; sin precios publicados. '
+            'Para actualizar: tools/build_stock.py con los archivos en vivo más recientes.</p>\n')
+    side += '    <div class="sidebar-label" id="cats-label">Catálogos</div>\n<a class="prov-item" href="stockmerx.html">Catálogo Stock Merx<span class="pi-n">→</span></a>\n'
+    js = """<script>
+(function(){
+  const I = JSON.parse(document.getElementById('imgdata').textContent);
+  document.querySelectorAll('img[data-i]').forEach(e => { e.src = I[+e.dataset.i]; });
+  let f = 'exist';
+  function apply(){
+    const q = document.getElementById('search').value.toLowerCase().trim(); let n = 0;
+    document.querySelectorAll('.st-mod').forEach(m => {
+      let v = 0;
+      m.querySelectorAll('.st-card').forEach(c => {
+        const e = c.dataset.est;
+        const okf = f === '' || (f === 'exist' ? e !== 'agot' : e === f);
+        const ok = okf && (!q || (c.textContent + ' ' + m.querySelector('h3').textContent).toLowerCase().includes(q));
+        c.style.display = ok ? '' : 'none'; if (ok) v++;
+      });
+      m.style.display = v ? '' : 'none'; n += v;
+    });
+    document.querySelectorAll('.st-group').forEach(g => g.style.display = [...g.querySelectorAll('.st-mod')].some(m => m.style.display !== 'none') ? '' : 'none');
+    document.getElementById('result-count').textContent = n + ' clave' + (n !== 1 ? 's' : '');
+  }
+  document.querySelectorAll('#f-est .chip').forEach(b => b.addEventListener('click', () => {
+    f = b.dataset.v; document.querySelectorAll('#f-est .chip').forEach(x => x.classList.toggle('on', x === b)); apply();
+  }));
+  document.getElementById('search').addEventListener('input', apply);
+  document.addEventListener('click', e => {
+    const cp = e.target.closest('.cp'); if (!cp) return;
+    try { navigator.clipboard.writeText(cp.dataset.clave); } catch (err) {}
+    cp.textContent = '✓'; setTimeout(() => cp.textContent = '⧉', 1100);
+  });
+  const hoy = new Date();
+  document.querySelectorAll('.st-corte').forEach(s => {
+    const p = s.dataset.f.split('-').map(Number), d = Math.round((hoy - new Date(p[0], p[1]-1, p[2])) / 864e5);
+    s.className = 'vig-chip st-corte est-' + (d <= 7 ? 'verde' : d <= 30 ? 'amarillo' : 'rojo'); s.innerHTML = '<i></i>';
+    s.title = d <= 0 ? 'Actualizado hoy' : 'Hace ' + d + ' día' + (d !== 1 ? 's' : '');
+  });
+  apply();
+})();
+</script>"""
+    out = (head + '<div class="layout">\n  <nav class="sidebar">\n' + side + '  </nav>\n  <main class="main">\n' + main +
+           '  </main>\n</div>\n<script id="imgdata" type="application/json">' + json.dumps(imgs) + '</script>\n' + js + '\n</body>\n</html>\n')
+    open(R + 'stock.html', 'w', encoding='utf-8').write(out)
+    print(f'stock.html: {len(items)} claves · {tb:,} pzas en bodega · {tt:,} en tránsito · {len(imgs)} imágenes')
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == '--debug':
+    a = sys.argv[2:] or sorted(glob.glob('/home/claude/stock/*Siller*En Vivo).xlsx'))[:1] + sorted(glob.glob('/home/claude/stock/*Varios*En Vivo).xlsx'))[:1]
+    c1, c2, items, img_for, imgs = main(*a)
+    print(c1, c2, len(items))
+    for it in items: print(it['grupo'], '|', it['modelo'], '|', it['clave'], '|', it['acab'][:25].replace('\n', ' '), '| B', it['bodega'], '| T', it['transito'], it['eta'], '| img', img_for(it['clave']) is not None)
+
+elif __name__ == '__main__':
+    a = sys.argv[1:] or sorted(glob.glob('/home/claude/stock/*Siller*En Vivo).xlsx'))[:1] + sorted(glob.glob('/home/claude/stock/*Varios*En Vivo).xlsx'))[:1]
+    pagina(*main(*a))
