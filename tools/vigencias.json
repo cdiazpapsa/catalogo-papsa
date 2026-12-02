@@ -8,7 +8,7 @@
  "emeco":          {"fecha": "2024-01",    "tipo": "lista",      "doc": "Pricelist · USD"},
  "forma":          {"fecha": "2026-08-28", "tipo": "lista",      "doc": "Lista de precios"},
  "formaesp":       {"fecha": "2026",       "tipo": "cotizacion", "doc": "Cotizaciones de especiales"},
- "hwseating":      {"fecha": "2025-12",    "tipo": "lista",      "doc": "Price List"},
+ "hwseating":      {"fecha": "2026-12",    "tipo": "lista",      "doc": "Seating NA Price List · USD"},
  "hwmx":           {"fecha": "2025-01",    "tipo": "lista",      "doc": "Social Spaces"},
  "nardi":          {"fecha": "2023-05",    "tipo": "lista",      "doc": "Exteriores"},
  "wemeet":         {"fecha": "2026-10",    "tipo": "lista",      "doc": "Lista de precios"},
