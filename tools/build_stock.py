@@ -97,6 +97,7 @@ def imagenes():
     return out
 
 # Modelos publicados (solo de Stock Sillería). Para agregar uno, añádelo aquí con el nombre de la columna Modelo.
+KITS = {'Zody I Std (Kits)': 'Zody I Std · kit'}  # modelo → nombre de la tarjeta
 MODELOS = ['Charles', 'James', 'Andy', 'Very', 'Zody Basic', 'Zody I Std (Kits)', 'Zody II', 'Bolton']
 
 def main(p_sil, p_var):
@@ -106,6 +107,15 @@ def main(p_sil, p_var):
     items = [it for it in agrupar(f1) if re.sub(r'\s+', ' ', it['modelo']).strip().lower() in want]
     orden_m = {m.lower(): i for i, m in enumerate(MODELOS)}
     items.sort(key=lambda it: orden_m[re.sub(r'\s+', ' ', it['modelo']).strip().lower()])
+    # Kits por componentes: una silla = un juego completo de componentes (sillas armables = el mínimo entre componentes)
+    for kit in KITS:
+        comps = [it for it in items if it['modelo'].strip().lower() == kit.lower()]
+        if not comps: continue
+        pos = sorted({c['po'] for c in comps if c['po']})
+        uno = dict(grupo=comps[0]['grupo'], modelo=comps[0]['modelo'], clave=KITS[kit], desc='', acab='', po=' · '.join(pos),
+                   bodega=min(c['bodega'] for c in comps), transito=min(c['transito'] for c in comps), eta='',
+                   comps=[(c['clave'], c['acab'], c['bodega']) for c in comps])
+        i0 = items.index(comps[0]); items = [it for it in items if it not in comps]; items.insert(i0, uno)
     IMG = imagenes(); imgs = []; imap = {}
     # respaldo por modelo: foto whitesweep del catálogo Haworth | Seating
     hs = open(R + 'hwseating.html', encoding='utf-8').read(); a = hs.find('>', hs.find('<script id="imgdata"')) + 1
@@ -113,6 +123,11 @@ def main(p_sil, p_var):
     NOM = {}
     for m in re.finditer(r'<img data-i="(\d+)"[^>]*>.*?<div class="nombre">([^<]+)', hs, re.S): NOM.setdefault(m.group(2).strip(), HI[int(m.group(1))])
     MODELO = {'very': 'Very Task Chair', 'zody basic': 'Zody Task Chair'}
+    # foto propia por modelo (brand/stock): whitesweep de la librería Haworth
+    import base64
+    ARCH = {'zody i std (kits)': 'brand/stock/zody-classic-negra.jpg'}  # Zody Classic Office Chair – Black Wellington Black Black
+    for k, f in ARCH.items():
+        if os.path.exists(R + f): NOM['__' + k] = 'data:image/jpeg;base64,' + base64.b64encode(open(R + f, 'rb').read()).decode(); MODELO[k] = '__' + k
     def img_for(clave, modelo=''):
         mm = MODELO.get(modelo.lower().strip())
         if mm and mm in NOM and not IMG.get(clave.upper()):
@@ -160,8 +175,9 @@ def pagina(c1, c2, items, img_for, imgs):
             mid = gid + '-' + re.sub(r'[^a-z0-9]+', '-', mod.lower()).strip('-')
             its.sort(key=lambda x: (x['clave'], orden[estado(x)[0]], x['po']))
             tot = sum(x['bodega'] for x in its)
+            unidad = 'sillas en bodega' if any(x.get('comps') for x in its) else 'pzas en bodega'
             side += f'<a class="nav-pill" href="#{mid}" style="--accent:#001D34">{H.escape(mod)}</a>\n'
-            body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} pzas en bodega</span></div><div class="st-grid">\n'
+            body += f'      <div class="st-mod" id="{mid}"><div class="st-mod-head"><h3>{H.escape(mod)}</h3><span>{tot:,} {unidad}</span></div><div class="st-grid">\n'
             for it in its:
                 e, lab = estado(it); n[e] += 1
                 i = img_for(it['clave'], it['modelo'])
@@ -169,10 +185,11 @@ def pagina(c1, c2, items, img_for, imgs):
                 tr = (f'<div class="st-tr">+{it["transito"]:,} en tránsito · llega {fecha(it["eta"])}</div>' if it['transito'] else '')
                 body += (f'        <div class="st-card est-{e}" data-est="{e}"><div class="st-img">{pic}</div><div class="st-body">'
                          f'<span class="st-chip"><i></i>{lab}</span>'
-                         f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>'
-                         f'<div class="st-po">PO {H.escape(it["po"] or "—")}</div>'
-                         + (f'<div class="st-acab">{H.escape(it["acab"])}</div>' if it['acab'] else '') +
-                         f'<div class="st-qty"><b>{it["bodega"]:,}</b> pzas en bodega</div>{tr}</div></div>\n')
+                         + (f'<div class="st-clave">{H.escape(it["clave"])}</div>' if it.get('comps') else f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>')
+                         + f'<div class="st-po">PO {H.escape(it["po"] or "—")}</div>'
+                         + (f'<div class="st-acab">{H.escape(it["acab"])}</div>' if it['acab'] else '')
+                         + (('<ul class="st-comps">' + ''.join(f'<li><span>{H.escape(c)}</span>{H.escape(a.replace(chr(10), " "))} · {q}</li>' for c, a, q in it['comps']) + '</ul>') if it.get('comps') else '') +
+                         f'<div class="st-qty"><b>{it["bodega"]:,}</b> {"sillas armables" if it.get("comps") else "pzas"} en bodega</div>{tr}</div></div>\n')
             body += '      </div></div>\n'
         body += '    </div>\n'
     tb = sum(x['bodega'] for x in items); tt = sum(x['transito'] for x in items)
