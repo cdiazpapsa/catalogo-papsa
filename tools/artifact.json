@@ -1,0 +1,2 @@
+{"slug": "2661afb3-bbe9-40f0-991b-c4bc372fbb28", "url": "https://claude.ai/artifact/5jtkd23gzvA16DKMEnyxpP",
+ "nota": "Espejo del sitio. GitHub es la versión maestra. Tras cada publicación en GitHub, republicar en el artifact los archivos cambiados (patch). Límites: 32 MiB por archivo, 256 MiB por artifact. Las listas de Andreu World NO van en el artifact: andreuworld-lp.html del artifact enlaza a GitHub Pages (generar variante con iframe quitado)."}
