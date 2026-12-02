@@ -49,8 +49,12 @@ def header(h, kind, prov):
     if kind == 'provlp': label += ' · Lista de precios'
     yr = re.search(r'<span class="badge-year">([^<]*)</span>', h)
     act = {'index': 0, 'prov': 0, 'acabados': 1, 'listas': 2, 'provlp': 2}[kind]
+    u_acab, u_lp = 'acabados.html', 'listas.html'
+    if prov:  # en un proveedor, las pestañas llevan a sus acabados y a su lista
+        if S[prov][2]: u_acab = f'acabados.html#g-{prov}'
+        u_lp = f'{prov}-lp.html' if has_pdf(prov) else f'listas.html#{prov}'
     sec = ''.join(f'<a href="{u}"' + (' class="active"' if i == act else '') + f'>{t}</a>'
-                  for i, (t, u) in enumerate([('Catálogos', 'index.html'), ('Acabados', 'acabados.html'), ('Listas de precios', 'listas.html')]))
+                  for i, (t, u) in enumerate([('Catálogos', 'index.html'), ('Acabados', u_acab), ('Listas de precios', u_lp)]))
     sec += f'<span class="prov-current" hidden>{label}</span>'
     if kind == 'index':
         band = [('Good', '#tier-1'), ('Better', '#tier-2'), ('Best', '#tier-3'), ('Especiales', '#tier-4'), ('Buscar', '#search')]
@@ -59,10 +63,7 @@ def header(h, kind, prov):
     elif kind == 'listas':
         band = [('Vigentes', '#f-verde'), ('Por revisar', '#f-amarillo'), ('Vencidas', '#f-rojo'), ('Por cotización', '#f-cot'), ('Todas', '#f-')]
     else:
-        lab = S[prov][0]
-        band = ([(f'Acabados de {lab}', f'acabados.html#g-{prov}')] if S[prov][2] else []) + \
-               [(f'Lista de precios de {lab}', f'{prov}-lp.html' if has_pdf(prov) else f'listas.html#{prov}'),
-                ('Todos los catálogos', 'index.html')] + ([('Buscar', '#search')] if kind == 'prov' else [])
+        band = [('Todos los catálogos', 'index.html')] + ([('Buscar', '#search')] if kind == 'prov' else [])
     right = f'<span class="badge-year">{yr.group(1)}</span>' if yr and kind in ('prov', 'provlp') else '<span>Haworth by Papsa</span>'
     return ('<header class="masthead hw26">\n'
             '  <div class="hw-util"><div class="hw-util-l"><a class="hw-tab" href="index.html">Catálogos de Proveedores</a>'
@@ -102,8 +103,7 @@ def run(fn):
                 return f'<a class="hbtn" href="acabados.html#g-{p}" onclick="event.stopPropagation()">Acabados</a>' if S[p][2] else ''
             return f'<a class="hbtn" href="{p + "-lp.html" if has_pdf(p) else "listas.html#" + p}" onclick="event.stopPropagation()">Lista de precios</a>'
         s = re.sub(r'<a class="hbtn[^"]*" href="([a-z]+)(-acabados|-lp)\.html"[^>]*>[^<]*</a>', hb, s)
-        s = re.sub(r'<a class="hbtn" href="(?:acabados\.html#g-|listas\.html#)([a-z]+)"[^>]*>[^<]*</a>',
-                   lambda m: m.group(0), s)
+        s = re.sub(r'<a class="hbtn" href="(?:acabados\.html#g-[a-z]+|listas\.html#[a-z]+|[a-z]+-lp\.html)"[^>]*>[^<]*</a>', '', s)
     vjs = f'<script id="hw-vig">window.HW_VIG={json.dumps(V, ensure_ascii=False)};\n{VJS}</script>'
     if '<script id="hw-vig">' in s: s = re.sub(r'<script id="hw-vig">.*?</script>', lambda m: vjs, s, flags=re.S)
     else: s = s.replace('</body>', vjs + '\n</body>', 1)
