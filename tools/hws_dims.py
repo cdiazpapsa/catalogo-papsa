@@ -23,8 +23,9 @@ CSS = ('<style id="hw-ficha-feats">.card .feats{display:none}'
        '#f-feats{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:.82rem;line-height:1.45;color:var(--petrol,#001D34)}'
        '#f-feats:empty{display:none}#f-feats b{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:4px}'
        '#f-feats ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}#f-feats li span{font-weight:600;margin-right:5px}'
-       '#f-feats .gn{margin-top:6px;color:#4D6171;font-style:italic}</style>')
-if 'id="hw-ficha-feats"' not in s: s = s.replace('</head>', CSS + '</head>', 1)
+       '#f-feats .gn{margin-top:6px;color:#4D6171;font-style:italic}'
+       '#ficha:has(#f-feats:not(:empty)) .ficha-img img{max-height:30vh}</style>')
+s = re.sub(r'<style id="hw-ficha-feats">.*?</style>', '', s, flags=re.S).replace('</head>', CSS + '</head>', 1)
 a = "'<div class=\"ficha-dims\" id=\"f-dims\"></div>' +"
 if 'id="f-feats"' not in s:
     assert s.count(a) == 1; s = s.replace(a, a + "\n  '<div id=\"f-feats\"></div>' +")

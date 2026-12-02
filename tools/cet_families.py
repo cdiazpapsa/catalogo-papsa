@@ -28,6 +28,14 @@ FAMS = {
        ('Base', 'Aluminum (Hard/Soft) · Plastic (Hard/Soft/Two-tone) · Aluminum Standard (Two-tone/White)'),
        ('Opcionales', 'Stain Repellent')]},
   ]},
+  'HWSEATING_ZODY': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
+    {'pre': 'SZT', 'rx': r'^SZT-', 'n': 'Zody Task Chair', 'feats': [('Surface', 'Fabric · Leather · Faux Leather'), ('Back', 'Mesh'), ('Arm', 'None · Height adj. · 4D'),
+       ('Lumbar', 'None · Lumbar · PAL'), ('Adjustments', 'Back Stop · Back Stop w. Forward Tilt'), ('Seat', 'Fixed · Adjustable'),
+       ('Base', 'Plastic · Standard · Low'), ('Casters', 'Hard · Soft'), ('Fabric Treatment', 'None · Stain Repellent'), ('Opcionales', 'Value Model')]},
+    {'pre': 'SZTC', 'rx': r'^SZTC-', 'n': 'Zody Task Stool', 'feats': [('Surface', 'Fabric · Leather · Faux Leather'), ('Back', 'Mesh'), ('Arm', 'None · Height adj. · 4D'),
+       ('Lumbar', 'None · Lumbar · PAL'), ('Seat', 'Fixed · Adjustable'),
+       ('Base', 'Plastic · Standard'), ('Casters', 'Hard · Soft'), ('Fabric Treatment', 'None · Stain Repellent'), ('Opcionales', 'Value Model')]},
+  ], 'gn': 'Grado a cotizar según el material de Surface y del respaldo (malla o knit).'},
 }
 CSS = ('<style id="hw-cet">.card.cetcard .feats{margin-top:4px;padding-top:6px;border-top:1px solid var(--border);font-size:.72rem;line-height:1.4;color:var(--petrol,#001D34)}'
        '.card.cetcard .feats b{display:block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:3px}'
@@ -41,10 +49,14 @@ for sid, F in FAMS.items():
     if j < 0: j = s.index('</main>', i)
     sec = s[i:j]
     if 'cetcard' in sec: print(sid, 'ya agrupada'); continue
+    raw = re.findall(r'        <div id="p-([^"]+)" class="card[^"]*"[^>]*>.*?\n          </div>\n        </div>', sec, re.S)
+    blocks = re.findall(r'(        <div id="p-([^"]+)" class="card[^"]*"[^>]*>.*?\n          </div>\n        </div>)', sec, re.S)
+    tipo_of = lambda cid: next((t for t in F['tipos'] if re.search(t.get('rx', '^' + re.escape(t['pre'])), cid)), None)
+    otros = [b for b, cid in blocks if not tipo_of(cid)]
     cards = re.findall(r'<div id="p-([^"]+)" class="card[^"]*" data-pg="(\d+)">\s*<div class="card-img"><img data-i="(\d+)"[^>]*></div>.*?<div class="dims">(.*?)</div>', sec, re.S)
     out = []; rows = []
     for t in F['tipos']:
-        c = next(x for x in cards if x[0].startswith(t['pre']))
+        c = next(x for x in cards if tipo_of(x[0]) is t)
         dims = inch(c[3]); fe = ''.join(f'<li><span>{html.escape(k)}</span>{html.escape(v)}</li>' for k, v in t['feats'])
         out.append(f'''        <div id="p-{t['pre']}" class="card cetcard" data-pg="{c[1]}">
           <div class="card-img"><img data-i="{c[2]}" alt="{t['pre']}" loading="lazy"></div>
@@ -53,18 +65,19 @@ for sid, F in FAMS.items():
             <div class="nombre">{html.escape(t['n'])}</div>
             <div class="clave">{t['pre']}<button class="cp" data-clave="{t['pre']}" title="Copiar clave">⧉</button></div>
             <div class="dims">{dims}</div>
-            <div class="feats"><b>Ajustes a elegir</b><ul>{fe}</ul><div class="gn">Grado a cotizar según el material de Seat y Back.</div></div>
+            <div class="feats"><b>Ajustes a elegir</b><ul>{fe}</ul><div class="gn">{F.get('gn', 'Grado a cotizar según el material de Seat y Back.')}</div></div>
           </div>
         </div>''')
         rows.append({'p': F['prov'], 'id': 'p-' + t['pre'], 't': ' '.join(v for _, v in t['feats']).lower(), 'n': t['n'], 'c': t['pre'], 'd': dims[:40]})
     head = re.search(r'^.*?<div class="grid">\n', sec, re.S).group(0)
+    out += otros
     head = re.sub(r'section-count">\d+ productos', f'section-count">{len(out)} productos', head)
     s = s[:i] + head + '\n'.join(out) + '\n      </div>\n    </div>\n\n    ' + s[j:]
     if 'id="hw-cet"' not in s: s = s.replace('</head>', CSS + '</head>', 1)
     open(fn, 'w').write(s)
     # índice global
     ix = f'{R}/index.html'; t = open(ix).read()
-    pres = '|'.join(x['pre'] for x in F['tipos'])
+    pres = '|'.join(x.get('rx', '^' + re.escape(x['pre'])).lstrip('^') for x in F['tipos'])
     pat = re.compile(r'\{"p": "' + F['prov'] + r'", "id": "p-(?:' + pres + r')[^"]*", "t": "(?:[^"\\]|\\.)*", "n": "(?:[^"\\]|\\.)*", "c": "[^"]*", "d": "(?:[^"\\]|\\.)*"\}(?:, )?')
     ms = list(pat.finditer(t))
     if ms:
