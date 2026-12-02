@@ -1,7 +1,7 @@
 """Genera stock.html (sección STOCK) a partir de los archivos en vivo de Toluca:
   'Stock Sillería Toluca (En Vivo).xlsx' y 'Stock Varios Toluca (En Vivo).xlsx' (hoja STOCK ACTUAL).
 No publica precios ni costos (P. Lista, Dealer Discount, Dealer Net, Valor Stock): el sitio es público.
-En tránsito = celda de existencia con relleno rosa (leyenda del archivo) o fecha de llegada futura.
+En tránsito = celda de existencia con el relleno rosa de la leyenda «En Tránsito». Las filas ocultas en el Excel no se publican.
 Uso: python3 tools/build_stock.py <Stock Sillería.xlsx> <Stock Varios.xlsx>   y después tools/brand_2026.py"""
 import re, os, sys, json, glob, datetime as dt, html as H
 import openpyxl
@@ -28,6 +28,17 @@ def leer(path, grupo):
         elif k.startswith('PO'): cols['po'] = c.column
         elif 'DISPONIBLE' in k or 'EXISTENCIA' in k: cols['qty'] = c.column
         elif 'LLEGADA' in k: cols['eta'] = c.column
+    def color(c):
+        f = c.fill.fgColor if c.fill and c.fill.fill_type == 'solid' else None
+        if f is None: return None
+        return ('theme', f.theme, round(f.tint or 0, 2)) if f.type == 'theme' else ('rgb', f.rgb)
+    # leyenda del archivo: celda «En Bodega» y celda «En Tránsito»
+    ley = {}
+    for row in ws.iter_rows(min_row=1, max_row=hdr):
+        for c in row:
+            t = norm(c.value).lower()
+            if t == 'en tránsito': ley['tr'] = color(c)
+            if t == 'en bodega': ley['bo'] = color(c)
     cur = {'modelo': '', 'clave': '', 'desc': '', 'acab': ''}
     filas = []
     for r in range(hdr + 1, ws.max_row + 1):
@@ -42,14 +53,15 @@ def leer(path, grupo):
                 if k == 'modelo' and v != cur['modelo']: cur.update(clave='', desc='', acab='')
                 cur[k] = v
         if not cur['clave']: continue
+        if ws.row_dimensions[r].hidden: continue  # filas ocultas en el Excel no se publican
         eta = g('eta').value if g('eta') is not None else None
-        fill = q.fill.fgColor.rgb if q.fill and q.fill.fill_type == 'solid' and isinstance(q.fill.fgColor.rgb, str) else ''
-        fut = isinstance(eta, dt.datetime) and eta.date() > (corte or dt.date.today())
-        tr = fill in TRANSITO or fut or (isinstance(eta, str) and eta.strip().upper() == 'TBD' and q.value > 0)
+        col = color(q)
+        rosa = col == ley.get('tr') or (col and col[0] == 'rgb' and col[1] in TRANSITO) or (col and col[0] == 'theme' and col[1] == 8)
+        tr = bool(rosa)
         po = norm(g('po').value) if g('po') is not None else ''
         filas.append(dict(grupo=grupo, po=po, modelo=cur['modelo'].replace('\n', ' '), clave=cur['clave'].split(',')[0].strip(),
                           desc=cur['desc'], acab=cur['acab'], qty=int(q.value), transito=tr,
-                          eta=eta.date().isoformat() if isinstance(eta, dt.datetime) and fut else (eta if isinstance(eta, str) and eta.strip().upper() == 'TBD' else '')))
+                          eta=eta.date().isoformat() if isinstance(eta, dt.datetime) and tr else (eta if isinstance(eta, str) and eta.strip().upper() == 'TBD' else '')))
     return corte, filas
 
 def agrupar(filas):
