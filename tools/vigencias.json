@@ -3,6 +3,7 @@
  "ais":            {"fecha": "2026-03",    "tipo": "lista",      "doc": "Express Seating"},
  "allermuir":      {"fecha": "2026",       "tipo": "lista",      "doc": "Price List V1 · USD"},
  "andreuworld":    {"fecha": "2026",       "tipo": "lista",      "doc": "Lista PVP Latam"},
+ "buzzispace":     {"fecha": "2027-01",    "tipo": "lista",      "doc": "Price List 2027 · USD"},
  "byrneesp":       {"fecha": "2026",       "tipo": "cotizacion", "doc": "Cotizaciones de especiales"},
  "dimob":          {"fecha": "2025-01",    "tipo": "lista",      "doc": "Lista de precios"},
  "emeco":          {"fecha": "2024-01",    "tipo": "lista",      "doc": "Pricelist · USD"},

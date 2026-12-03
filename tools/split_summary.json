@@ -17,6 +17,16 @@
   0,
   []
  ],
+ "buzzispace": [
+  "BuzziSpace",
+  129,
+  15,
+  [
+   "BUZZISPACE_ACABADOS_FIELTROS",
+   "BUZZISPACE_TELAS_CAT",
+   "BUZZISPACE_ACABADOS_PIEL"
+  ]
+ ],
  "byrneesp": [
   "Byrne Especiales",
   54,

@@ -1,0 +1,188 @@
+"""Genera el catálogo de BuzziSpace (tier Best) a partir de tools/buzzispace_2027.json
+(familias de la Recommended Retail Price List 2027 · USD, con dibujo de línea tomado del PDF).
+- buzzispace.html: una tarjeta por familia; en la ficha se listan modelos y materiales.
+- buzzispace-acabados.html: fieltros, telas por categoría (CAT A–E) y piel de la tabla de aplicación (pág. 142).
+- Registra el proveedor en split_summary, vigencias, lp/buzzispace/meta.json, portada, búsqueda y barras laterales.
+Después: python3 tools/build_lp.py && python3 tools/build_hubs.py && python3 tools/brand_2026.py"""
+import re, json, os, io, base64, html as H
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+P, KEY, LABEL, BADGE = 'buzzispace', 'BUZZISPACE', 'BuzziSpace', 'BZS'
+PDF = 'pricelist2027_q1_usd_20261120.pdf'
+D = json.load(open(R + 'tools/buzzispace_2027.json', encoding='utf-8'))
+C, F = D['C'], D['F']
+ORDER = ['MURO', 'TECHO', 'LUZ', 'DIV', 'ESC', 'CAB', 'ASI', 'MES', 'ACC']
+ACC = '#004A78'
+def read(p): return open(R + p, encoding='utf-8').read()
+def write(p, s): open(R + p, 'w', encoding='utf-8').write(s)
+e = H.escape
+
+# ── plantilla (Haworth Seating ya trae la ficha con "Ajustes a elegir") ──
+T = read('hwseating.html')
+head = T[:T.find('<div class="layout">')]
+head = re.sub(r'<title>[^<]*</title>', f'<title>{LABEL} — Catálogos de Proveedores Papsa</title>', head)
+head = re.sub(r'<span class="prov-current"[^>]*>[^<]*</span>', f'<span class="prov-current" hidden>{LABEL}</span>', head)
+head = re.sub(r'<span class="badge-year">[^<]*</span>', '<span class="badge-year">Price List 2027 · USD</span>', head)
+head = head.replace('</head>', '<style id="hw-bzs">.grupo-bzs{background:#E9E4DA;color:#3B3B3B}.card.cetcard .card-img img{object-fit:contain;background:#fff}</style></head>', 1)
+side_prov = re.search(r'    <div class="sidebar-label">Proveedores</div>\n(.*?)\n\n', T, re.S).group(1)
+tail_js = T[T.find('</script>', T.find('<script id="imgdata"')) + 9:]
+tail_js = tail_js.replace('const PROV_LABEL = "Haworth | Seating";', f'const PROV_LABEL = "{LABEL}";')
+
+def sidebar_with(lines, active):
+    items = re.findall(r'<a class="prov-item[^"]*" href="([a-z]+)\.html">([^<]*)<span class="pi-n">([^<]*)</span></a>', lines)
+    items = [x for x in items if x[0] != P] + [(P, LABEL, str(len(F)))]
+    items.sort(key=lambda x: x[1].lower())
+    return '\n'.join(f'<a class="prov-item{" active" if p == active else ""}" href="{p}.html">{e(l)}<span class="pi-n">{n}</span></a>' for p, l, n in items)
+
+# ── productos ──
+imgs, secs, pills, idx = [], '', '', []
+for ck in ORDER:
+    fs = [f for f in F if f['cat'] == ck]
+    if not fs: continue
+    sid = f'{KEY}_{ck}'
+    pills += f'    <a href="#{sid}" class="nav-pill" style="--accent:{ACC}">{e(C[ck])}</a>\n'
+    cards = ''
+    for f in fs:
+        i = len(imgs); imgs.append(f['img'])
+        clave = f['fam']; pid = 'p-' + re.sub(r'[^A-Za-z0-9]+', '-', clave).strip('-')
+        mods = ' · '.join(f['models'])
+        mats = ' · '.join(f['mats'])
+        dims = ' · '.join(x for x in [f'{len(f["models"])} modelo{"s" if len(f["models"]) != 1 else ""}' if len(f['models']) > 1 else (f['models'][0] if f['models'] else ''), mats] if x)
+        feats = (f'<div class="feats"><b>Modelos y materiales</b><ul>'
+                 + (f'<li><span>Modelos</span>{e(mods)}</li>' if mods else '')
+                 + (f'<li><span>Materiales</span>{e(mats)}</li>' if mats else '')
+                 + f'<li><span>Lista</span>{e(f["en"])} · pág. {f["pg"]}</li></ul>'
+                 + '<div class="gn">Medidas, opciones y precio por categoría de tela en la lista de precios 2027.</div></div>')
+        cards += (f'        <div id="{pid}" class="card cetcard" data-pg="{f["pg"]}">\n'
+                  f'          <div class="card-img"><img data-i="{i}" alt="{e(clave)}" loading="lazy"></div>\n'
+                  f'          <div class="card-body">\n'
+                  f'            <span class="grupo-badge grupo-bzs">{BADGE}</span>\n'
+                  f'            <div class="nombre">{e(f["n"])}</div>\n'
+                  f'            <div class="clave">{e(clave)}<button class="cp" data-clave="{e(clave)}" title="Copiar clave">⧉</button></div>\n'
+                  f'            <div class="dims">{e(dims)}</div>\n'
+                  f'            {feats}\n'
+                  f'          </div>\n        </div>\n')
+        idx.append({'p': KEY, 'id': pid, 't': f'data-pg="{f["pg"]}"> {BADGE.lower()} ⧉ {mods.lower()} {mats.lower()} {f["en"].lower()}',
+                    'n': f['n'], 'c': clave, 'd': dims[:60]})
+    secs += (f'    <div class="section" id="{sid}" data-proveedor="{KEY}">\n'
+             f'      <div class="section-header" style="background:{ACC}">\n'
+             f'        <span class="section-title">{e(C[ck])}</span>\n'
+             f'        <span class="section-count">{len(fs)} productos</span>\n      </div>\n'
+             f'      <div class="grid">\n{cards}      </div>\n    </div>\n\n')
+
+SEARCH = ('    <div class="search-wrap">\n      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n'
+          '        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n      </svg>\n'
+          f'      <input type="text" id="search" placeholder="Buscar en {LABEL} por familia, modelo o material…" oninput="filterCards()">\n'
+          '      <span id="result-count"></span>\n'
+          '      <button id="viewtoggle" onclick="toggleView()" title="Cambiar vista tarjetas/tabla">\n'
+          '        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n'
+          '          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>\n'
+          '        </svg>\n      </button>\n    </div>\n\n')
+
+def page(sections, pills_html, imgs_, extra_head=''):
+    return (head.replace('</head>', extra_head + '</head>', 1) + '<div class="layout">\n  <nav class="sidebar">\n    <div class="sidebar-label">Proveedores</div>\n'
+            + sidebar_with(side_prov, P) + '\n\n    <div class="sidebar-label">Categorías</div>\n    <div class="nav-group active">\n' + pills_html
+            + '    </div>\n  </nav>\n  <main class="main">\n' + SEARCH + sections
+            + f'    <p class="pie-vigencia">{LABEL} — Recommended Retail Price List 2027 (USD, vigente del 1 de enero al 31 de diciembre de 2027). '
+              'Catálogo interno Haworth by Papsa; precios y disponibilidad sujetos a confirmación con el proveedor.</p>\n  </main>\n</div>\n'
+            + '<script id="imgdata" type="application/json">' + json.dumps(imgs_) + '</script>' + tail_js)
+write(P + '.html', page(secs, pills, imgs))
+
+# ── acabados (tabla de aplicación, pág. 142) ──
+from PIL import Image, ImageDraw, ImageFont
+def tile(top, name, bg, fg):
+    im = Image.new('RGB', (480, 480), bg); d = ImageDraw.Draw(im)
+    try:
+        f1 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 34)
+        f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 44)
+    except OSError:
+        f1 = f2 = ImageFont.load_default()
+    d.text((36, 36), top, font=f1, fill=fg); d.text((36, 400), name, font=f2, fill=fg)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=85); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+MATS = [  # (sección, categoría, colección, composición, fondo)
+    ('FIELTROS', 'FELT', 'BuzziFelt', 'Fieltro reciclado · ancho 1.70 m · espesor 6 mm', '#5B6770'),
+    ('FIELTROS', 'FELT PRINTED', 'BuzziFelt Printed', 'Fieltro reciclado impreso', '#7A6A58'),
+    ('FIELTROS', 'PET FELT', 'PET Felt', '60 % fieltro PET reciclado', '#8A8F7A'),
+    ('PIEL', 'LEATHER', 'Leather', '100 % piel', '#6B4A3A'),
+    ('TELAS', 'CAT A', 'Fabric', '75 % lana reciclada, 25 % poliacrílico reciclado · ancho 1.48 m', '#D9D3C7'),
+    ('TELAS', 'CAT A', 'Revive 1', '100 % poliéster reciclado FR', '#D9D3C7'),
+    ('TELAS', 'CAT A', 'Trevira CS', '100 % Trevira · ancho 1.40 m', '#D9D3C7'),
+    ('TELAS', 'CAT A', 'Reflect', '100 % poliéster reciclado', '#D9D3C7'),
+    ('TELAS', 'CAT B', 'Clara 2', '92 % lana virgen peinada, 8 % nylon', '#C9C1B1'),
+    ('TELAS', 'CAT B', 'Remix 3', '90 % lana virgen peinada, 10 % nylon', '#C9C1B1'),
+    ('TELAS', 'CAT B', 'Velvet', '100 % poliéster · ancho 1.40 m', '#C9C1B1'),
+    ('TELAS', 'CAT C', 'Hero 2', '96 % lana virgen, 4 % nylon', '#B5AA95'),
+    ('TELAS', 'CAT D', 'Tonus 4', '90 % lana virgen, 10 % Helanca', '#A0937B'),
+    ('TELAS', 'CAT E', 'Memory 2', '100 % Trevira CS', '#8C7D63'),
+    ('TELAS', 'CAT E', 'Arda', '70 % lana virgen, 21 % poliéster, 9 % nylon', '#8C7D63'),
+]
+SECN = {'FIELTROS': 'Fieltros', 'TELAS': 'Telas por categoría', 'PIEL': 'Piel'}
+aimgs, asecs, apills, n_acab = [], '', '', 0
+for sk in ['FIELTROS', 'TELAS', 'PIEL']:
+    sid = f'{KEY}_ACABADOS_{sk}' if sk != 'TELAS' else f'{KEY}_TELAS_CAT'
+    ms = [m for m in MATS if m[0] == sk]
+    apills += f'    <a href="#{sid}" class="nav-pill" style="--accent:{ACC}">{SECN[sk]}</a>\n'
+    cards = ''
+    for _, cat, name, comp, bg in ms:
+        i = len(aimgs); aimgs.append(tile(cat, name, bg, '#FFFFFF' if bg < '#B' else '#1D1D1F'))
+        clave = f'{cat} · {name}' if cat not in name.upper() else name
+        pid = 'p-' + re.sub(r'[^A-Za-z0-9]+', '-', clave).strip('-')
+        cards += (f'        <div id="{pid}" class="card" data-pg="142">\n'
+                  f'          <div class="card-img"><img data-i="{i}" alt="{e(clave)}" loading="lazy"></div>\n'
+                  f'          <div class="card-body">\n            <span class="grupo-badge grupo-bzs">{BADGE}</span>\n'
+                  f'            <div class="nombre">{e(name)}</div>\n'
+                  f'            <div class="clave">{e(clave)}<button class="cp" data-clave="{e(clave)}" title="Copiar clave">⧉</button></div>\n'
+                  f'            <div class="dims">{e(comp)} · colores en la colección del proveedor</div>\n          </div>\n        </div>\n')
+        n_acab += 1
+        idx.append({'p': KEY, 'id': pid, 't': f'data-pg="142"> {BADGE.lower()} ⧉ {comp.lower()}', 'n': name, 'c': clave, 'd': comp[:60], 'a': 1})
+    asecs += (f'    <div class="section" id="{sid}" data-proveedor="{KEY}">\n'
+              f'      <div class="section-header" style="background:{ACC}">\n'
+              f'        <span class="section-title">{SECN[sk]}</span>\n'
+              f'        <span class="section-count">{len(ms)} acabados</span>\n      </div>\n'
+              f'      <div class="grid">\n{cards}      </div>\n    </div>\n\n')
+write(P + '-acabados.html', page(asecs, apills, aimgs))
+ACAB_IDS = [f'{KEY}_ACABADOS_FIELTROS', f'{KEY}_TELAS_CAT', f'{KEY}_ACABADOS_PIEL']
+
+# ── registro ──
+S = json.load(open(R + 'tools/split_summary.json', encoding='utf-8'))
+S[P] = [LABEL, len(F), n_acab, ACAB_IDS]
+S = dict(sorted(S.items(), key=lambda kv: kv[1][0].lower()))
+json.dump(S, open(R + 'tools/split_summary.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+vt = read('tools/vigencias.json')
+if f'"{P}"' not in vt:
+    vt = vt.replace('\n "byrneesp"', f'\n "{P}":     {{"fecha": "2027-01",    "tipo": "lista",      "doc": "Price List 2027 · USD"}},\n "byrneesp"', 1)
+    write('tools/vigencias.json', vt)
+os.makedirs(R + 'lp/' + P, exist_ok=True)
+json.dump({PDF: {'titulo': 'BuzziSpace — Recommended Retail Price List 2027', 'vigencia': 'Ene–Dic 2027 · USD · 150 págs.', 'tag': 'Vigente'}},
+          open(R + f'lp/{P}/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+# ── barras laterales de las demás páginas ──
+for fn in os.listdir(R):
+    if not fn.endswith('.html') or fn.startswith(P): continue
+    s = read(fn)
+    if 'href="andreuworld.html">Andreu World' not in s or f'href="{P}.html"' in s: continue
+    s = re.sub(r'(<a class="prov-item[^"]*" href="andreuworld\.html">Andreu World<span class="pi-n">[^<]*</span></a>\n)',
+               lambda m: m.group(1) + f'<a class="prov-item" href="{P}.html">{LABEL}<span class="pi-n">{len(F)}</span></a>\n', s, count=1)
+    write(fn, s)
+
+# ── portada: tarjeta en Best y búsqueda ──
+s = read('index.html')
+s = s.replace('"ANDREUWORLD": "andreuworld.html", ', f'"ANDREUWORLD": "andreuworld.html", "{KEY}": "{P}.html", ', 1) if f'"{KEY}"' not in s else s
+s = s.replace('"ANDREUWORLD": "Andreu World", ', f'"ANDREUWORLD": "Andreu World", "{KEY}": "{LABEL}", ', 1) if f'"{KEY}": "{LABEL}"' not in s else s
+a = s.find('<script id="idx" type="application/json">') + len('<script id="idx" type="application/json">'); b = s.find('</script>', a)
+I = [r for r in json.loads(s[a:b]) if r['p'] != KEY]
+pos = max(k for k, r in enumerate(I) if r['p'] == 'ANDREUWORLD') + 1 if any(r['p'] == 'ANDREUWORLD' for r in I) else \
+      min(k for k, r in enumerate(I) if r['p'] == 'BYRNEESP')
+I = I[:pos] + idx + I[pos:]
+s = s[:a] + json.dumps(I, ensure_ascii=False) + s[b:]
+thumbs = ''.join(f'<img src="{F[k]["img"]}" alt="" loading="lazy">' for k in [ [x['fam'] for x in F].index(n) for n in ('BuzziMe', 'BuzziHub', 'BuzziDome') ])
+chips = ''.join(f'<a class="home-chip" href="{P}.html#{KEY}_{ck}" onclick="event.stopPropagation()">{e(C[ck])}</a>' for ck in ORDER)
+card = (f'<div class="home-card" data-prov-card="{KEY}" onclick="location.href=\'{P}.html\'"><div class="home-thumbs">{thumbs}</div>'
+        f'<div class="home-card-top"><span class="home-card-name">{LABEL}<span class="card-tier">$$$</span></span><span class="home-card-sub">Price List 2027</span></div>'
+        '<div class="home-card-desc">Soluciones acústicas belgas: paneles de muro y techo, luminarias, divisores, cabinas y pods, poufs y lounge en fieltro y telas CAT A–E.</div>'
+        f'<div class="home-chips">{chips}</div></div>')
+a = s.find(f'<div class="home-card" data-prov-card="{KEY}"')
+if a >= 0: s = s[:a] + s[s.find('<div class="home-card" data-prov-card="HWSEATING"'):]  # se rehace (siempre va justo antes de Haworth Seating)
+m = re.search(r'<div class="home-card" data-prov-card="HWSEATING"', s)
+s = s[:m.start()] + card + s[m.start():]
+write('index.html', s)
+print(f'{P}.html: {len(F)} familias · {n_acab} acabados · índice +{len(idx)}')
