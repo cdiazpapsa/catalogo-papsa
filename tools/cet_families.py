@@ -40,6 +40,16 @@ FAMS = {
        ('Base and Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard)'),
        ('Opcionales', 'Lumbar · Stain Repellent (Seat Only)')]},
   ], 'gn': 'Grado a cotizar según el material del asiento (tela o piel).'},
+  'HWSEATING_VERY': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
+    {'pre': 'SCT', 'rx': r'^SCT-2', 'n': 'Very Task Chair', 'feats': [('Seat', 'Fabric · Faux Leather · Leather'), ('Back', 'Mesh · Upholstered'),
+       ('Arm', 'No Arms · Fixed · Height Adj. · 4D'), ('Back Lock', 'Back Lock · Forward Tilt'),
+       ('Base/Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard) · Aluminum Low (Hard/Soft)'),
+       ('Fabric Treatment', 'None · Stain Repellent'), ('Opcionales', 'Value Model · Headrest · Lumbar')]},
+    {'pre': 'SCTC', 'rx': r'^SCTC-', 'n': 'Very Task Stool', 'feats': [('Seat', 'Fabric · Faux Leather · Leather'), ('Back', 'Mesh · Upholstered'),
+       ('Arm', 'No Arms · Fixed · Height Adj. · 4D'), ('Back Lock', 'Back Lock'),
+       ('Base/Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard)'),
+       ('Fabric Treatment', 'None · Stain Repellent'), ('Opcionales', 'Value Model · Headrest · Lumbar')]},
+  ], 'gn': 'Grado a cotizar según el material del asiento (y del respaldo si es tapizado).'},
   'HWSEATING_ZODY': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
     {'pre': 'SZT', 'rx': r'^SZT-', 'n': 'Zody Task Chair', 'feats': [('Surface', 'Fabric · Leather · Faux Leather'), ('Back', 'Mesh'), ('Arm', 'None · Height adj. · 4D'),
        ('Lumbar', 'None · Lumbar · PAL'), ('Adjustments', 'Back Stop · Back Stop w. Forward Tilt'), ('Seat', 'Fixed · Adjustable'),
