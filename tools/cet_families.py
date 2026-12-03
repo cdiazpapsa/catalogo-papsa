@@ -54,6 +54,11 @@ FAMS = {
     {'pre': 'SCF', 'rx': r'^SCF-', 'n': 'Very Conference Stool', 'feats': [('Seat Pad', 'Opcional · Fabric · Faux Leather · Leather'), ('Back Pad', 'Opcional · Fabric · Faux Leather · Leather'),
        ('Arm', 'Opcional'), ('Base/Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard)'), ('Fabric Treatment', 'None · Stain Repellent (solo con tela)')]},
   ], 'gn': 'Grado a cotizar según el material del asiento (y del respaldo si es tapizado).'},
+  'HWSEATING_VERY_SIDE': {'sid': 'HWSEATING_VERY', 'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
+    {'pre': 'SCH', 'rx': r'^SC(H|W|WC)-', 'n': 'Very Wire Stacker', 'feats': []},
+    {'pre': 'SCS', 'rx': r'^SC(S|L|LC)-', 'n': 'Very Side', 'feats': []},
+    {'pre': 'SCM', 'rx': r'^SCM-', 'n': 'Very Seminar', 'feats': []},
+  ], 'gn': ''},
   'HWSEATING_ZODY': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
     {'pre': 'SZT', 'rx': r'^SZT-', 'n': 'Zody Task Chair', 'feats': [('Surface', 'Fabric · Leather · Faux Leather'), ('Back', 'Mesh'), ('Arm', 'None · Height adj. · 4D'),
        ('Lumbar', 'None · Lumbar · PAL'), ('Adjustments', 'Back Stop · Back Stop w. Forward Tilt'), ('Seat', 'Fixed · Adjustable'),
@@ -71,7 +76,7 @@ def inch(d):  # "Alto 39.5-46.2\"" -> mm
     return re.sub(r'(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)(?:"|&quot;)', lambda m: f'{round(float(m.group(1))*25.4)}-{round(float(m.group(2))*25.4)} mm', d)
 for sid, F in FAMS.items():
     fn = f"{R}/{F['file']}"; s = open(fn).read()
-    i = s.index(f'id="{sid}"'); i = s.rfind('<div class="section"', 0, i); j = s.find('<div class="section"', i + 10)
+    i = s.index(f'id="{F.get("sid", sid)}"'); i = s.rfind('<div class="section"', 0, i); j = s.find('<div class="section"', i + 10)
     if j < 0: j = s.index('</main>', i)
     sec = s[i:j]; ix = f'{R}/index.html'; t_ix = open(ix).read(); hechos = 0
     for t in F['tipos']:

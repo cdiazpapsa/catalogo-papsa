@@ -1,0 +1,2018 @@
+{
+ "_nota": "Familias configurables de Haworth Seating como en CET Designer (mismos datos que la Entrada de Proyecto). Lo usa tools/cet_fichas.py para la ficha del catálogo.",
+ "cet": [
+  {
+   "id": "zody-ii",
+   "prov": "hwseating",
+   "s": "ZODY II",
+   "n": "Zody II",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026",
+   "telas": "Zody II, Zody LX",
+   "d": "Elige Chair, Dual Posture o Stool y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "chair",
+     "l": "Chair",
+     "m": "zody-ii-task-chair",
+     "match": "Task Chair",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "W",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "4",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "dp",
+     "l": "Dual Posture",
+     "m": "zody-ii-dual-posture",
+     "match": "Dual Posture",
+     "base": [
+      [
+       "1",
+       false
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "W",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "zody-ii-task-stool",
+     "match": "Task Stool",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "W",
+       true
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "up",
+     "l": "Up Position",
+     "k": "chk",
+     "tipos": [
+      "dp"
+     ],
+     "def": true
+    },
+    {
+     "id": "head",
+     "l": "Headrest",
+     "k": "chk",
+     "add": true
+    },
+    {
+     "id": "seat",
+     "l": "Seat",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     }
+    },
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Mesh",
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Mesh",
+     "grado": {
+      "Mesh": "mesh",
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "add": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ]
+    },
+    {
+     "id": "arms",
+     "l": "Arms",
+     "k": "seg",
+     "ops": [
+      "No Arms",
+      "Fixed",
+      "Height Adjustable",
+      "4D"
+     ],
+     "opsT": {
+      "dp": [
+       "Fixed",
+       "Height Adjustable",
+       "4D"
+      ]
+     },
+     "def": "4D",
+     "add": [
+      "Fixed",
+      "Height Adjustable",
+      "4D"
+     ]
+    },
+    {
+     "id": "lumbar",
+     "l": "Lumbar",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Asymmetrical",
+      "PAL"
+     ],
+     "def": "Asymmetrical",
+     "add": [
+      "Asymmetrical",
+      "PAL"
+     ]
+    },
+    {
+     "id": "tilt",
+     "l": "Backlock & Forward Tilt",
+     "k": "chk",
+     "tipos": [
+      "chair"
+     ],
+     "add": true
+    },
+    {
+     "id": "base",
+     "l": "Base",
+     "k": "base",
+     "def": "2",
+     "labels": {
+      "1": "Aluminum Base, Hard Caster",
+      "2": "Aluminum Base, Soft Caster",
+      "3": "Aluminum Low Base, Hard Caster",
+      "4": "Aluminum Low Base, Soft Caster",
+      "5": "Plastic Base, Hard Caster",
+      "6": "Plastic Base, Soft Caster",
+      "7": "Plastic Base, Two-tone Caster",
+      "T": "Aluminum Standard Base, Two-tone Caster",
+      "W": "Aluminum Standard Base, White Caster"
+     }
+    },
+    {
+     "id": "stain",
+     "l": "Stain Repellent",
+     "k": "chk",
+     "si": {
+      "seat": "Fabric",
+      "back": [
+       "Mesh",
+       "Fabric"
+      ]
+     },
+     "pnOpt": true,
+     "add": true
+    }
+   ],
+   "mesh": [
+    [
+     "Gdo A",
+     "Malla"
+    ],
+    [
+     "Gdo B",
+     "Knit",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "zody-lx",
+   "prov": "hwseating",
+   "s": "ZODY LX",
+   "n": "Zody LX",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026",
+   "telas": "Zody II, Zody LX",
+   "d": "Elige Chair, Dual Posture o Stool y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "chair",
+     "l": "Chair",
+     "m": "zody-lx-task-chair",
+     "match": "Task Chair",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "W",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "4",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "dp",
+     "l": "Dual Posture",
+     "m": "zody-lx-dual-posture",
+     "match": "Dual Posture",
+     "base": [
+      [
+       "1",
+       false
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "W",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "zody-lx-task-stool",
+     "match": "Task Stool",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "W",
+       true
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "up",
+     "l": "Up Position",
+     "k": "chk",
+     "tipos": [
+      "dp"
+     ],
+     "def": true
+    },
+    {
+     "id": "seat",
+     "l": "Seat",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     }
+    },
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     }
+    },
+    {
+     "id": "arms",
+     "l": "Arms",
+     "k": "seg",
+     "ops": [
+      "No Arms",
+      "Fixed",
+      "Height Adjustable",
+      "4D"
+     ],
+     "opsT": {
+      "dp": [
+       "Fixed",
+       "Height Adjustable",
+       "4D"
+      ]
+     },
+     "def": "4D",
+     "add": [
+      "Fixed",
+      "Height Adjustable",
+      "4D"
+     ]
+    },
+    {
+     "id": "lumbar",
+     "l": "Lumbar",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Height Adjustable"
+     ],
+     "def": "Height Adjustable",
+     "add": [
+      "Height Adjustable"
+     ]
+    },
+    {
+     "id": "tilt",
+     "l": "Backlock & Forward Tilt",
+     "k": "chk",
+     "tipos": [
+      "chair"
+     ],
+     "add": true
+    },
+    {
+     "id": "base",
+     "l": "Base",
+     "k": "base",
+     "def": "2",
+     "labels": {
+      "1": "Aluminum Base, Hard Caster",
+      "2": "Aluminum Base, Soft Caster",
+      "3": "Aluminum Low Base, Hard Caster",
+      "4": "Aluminum Low Base, Soft Caster",
+      "5": "Plastic Base, Hard Caster",
+      "6": "Plastic Base, Soft Caster",
+      "7": "Plastic Base, Two-tone Caster",
+      "T": "Aluminum Standard Base, Two-tone Caster",
+      "W": "Aluminum Standard Base, White Caster"
+     }
+    },
+    {
+     "id": "stain",
+     "l": "Stain Repellent",
+     "k": "chk",
+     "si": {
+      "seat": "Fabric",
+      "back": "Fabric"
+     },
+     "pnOpt": true,
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "zody",
+   "prov": "hwseating",
+   "s": "ZODY",
+   "nrx": "Task (Chair|Stool)",
+   "n": "Zody Classic",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026",
+   "telas": "Zody",
+   "d": "Elige Chair o Stool y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "chair",
+     "l": "Chair",
+     "m": "zody-Task Chair",
+     "match": "Task Chair",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "4",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "zody-Task Stool",
+     "match": "Task Stool",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "value",
+     "l": "Value Model",
+     "k": "chk"
+    },
+    {
+     "id": "surface",
+     "l": "Surface",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Leather",
+      "Faux Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     }
+    },
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "gonly",
+     "src": "mesh",
+     "vl": "Mesh"
+    },
+    {
+     "id": "arm",
+     "l": "Arm",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Height adj.",
+      "4D"
+     ],
+     "def": "4D",
+     "add": [
+      "Height adj.",
+      "4D"
+     ]
+    },
+    {
+     "id": "lumbar",
+     "l": "Lumbar",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Lumbar",
+      "PAL"
+     ],
+     "def": "Lumbar",
+     "add": [
+      "Lumbar",
+      "PAL"
+     ]
+    },
+    {
+     "id": "adj",
+     "l": "Adjustments",
+     "k": "seg",
+     "ops": [
+      "Back Stop",
+      "Back Stop w. Forward Tilt"
+     ],
+     "def": "Back Stop",
+     "tipos": [
+      "chair"
+     ],
+     "add": [
+      "Back Stop w. Forward Tilt"
+     ]
+    },
+    {
+     "id": "seat",
+     "l": "Seat",
+     "k": "seg",
+     "ops": [
+      "Fixed",
+      "Adjustable"
+     ],
+     "def": "Adjustable"
+    },
+    {
+     "id": "base",
+     "l": "Base",
+     "k": "seg",
+     "ops": [
+      "Plastic",
+      "Standard",
+      "Low"
+     ],
+     "opsT": {
+      "stool": [
+       "Plastic",
+       "Standard"
+      ]
+     },
+     "def": "Plastic"
+    },
+    {
+     "id": "casters",
+     "l": "Casters",
+     "k": "seg",
+     "ops": [
+      "Hard",
+      "Soft"
+     ],
+     "def": "Hard"
+    },
+    {
+     "id": "treat",
+     "l": "Fabric Treatment",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Stain Repellent"
+     ],
+     "def": "None",
+     "si": {
+      "surface": "Fabric"
+     },
+     "pnOpt": true,
+     "add": [
+      "Stain Repellent"
+     ]
+    }
+   ],
+   "combo": {
+    "l": "Base",
+    "rows": [
+     "base",
+     "casters"
+    ],
+    "suf": "Caster",
+    "codes": {
+     "Plastic|Hard": "5",
+     "Plastic|Soft": "6",
+     "Standard|Hard": "1",
+     "Standard|Soft": "2",
+     "Low|Hard": "3",
+     "Low|Soft": "4"
+    }
+   },
+   "mesh": [
+    [
+     "Gdo A",
+     "Malla"
+    ],
+    [
+     "Gdo B",
+     "Knit",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "zody-side",
+   "prov": "hwseating",
+   "s": "ZODY",
+   "nrx": "Sled|4 Leg",
+   "n": "Zody Side",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026 · p.59–60",
+   "telas": "Zody",
+   "d": "Elige 4 Legs o Sled y después solo sus ajustes.",
+   "pn": "SZG-{seat}{back}-{glide}{treat}",
+   "tipos": [
+    {
+     "id": "4legs",
+     "l": "4 Legs",
+     "m": "zody-4 Leg",
+     "match": "4 Leg"
+    },
+    {
+     "id": "sled",
+     "l": "Sled",
+     "m": "zody-Sled Base",
+     "match": "Sled"
+    }
+   ],
+   "rows": [
+    {
+     "id": "seat",
+     "l": "Seat Material",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Fabric": "2",
+      "Faux Leather": "3",
+      "Leather": "1"
+     }
+    },
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather",
+      "Wood"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "opsDep": {
+      "on": "seat",
+      "map": {
+       "Fabric": [
+        "Fabric",
+        "Wood"
+       ],
+       "Faux Leather": [
+        "Faux Leather",
+        "Wood"
+       ],
+       "Leather": [
+        "Leather",
+        "Wood"
+       ]
+      }
+     },
+     "code": {
+      "Fabric": "2",
+      "Faux Leather": "3",
+      "Leather": "1",
+      "Wood": "W"
+     },
+     "add": [
+      "Wood"
+     ]
+    },
+    {
+     "id": "glide",
+     "l": "Glide",
+     "k": "seg",
+     "ops": [
+      "Felt",
+      "Plastic"
+     ],
+     "def": "Felt",
+     "showCode": true,
+     "codeT": {
+      "4legs": {
+       "Plastic": "H",
+       "Felt": "K"
+      },
+      "sled": {
+       "Plastic": "S",
+       "Felt": "J"
+      }
+     }
+    },
+    {
+     "id": "treat",
+     "l": "Fabric Treatment",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Stain Repellent",
+      "Moisture Barrier"
+     ],
+     "def": "None",
+     "showCode": true,
+     "code": {
+      "None": "",
+      "Stain Repellent": "P",
+      "Moisture Barrier": "D"
+     },
+     "si": {
+      "seat": "Fabric",
+      "back": [
+       "Fabric",
+       "Wood"
+      ]
+     },
+     "pnOpt": true,
+     "add": [
+      "Stain Repellent",
+      "Moisture Barrier"
+     ]
+    },
+    {
+     "id": "stack",
+     "l": "Stacked Seating",
+     "k": "sel",
+     "ops": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "opsT": {
+      "sled": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "def": "1"
+    }
+   ]
+  },
+  {
+   "id": "fern",
+   "prov": "hwseating",
+   "s": "FERN",
+   "n": "Fern",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026 · p.19–22",
+   "telas": "Fern",
+   "d": "Elige Task, Stool o Exec Headrest y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "task",
+     "l": "Task",
+     "m": "fern-Task Chair",
+     "match": "Task Chair",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       false
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "4",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "fern-Task Stool",
+     "match": "Task Stool",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       false
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "exec",
+     "l": "Exec Headrest",
+     "m": "fern-Executive Headrest",
+     "match": "Executive|Headrest",
+     "repm": "Task Chair",
+     "n": "Fern Executive Headrest",
+     "c": "SFT",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "7",
+       false
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "4",
+       true
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "value",
+     "l": "Value Model",
+     "k": "seg",
+     "ops": [
+      "Standard",
+      "Option 1 (Fort)",
+      "Option 2 (Black)"
+     ],
+     "def": "Standard"
+    },
+    {
+     "id": "seat",
+     "l": "Seat",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Leather": "tela:1"
+     }
+    },
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Mesh",
+      "Upholstered"
+     ],
+     "def": "Mesh",
+     "add": [
+      "Upholstered"
+     ]
+    },
+    {
+     "id": "arm",
+     "l": "Arm",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Fixed",
+      "Height adjustable",
+      "4D"
+     ],
+     "def": "4D",
+     "add": [
+      "Fixed",
+      "Height adjustable",
+      "4D"
+     ]
+    },
+    {
+     "id": "lumbar",
+     "l": "Lumbar",
+     "k": "chk",
+     "add": true
+    },
+    {
+     "id": "adj",
+     "l": "Adjustment",
+     "k": "sel",
+     "ops": [
+      "Pneumatic w/Back stop",
+      "Pneumatic w/Back stop and forward tilt"
+     ],
+     "opsT": {
+      "stool": [
+       "Pneumatic w/Back stop"
+      ]
+     },
+     "def": "Pneumatic w/Back stop",
+     "add": [
+      "Pneumatic w/Back stop and forward tilt"
+     ]
+    },
+    {
+     "id": "seatadj",
+     "l": "Seat Adj.",
+     "k": "seg",
+     "ops": [
+      "Fixed",
+      "Adjustable"
+     ],
+     "def": "Adjustable"
+    },
+    {
+     "id": "base",
+     "l": "Base and Casters",
+     "k": "base",
+     "def": "5",
+     "defT": {
+      "stool": "T",
+      "exec": "T"
+     },
+     "labels": {
+      "1": "Aluminum Base Hard Casters",
+      "2": "Aluminum Base Soft Casters",
+      "T": "Aluminum Base Two Tone Hard Casters",
+      "5": "Plastic Base Hard Casters",
+      "6": "Plastic Base Soft Casters",
+      "7": "Plastic Base Two Tone Hard Casters",
+      "3": "Aluminum Low Base Hard Casters",
+      "4": "Aluminum Low Base Soft Casters"
+     },
+     "order": [
+      "1",
+      "2",
+      "T",
+      "5",
+      "6",
+      "7",
+      "3",
+      "4"
+     ]
+    },
+    {
+     "id": "stain",
+     "l": "Stain Repellent (Seat Only)",
+     "k": "chk",
+     "si": {
+      "seat": "Fabric"
+     },
+     "pnOpt": true,
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "very-task",
+   "prov": "hwseating",
+   "s": "VERY",
+   "nrx": "^Very Task (Chair|Stool)",
+   "n": "Very Task",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026 · p.61–70",
+   "telas": "Very/VeryTask",
+   "d": "Elige Chair o Stool y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "chair",
+     "l": "Chair",
+     "m": "very-Task Chair",
+     "match": "Task Chair",
+     "pn": "SC{head}-{seat}{back|jacket}-{arm}{lumbar}{lock}{base}{treat}",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "P",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "4",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "very-Task Stool",
+     "match": "Task Stool",
+     "pn": "SC{head}C-{seat}{back|jacket}-{arm}{lumbar}{lock}{base}{treat}",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "P",
+       true
+      ],
+      [
+       "1",
+       true
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       true
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "value",
+     "l": "Value Model",
+     "k": "chk"
+    },
+    {
+     "id": "seat",
+     "l": "Seat",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     }
+    },
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Mesh",
+      "Upholstered"
+     ],
+     "def": "Mesh",
+     "code": {
+      "Mesh": "0"
+     },
+     "add": [
+      "Upholstered"
+     ]
+    },
+    {
+     "id": "jacket",
+     "l": "Back Jacket",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "si": {
+      "back": "Upholstered"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     }
+    },
+    {
+     "id": "arm",
+     "l": "Arm",
+     "k": "seg",
+     "ops": [
+      "No Arms",
+      "Fixed",
+      "Height Adj.",
+      "4D"
+     ],
+     "def": "4D",
+     "code": {
+      "No Arms": "0",
+      "Fixed": "1",
+      "Height Adj.": "4",
+      "4D": "7"
+     },
+     "add": [
+      "Fixed",
+      "Height Adj.",
+      "4D"
+     ]
+    },
+    {
+     "id": "head",
+     "l": "Headrest",
+     "k": "chk",
+     "codeT": {
+      "chair": {
+       "false": "T",
+       "true": "E"
+      },
+      "stool": {
+       "false": "T"
+      }
+     },
+     "add": true
+    },
+    {
+     "id": "lumbar",
+     "l": "Lumbar",
+     "k": "chk",
+     "def": true,
+     "code": {
+      "true": "1",
+      "false": "0"
+     },
+     "add": true
+    },
+    {
+     "id": "lock",
+     "l": "Back Lock",
+     "k": "seg",
+     "ops": [
+      "Back Lock",
+      "Forward Tilt"
+     ],
+     "opsT": {
+      "stool": [
+       "Back Lock"
+      ]
+     },
+     "def": "Back Lock",
+     "code": {
+      "Back Lock": "1",
+      "Forward Tilt": "4"
+     },
+     "add": [
+      "Forward Tilt"
+     ]
+    },
+    {
+     "id": "base",
+     "l": "Base/Casters",
+     "k": "base",
+     "def": "5",
+     "order": [
+      "1",
+      "2",
+      "T",
+      "5",
+      "6",
+      "P",
+      "7",
+      "8",
+      "N",
+      "3",
+      "4",
+      "R"
+     ],
+     "labels": {
+      "1": "Aluminum Base Hard Casters",
+      "2": "Aluminum Base Soft Casters",
+      "T": "Aluminum Base Two Tone Hard Casters",
+      "5": "Plastic Base Hard Casters",
+      "6": "Plastic Base Soft Casters",
+      "P": "Plastic Base Two Tone Hard Casters",
+      "7": "Plastic Low Base Hard Casters",
+      "8": "Plastic Low Base Soft Casters",
+      "N": "Plastic Low Base Two Tone Hard Casters",
+      "3": "Aluminum Low Base Hard Casters",
+      "4": "Aluminum Low Base Soft Casters",
+      "R": "Aluminum Low Base Two Tone Hard Casters"
+     },
+     "orderT": {
+      "stool": [
+       "1",
+       "2",
+       "T",
+       "5",
+       "6",
+       "P"
+      ]
+     },
+     "libre": true
+    },
+    {
+     "id": "treat",
+     "l": "Fabric Treatment",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Stain Repellent"
+     ],
+     "def": "None",
+     "code": {
+      "None": "",
+      "Stain Repellent": "P"
+     },
+     "si": {
+      "seat": "Fabric"
+     },
+     "pnOpt": true,
+     "siAny": [
+      {
+       "back": "Mesh"
+      },
+      {
+       "jacket": "Fabric"
+      }
+     ],
+     "add": [
+      "Stain Repellent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "very-conf",
+   "prov": "hwseating",
+   "s": "VERY",
+   "nrx": "^Very Conference (Chair|Stool)",
+   "n": "Very Conference",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026 · p.81–84",
+   "telas": "Very/VeryTask",
+   "d": "Elige Chair o Stool y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "chair",
+     "l": "Chair",
+     "m": "very-conf",
+     "match": "Conference Chair",
+     "pn": "SCC-{seatmat|seatpad}{backmat|backpad}-{arm}{base}{?seatpad,backpad:E}{treat}",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "P",
+       false
+      ],
+      [
+       "7",
+       false
+      ],
+      [
+       "8",
+       true
+      ],
+      [
+       "N",
+       false
+      ],
+      [
+       "1",
+       false
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       false
+      ],
+      [
+       "3",
+       false
+      ],
+      [
+       "4",
+       true
+      ],
+      [
+       "R",
+       false
+      ]
+     ]
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "very-confs",
+     "match": "Conference Stool",
+     "pn": "SCF-{seatmat|seatpad}{backmat|backpad}-{arm}{base}{?seatpad,backpad:E}{treat}",
+     "base": [
+      [
+       "5",
+       false
+      ],
+      [
+       "6",
+       true
+      ],
+      [
+       "P",
+       false
+      ],
+      [
+       "1",
+       false
+      ],
+      [
+       "2",
+       true
+      ],
+      [
+       "T",
+       false
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "seatpad",
+     "l": "Seat Pad",
+     "k": "chk",
+     "def": true,
+     "code": {
+      "false": "4"
+     },
+     "add": true
+    },
+    {
+     "id": "seatmat",
+     "l": "Seat Material",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     },
+     "si": {
+      "seatpad": true
+     }
+    },
+    {
+     "id": "backpad",
+     "l": "Back Pad",
+     "k": "chk",
+     "def": true,
+     "code": {
+      "false": "4"
+     },
+     "add": true
+    },
+    {
+     "id": "backmat",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     },
+     "si": {
+      "backpad": true
+     }
+    },
+    {
+     "id": "arm",
+     "l": "Arm",
+     "k": "chk",
+     "code": {
+      "false": "0",
+      "true": "1"
+     },
+     "add": true
+    },
+    {
+     "id": "base",
+     "l": "Base/Casters",
+     "k": "base",
+     "def": "5",
+     "order": [
+      "1",
+      "2",
+      "T",
+      "5",
+      "6",
+      "P",
+      "7",
+      "8",
+      "N",
+      "3",
+      "4",
+      "R"
+     ],
+     "labels": {
+      "1": "Aluminum Base Hard Casters",
+      "2": "Aluminum Base Soft Casters",
+      "T": "Aluminum Base Two Tone Hard Casters",
+      "5": "Plastic Base Hard Casters",
+      "6": "Plastic Base Soft Casters",
+      "P": "Plastic Base Two Tone Hard Casters",
+      "7": "Plastic Low Base Hard Casters",
+      "8": "Plastic Low Base Soft Casters",
+      "N": "Plastic Low Base Two Tone Hard Casters",
+      "3": "Aluminum Low Base Hard Casters",
+      "4": "Aluminum Low Base Soft Casters",
+      "R": "Aluminum Low Base Two Tone Hard Casters"
+     }
+    },
+    {
+     "id": "treat",
+     "l": "Fabric Treatment",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Stain Repellent"
+     ],
+     "def": "None",
+     "code": {
+      "None": "",
+      "Stain Repellent": "P"
+     },
+     "si": {
+      "seatpad": true,
+      "seatmat": "Fabric"
+     },
+     "pnOpt": true,
+     "siAny": [
+      {
+       "backpad": false
+      },
+      {
+       "backmat": "Fabric"
+      }
+     ],
+     "add": [
+      "Stain Repellent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "very-side",
+   "prov": "hwseating",
+   "s": "VERY",
+   "nrx": "^Very (Wire Stacker|Bar Height Wire Stool|Counter Height Wire Stool|Side Chair|Bar Height Side Stool|Counter Height Side Stool|Seminar)",
+   "n": "Very Wire Stacker / Side / Seminar",
+   "ref": "Ajustes como en CET Designer · Seating Price List Dic 2026 · p.71–80",
+   "telas": "Very/VeryTask",
+   "d": "Elige Wire Stacker, Side o Seminar y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "wire",
+     "l": "Wire Stacker",
+     "m": "very-wire",
+     "match": "^Very Wire Stacker",
+     "pn": "SC{height}-{seatmat|seatpad}{backmat|backpad}-{arm}{gang|=S}{?seatpad,backpad:E}{treat}"
+    },
+    {
+     "id": "side",
+     "l": "Side",
+     "m": "very-side",
+     "match": "^Very Side Chair — Perforated",
+     "pn": "SC{height}-{seatmat|seatpad}{backmat|backpad}-{arm}{base}{?seatpad,backpad:E}{treat}"
+    },
+    {
+     "id": "seminar",
+     "l": "Seminar",
+     "m": "very-sem",
+     "match": "^Very Seminar Chair",
+     "pn": "SCM-{seatmat|seatpad}{backmat|backpad}-{arm}{base}{?seatpad,backpad:E}{treat}"
+    }
+   ],
+   "rows": [
+    {
+     "id": "height",
+     "l": "Seat Height",
+     "k": "seg",
+     "ops": [
+      "Chair",
+      "Counter Ht",
+      "Stool"
+     ],
+     "def": "Chair",
+     "tipos": [
+      "wire",
+      "side"
+     ],
+     "add": [
+      "Counter Ht",
+      "Stool"
+     ],
+     "codeT": {
+      "wire": {
+       "Chair": "H",
+       "Counter Ht": "WC",
+       "Stool": "W"
+      },
+      "side": {
+       "Chair": "S",
+       "Counter Ht": "LC",
+       "Stool": "L"
+      }
+     }
+    },
+    {
+     "id": "seatpad",
+     "l": "Seat Pad",
+     "k": "chk",
+     "def": true,
+     "add": true,
+     "code": {
+      "false": "4"
+     }
+    },
+    {
+     "id": "seatmat",
+     "l": "Seat Material",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     },
+     "si": {
+      "seatpad": true
+     }
+    },
+    {
+     "id": "backpad",
+     "l": "Back Pad",
+     "k": "chk",
+     "def": true,
+     "add": true,
+     "code": {
+      "false": "4"
+     }
+    },
+    {
+     "id": "backmat",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     },
+     "si": {
+      "backpad": true
+     }
+    },
+    {
+     "id": "arm",
+     "l": "Arm/Tablet",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Fixed",
+      "LH Tablet",
+      "RH Tablet"
+     ],
+     "def": "None",
+     "add": [
+      "Fixed",
+      "LH Tablet",
+      "RH Tablet"
+     ],
+     "opsT": {
+      "wire": [
+       "None",
+       "Fixed"
+      ]
+     },
+     "opsDep": {
+      "on": "height",
+      "map": {
+       "Counter Ht": [
+        "None",
+        "Fixed"
+       ],
+       "Stool": [
+        "None",
+        "Fixed"
+       ]
+      }
+     },
+     "code": {
+      "None": "0",
+      "Fixed": "3",
+      "LH Tablet": "L",
+      "RH Tablet": "R"
+     }
+    },
+    {
+     "id": "gang",
+     "l": "Ganging",
+     "k": "chk",
+     "tipos": [
+      "wire"
+     ],
+     "si": {
+      "height": "Chair"
+     },
+     "add": true,
+     "code": {
+      "true": "9",
+      "false": "S"
+     }
+    },
+    {
+     "id": "rack",
+     "l": "Storage Rack",
+     "k": "chk",
+     "tipos": [
+      "side",
+      "seminar"
+     ],
+     "add": true
+    },
+    {
+     "id": "base",
+     "l": "Base/Caster",
+     "k": "sel",
+     "tipos": [
+      "side",
+      "seminar"
+     ],
+     "ops": [
+      "Glides-Plastic",
+      "Glides-Felt",
+      "Hard Casters",
+      "Soft Casters",
+      "Two-Tone Casters"
+     ],
+     "def": "Glides-Plastic",
+     "opsDep": {
+      "on": "height",
+      "map": {
+       "Counter Ht": [
+        "Glides-Plastic",
+        "Glides-Felt"
+       ],
+       "Stool": [
+        "Glides-Plastic",
+        "Glides-Felt"
+       ]
+      }
+     },
+     "add": [
+      "Hard Casters",
+      "Soft Casters",
+      "Two-Tone Casters"
+     ],
+     "code": {
+      "Glides-Plastic": "H",
+      "Glides-Felt": "K",
+      "Hard Casters": "1",
+      "Soft Casters": "2",
+      "Two-Tone Casters": "T"
+     }
+    },
+    {
+     "id": "treat",
+     "l": "Fabric Treatment",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Stain Repellent"
+     ],
+     "def": "None",
+     "add": [
+      "Stain Repellent"
+     ],
+     "code": {
+      "None": "",
+      "Stain Repellent": "P"
+     },
+     "pnOpt": true,
+     "si": {
+      "seatpad": true,
+      "seatmat": "Fabric"
+     },
+     "siAny": [
+      {
+       "backpad": false
+      },
+      {
+       "backmat": "Fabric"
+      }
+     ]
+    },
+    {
+     "id": "cart",
+     "l": "Stacking Cart",
+     "k": "chk",
+     "add": true
+    },
+    {
+     "id": "stack",
+     "l": "Number stacked",
+     "k": "sel",
+     "ops": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "opsT": {
+      "wire": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23",
+       "24",
+       "25",
+       "26",
+       "27",
+       "28",
+       "29",
+       "30"
+      ]
+     },
+     "def": "1"
+    }
+   ]
+  }
+ ]
+}
