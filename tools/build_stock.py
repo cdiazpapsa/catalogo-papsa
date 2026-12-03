@@ -1,16 +1,28 @@
 """Genera stock.html (sección STOCK) a partir de los archivos en vivo de Toluca:
   'Stock Sillería Toluca (En Vivo).xlsx' y 'Stock Varios Toluca (En Vivo).xlsx' (hoja STOCK ACTUAL).
 No publica precios ni costos (P. Lista, Dealer Discount, Dealer Net, Valor Stock): el sitio es público.
-En tránsito = celda de existencia con el relleno rosa de la leyenda «En Tránsito». Las filas ocultas en el Excel no se publican.
+En tránsito = celda de existencia con el relleno rosa de la leyenda «En Tránsito».
+Cantidades REALES: cada (clave, PO) se recalcula desde las pestañas de detalle (tools/stock_real.py), porque Stock Actual
+puede jalar una celda desactualizada. Una fila oculta en Stock Actual se publica solo si su existencia real es mayor que 0,
+y un PO con existencia real que no aparece en Stock Actual se agrega a su modelo (marcado «no aparece en Stock Actual»).
 Uso: python3 tools/build_stock.py <Stock Sillería.xlsx> <Stock Varios.xlsx>   y después tools/brand_2026.py"""
 import re, os, sys, json, glob, datetime as dt, html as H
 import openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stock_real import real_por_po
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 TRANSITO = {'FFF9E7F7', 'FFFFE1FF'}
 
 def norm(v): return re.sub(r'\s+', ' ', str(v)).strip() if v is not None else ''
 
+AJUSTES = []  # (grupo, modelo, clave, po, en Stock Actual, real) para el reporte
+
 def leer(path, grupo):
+    real = real_por_po(path)
+    rk = {}
+    for (hoja, cl, po), q in real.items():
+        rk.setdefault((cl, po), []).append((hoja, q))
+    vistos, pos_vistos = set(), set()
     wb = openpyxl.load_workbook(path, data_only=True)
     ws = [w for w in wb.worksheets if 'stock actual' in w.title.lower()][0]
     corte, hdr, cols = None, None, {}
@@ -55,22 +67,44 @@ def leer(path, grupo):
                 if k == 'modelo' and v != cur['modelo']: cur.update(clave='', desc='', acab='')
                 cur[k] = v
         if not cur['clave']: continue
-        if ws.row_dimensions[r].hidden: continue  # filas ocultas en el Excel no se publican
+        po = norm(g('po').value) if g('po') is not None else ''
+        clave = cur['clave'].split(',')[0].strip()
+        key = (cur['clave'].upper(), po); vistos.add(key); pos_vistos.add((re.sub(r'\s+', ' ', cur['modelo']).strip().upper(), po))
+        qty = int(q.value)
+        if key in rk:
+            qr = int(sum(x for _, x in rk[key]))
+            if qr != qty and (qr > 0 or not ws.row_dimensions[r].hidden):
+                AJUSTES.append((grupo, cur['modelo'].replace('\n', ' '), clave, po, qty if not ws.row_dimensions[r].hidden else f'{qty} (fila oculta)', qr))
+            qty = qr
+        if ws.row_dimensions[r].hidden and qty <= 0: continue  # fila oculta sin existencia real: no se publica
+        if ws.row_dimensions[r].hidden and not any(a[2] == clave and a[3] == po for a in AJUSTES):
+            AJUSTES.append((grupo, cur['modelo'].replace('\n', ' '), clave, po, f'{qty} (fila oculta)', qty))
         eta = g('eta').value if g('eta') is not None else None
         col = color(q)
         rosa = col == ley.get('tr') or (col and col[0] == 'rgb' and col[1] in TRANSITO) or (col and col[0] == 'theme' and col[1] == 8)
         tr = bool(rosa)
-        po = norm(g('po').value) if g('po') is not None else ''
-        filas.append(dict(grupo=grupo, po=po, modelo=cur['modelo'].replace('\n', ' '), clave=cur['clave'].split(',')[0].strip(),
-                          desc=cur['desc'], acab=cur['acab'], qty=int(q.value), transito=tr,
+        filas.append(dict(grupo=grupo, po=po, modelo=cur['modelo'].replace('\n', ' '), clave=clave,
+                          desc=cur['desc'], acab=cur['acab'], qty=qty, transito=tr,
                           eta=eta.date().isoformat() if isinstance(eta, dt.datetime) and tr else (eta if isinstance(eta, str) and eta.strip().upper() == 'TBD' else '')))
+    # POs con existencia real que no aparecen en Stock Actual: se agregan al modelo de su pestaña
+    modelos = {re.sub(r'\s+', ' ', f['modelo']).strip().upper(): f['modelo'] for f in filas}
+    for (cl, po), lst in rk.items():
+        q = int(sum(x for _, x in lst))
+        if (cl, po) in vistos or q <= 0 or not cl or not po: continue
+        hoja = re.sub(r'\s+', ' ', lst[0][0]).strip().upper()
+        if hoja not in modelos or (hoja, po) in pos_vistos: continue  # el PO ya está en Stock Actual (con otra clave)
+        ref = next((f for f in filas if f['clave'].upper() == cl.split(',')[0]), None) or next(f for f in filas if re.sub(r'\s+', ' ', f['modelo']).strip().upper() == hoja)
+        filas.append(dict(grupo=grupo, po=po, modelo=modelos[hoja], clave=cl.split(',')[0] if ref['clave'].upper() != cl.split(',')[0] else ref['clave'],
+                          desc=ref['desc'] if ref['clave'].upper() == cl.split(',')[0] else '', acab=ref['acab'] if ref['clave'].upper() == cl.split(',')[0] else '',
+                          qty=q, transito=False, eta='', nota='No aparece en Stock Actual'))
+        AJUSTES.append((grupo, modelos[hoja], cl, po, 'no aparece', q))
     return corte, filas
 
 def agrupar(filas):
     items = {}
     for f in filas:
         k = (f['grupo'], f['modelo'], f['clave'], f['acab'], f['po'])
-        it = items.setdefault(k, dict(grupo=f['grupo'], modelo=f['modelo'], clave=f['clave'], desc=f['desc'], acab=f['acab'], po=f['po'], bodega=0, transito=0, etas=[]))
+        it = items.setdefault(k, dict(grupo=f['grupo'], modelo=f['modelo'], clave=f['clave'], desc=f['desc'], acab=f['acab'], po=f['po'], bodega=0, transito=0, etas=[], nota=f.get('nota', '')))
         if f['transito']:
             it['transito'] += f['qty']
             if f['eta']: it['etas'].append(f['eta'])
@@ -202,6 +236,7 @@ def pagina(c1, c2, items, img_for, imgs):
                          + (f'<div class="st-clave">{H.escape(it["clave"])}</div>' if it.get('comps') else f'<div class="st-clave">{H.escape(it["clave"])}<button class="cp" data-clave="{H.escape(it["clave"])}" title="Copiar clave">⧉</button></div>')
                          + (f'<div class="st-desc">{H.escape(it["desc"])}</div>' if it['grupo'] == 'Varios' and it['desc'] else '')
                          + f'<div class="st-po">PO {H.escape(it["po"] or "—")}</div>'
+                         + (f'<div class="st-aviso">{H.escape(it["nota"])}</div>' if it.get('nota') else '')
                          + (f'<div class="st-acab">{H.escape(it["acab"])}</div>' if it['acab'] else '')
                          + (('<ul class="st-comps">' + ''.join(f'<li><span>{H.escape(c)}</span>{H.escape(a.replace(chr(10), " "))} · {q}</li>' for c, a, q in it['comps']) + '</ul>') if it.get('comps') else '') +
                          f'<div class="st-qty"><b>{it["bodega"]:,}</b> {"sillas armables" if it.get("comps") else "pzas"} en bodega</div>{tr}</div></div>\n')
@@ -210,7 +245,7 @@ def pagina(c1, c2, items, img_for, imgs):
     tb = sum(x['bodega'] for x in items if x['grupo'] == 'Sillería'); tt = sum(x['transito'] for x in items if x['grupo'] == 'Sillería')
     vb = sum(x['bodega'] for x in items if x['grupo'] == 'Varios'); vt = sum(x['transito'] for x in items if x['grupo'] == 'Varios')
     corte = lambda c: f'<span class="st-corte" data-f="{c.isoformat()}"></span>{fecha(c.isoformat())}'
-    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de la bodega Toluca para entrega inmediata, tomadas de la hoja Stock Actual de «Stock Sillería Toluca (En Vivo)» '
+    main = (f'    <div class="hub-head"><h1>Stock</h1><p>Existencias de la bodega Toluca para entrega inmediata, calculadas con las entradas y salidas de cada PO en las pestañas de detalle de «Stock Sillería Toluca (En Vivo)» '
             f'y «Stock Varios Toluca (En Vivo)», separadas por PO original. Confirma disponibilidad con Compras antes de comprometer cantidades con el cliente.</p>'
             f'<p class="st-cortes">Sillería al {corte(c1)} · Varios al {corte(c2)}</p></div>\n'
             f'    <div class="lt-resumen st-kpis"><a class="lt-card est-verde" href="#g-silleria"><b>{tb:,}</b><span>sillas en bodega</span></a>'
@@ -269,6 +304,7 @@ def pagina(c1, c2, items, img_for, imgs):
     out = (head + '<div class="layout">\n  <nav class="sidebar">\n' + side + '  </nav>\n  <main class="main">\n' + main +
            '  </main>\n</div>\n<script id="imgdata" type="application/json">' + json.dumps(imgs) + '</script>\n' + js + '\n</body>\n</html>\n')
     open(R + 'stock.html', 'w', encoding='utf-8').write(out)
+    for a in AJUSTES: print('  ajuste:', ' | '.join(str(x) for x in a))
     print(f'stock.html: {len(items)} claves · {tb:,} pzas en bodega · {tt:,} en tránsito · {len(imgs)} imágenes')
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == '--debug':
