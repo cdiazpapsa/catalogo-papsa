@@ -3,7 +3,8 @@
 - buzzispace.html: una tarjeta por familia del pricebook completo (tools/buzzispace_claves_2027.json, 5,097 claves,
   sin precios); en la ficha se listan modelos, materiales y TODAS las claves de la familia. Solo se publican las
   familias que están en el pricebook (las que faltan están por descontinuarse y se excluyen a propósito); las subfamilias de BuzziPicNic usan el dibujo de BuzziPicNic.
-- buzzispace-acabados.html: fieltros, telas por categoría (CAT A–E) y piel de la tabla de aplicación (pág. 142).
+- buzzispace-acabados.html: 24 colecciones y 546 colores de buzzi.space/fabrics (fieltros, telas Gdo A–E, piel y cortinas),
+  con miniatura y ficha técnica (tools/buzzispace_telas_2027.json y tools/buzzi_telas/).
 - Registra el proveedor en split_summary, vigencias, lp/buzzispace/meta.json, portada, búsqueda y barras laterales.
 Después: python3 tools/build_lp.py && python3 tools/build_hubs.py && python3 tools/brand_2026.py"""
 import re, json, os, io, base64, html as H
@@ -137,60 +138,57 @@ def page(sections, pills_html, imgs_, extra_head=''):
             + '<script id="imgdata" type="application/json">' + json.dumps(imgs_) + '</script>' + tail_js)
 write(P + '.html', page(secs, pills, imgs))
 
-# ── acabados (tabla de aplicación, pág. 142) ──
-from PIL import Image, ImageDraw, ImageFont
-def tile(top, name, bg, fg):
-    im = Image.new('RGB', (480, 480), bg); d = ImageDraw.Draw(im)
-    try:
-        f1 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 34)
-        f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 44)
-    except OSError:
-        f1 = f2 = ImageFont.load_default()
-    d.text((36, 36), top, font=f1, fill=fg); d.text((36, 400), name, font=f2, fill=fg)
-    b = io.BytesIO(); im.save(b, 'JPEG', quality=85); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-MATS = [  # (sección, categoría, colección, composición, fondo)
-    ('FIELTROS', 'FELT', 'BuzziFelt', 'Fieltro reciclado · ancho 1.70 m · espesor 6 mm', '#5B6770'),
-    ('FIELTROS', 'FELT PRINTED', 'BuzziFelt Printed', 'Fieltro reciclado impreso', '#7A6A58'),
-    ('FIELTROS', 'PET FELT', 'PET Felt', '60 % fieltro PET reciclado', '#8A8F7A'),
-    ('PIEL', 'LEATHER', 'Leather', '100 % piel', '#6B4A3A'),
-    ('TELAS', 'CAT A', 'Fabric', '75 % lana reciclada, 25 % poliacrílico reciclado · ancho 1.48 m', '#D9D3C7'),
-    ('TELAS', 'CAT A', 'Revive 1', '100 % poliéster reciclado FR', '#D9D3C7'),
-    ('TELAS', 'CAT A', 'Trevira CS', '100 % Trevira · ancho 1.40 m', '#D9D3C7'),
-    ('TELAS', 'CAT A', 'Reflect', '100 % poliéster reciclado', '#D9D3C7'),
-    ('TELAS', 'CAT B', 'Clara 2', '92 % lana virgen peinada, 8 % nylon', '#C9C1B1'),
-    ('TELAS', 'CAT B', 'Remix 3', '90 % lana virgen peinada, 10 % nylon', '#C9C1B1'),
-    ('TELAS', 'CAT B', 'Velvet', '100 % poliéster · ancho 1.40 m', '#C9C1B1'),
-    ('TELAS', 'CAT C', 'Hero 2', '96 % lana virgen, 4 % nylon', '#B5AA95'),
-    ('TELAS', 'CAT D', 'Tonus 4', '90 % lana virgen, 10 % Helanca', '#A0937B'),
-    ('TELAS', 'CAT E', 'Memory 2', '100 % Trevira CS', '#8C7D63'),
-    ('TELAS', 'CAT E', 'Arda', '70 % lana virgen, 21 % poliéster, 9 % nylon', '#8C7D63'),
-]
-SECN = {'FIELTROS': 'Fieltros', 'TELAS': 'Telas por categoría', 'PIEL': 'Piel'}
-aimgs, asecs, apills, n_acab = [], '', '', 0
-for sk in ['FIELTROS', 'TELAS', 'PIEL']:
-    sid = f'{KEY}_ACABADOS_{sk}' if sk != 'TELAS' else f'{KEY}_TELAS_CAT'
-    ms = [m for m in MATS if m[0] == sk]
-    apills += f'    <a href="#{sid}" class="nav-pill" style="--accent:{ACC}">{SECN[sk]}</a>\n'
-    cards = ''
-    for _, cat, name, comp, bg in ms:
-        i = len(aimgs); aimgs.append(tile(cat, name, bg, '#FFFFFF' if bg < '#B' else '#1D1D1F'))
-        clave = f'{cat} · {name}' if cat not in name.upper() else name
-        pid = 'p-' + re.sub(r'[^A-Za-z0-9]+', '-', clave).strip('-')
-        cards += (f'        <div id="{pid}" class="card" data-pg="142">\n'
-                  f'          <div class="card-img"><img data-i="{i}" alt="{e(clave)}" loading="lazy"></div>\n'
-                  f'          <div class="card-body">\n            <span class="grupo-badge grupo-bzs">{BADGE}</span>\n'
-                  f'            <div class="nombre">{e(name)}</div>\n'
-                  f'            <div class="clave">{e(clave)}<button class="cp" data-clave="{e(clave)}" title="Copiar clave">⧉</button></div>\n'
-                  f'            <div class="dims">{e(comp)} · colores en la colección del proveedor</div>\n          </div>\n        </div>\n')
-        n_acab += 1
-        idx.append({'p': KEY, 'id': pid, 't': f'data-pg="142"> {BADGE.lower()} ⧉ {comp.lower()}', 'n': name, 'c': clave, 'd': comp[:60], 'a': 1})
+# ── acabados: colecciones y colores de buzzi.space/fabrics (tools/buzzispace_telas_2027.json + tools/buzzi_telas/) ──
+TEL = json.load(open(R + 'tools/buzzispace_telas_2027.json', encoding='utf-8'))
+GRUPOS = [  # (id de sección, título, colecciones en orden)
+    ('FIELTRO', 'Fieltros', ['buzzifelt', 'pet-felt', 'buzzifelt-printed', 'sliced-buzzifelt']),
+    ('GDO_A', 'Telas Gdo A (CAT A)', ['cat-a-fabric', 'cat-a-kvadrat-reflect', 'cat-a-trevira-cs', 'cat-a-kvadrat-revive-1']),
+    ('GDO_B', 'Telas Gdo B (CAT B)', ['cat-b-velvet', 'cat-b-kvadrat-clara-2', 'cat-b-kvadrat-remix-3']),
+    ('GDO_C', 'Telas Gdo C (CAT C)', ['cat-c-kvadrat-hero-2']),
+    ('GDO_D', 'Telas Gdo D (CAT D)', ['cat-d-kvadrat-tonus-4']),
+    ('GDO_E', 'Telas Gdo E (CAT E)', ['cat-e-kvadrat-arda', 'cat-e-kvadrat-memory-2']),
+    ('PIEL', 'Piel', ['vegetal-leather']),
+    ('CORTINAS', 'Cortinas (CUR A–F)', ['cur-a-kvadrat-noon', 'cur-b-kvadrat-daybreak-2', 'cur-b-velvet', 'cur-c-kvadrat-dawn-2',
+                                        'cur-c-kvadrat-zulu-2', 'cur-d-kvadrat-drops', 'cur-d-kvadrat-mi-casa', 'cur-f-kvadrat-drops-acoustic'])]
+assert sorted(x for g in GRUPOS for x in g[2]) == sorted(TEL), 'colección sin grupo'
+ETQ = {'Composition': 'Composición', 'Weight': 'Peso', 'Width': 'Ancho', 'Thickness': 'Espesor', 'Abrasion resistance': 'Abrasión',
+       'Flammability': 'Retardancia al fuego', 'Fastness to light': 'Solidez a la luz', 'Maintenance': 'Mantenimiento'}
+def coleccion(t):  # «CAT A - Kvadrat Reflect» → «Kvadrat Reflect»
+    return re.sub(r'^(CAT|CUR) [A-F]\s*[-–]\s*', '', t).strip()
+def b64(fn):
+    return 'data:image/jpeg;base64,' + base64.b64encode(open(R + 'tools/buzzi_telas/' + fn, 'rb').read()).decode()
+aimgs, asecs, apills, n_acab, ACAB_IDS = [], '', '', 0, []
+for gid, gtit, cols in GRUPOS:
+    sid = f'{KEY}_TELAS_{gid}'; ACAB_IDS.append(sid)
+    apills += f'    <a href="#{sid}" class="nav-pill" style="--accent:{ACC}">{e(gtit)}</a>\n'
+    cards, n_sec = '', 0
+    for slug in cols:
+        t = TEL[slug]; col = coleccion(t['titulo']); sp = t['specs']
+        grado = re.match(r'^(CAT|CUR) ([A-F])', t['titulo'])
+        gtxt = (('Gdo ' if grado.group(1) == 'CAT' else 'Cortina ') + grado.group(2)) if grado else gtit.split(' (')[0]
+        def _v(k): return re.split(r'[|│]', sp.get(k, ''))[0].strip()
+        corto = ' · '.join(x for x in [gtxt, _v('Composition')[:70], ('ancho ' + _v('Width')) if _v('Width') else '',
+                                       ('espesor ' + _v('Thickness')) if _v('Thickness') else '',
+                                       _v('Abrasion resistance').split(',')[0] if _v('Abrasion resistance') else ''] if x)
+        feats = ''
+        for nom, fn in t['colores']:
+            i = len(aimgs); aimgs.append(b64(fn))
+            color = nom[len(col):].strip() if nom.lower().startswith(col.lower()) else re.sub(r'^(Kvadrat \S+( \d)?|TRCS|BuzziFelt( Printed)?|PET Felt|Sliced Felt|Fabric|Velvet|Vegetal Leather)\s+', '', nom)
+            pid = 'p-' + re.sub(r'[^A-Za-z0-9]+', '-', f'{slug}-{nom}').strip('-')
+            cards += (f'        <div id="{pid}" class="card">\n'
+                      f'          <div class="card-img"><img data-i="{i}" alt="{e(nom)}" loading="lazy"></div>\n'
+                      f'          <div class="card-body">\n            <span class="grupo-badge grupo-bzs">{BADGE}</span>\n'
+                      f'            <div class="nombre">{e(color or nom)}</div>\n'
+                      f'            <div class="clave">{e(nom)}<button class="cp" data-clave="{e(nom)}" title="Copiar clave">⧉</button></div>\n'
+                      f'            <div class="dims">{e(col)} · {e(corto)}</div>\n          </div>\n        </div>\n')
+            idx.append({'p': KEY, 'id': pid, 't': f'{BADGE.lower()} ⧉ {col.lower()} {gtxt.lower()} {nom.lower()}', 'n': color or nom, 'c': nom, 'd': f'{col} · {gtxt}'[:60], 'a': 1})
+            n_sec += 1; n_acab += 1
     asecs += (f'    <div class="section" id="{sid}" data-proveedor="{KEY}">\n'
               f'      <div class="section-header" style="background:{ACC}">\n'
-              f'        <span class="section-title">{SECN[sk]}</span>\n'
-              f'        <span class="section-count">{len(ms)} acabados</span>\n      </div>\n'
+              f'        <span class="section-title">{e(gtit)}</span>\n'
+              f'        <span class="section-count">{n_sec} acabados</span>\n      </div>\n'
               f'      <div class="grid">\n{cards}      </div>\n    </div>\n\n')
 write(P + '-acabados.html', page(asecs, apills, aimgs))
-ACAB_IDS = [f'{KEY}_ACABADOS_FIELTROS', f'{KEY}_TELAS_CAT', f'{KEY}_ACABADOS_PIEL']
 
 # ── registro ──
 S = json.load(open(R + 'tools/split_summary.json', encoding='utf-8'))
