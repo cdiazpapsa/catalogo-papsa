@@ -49,6 +49,10 @@ FAMS = {
        ('Arm', 'No Arms · Fixed · Height Adj. · 4D'), ('Back Lock', 'Back Lock'),
        ('Base/Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard)'),
        ('Fabric Treatment', 'None · Stain Repellent'), ('Opcionales', 'Value Model · Headrest · Lumbar')]},
+    {'pre': 'SCC', 'rx': r'^SCC-', 'n': 'Very Conference Chair', 'feats': [('Seat Pad', 'Opcional · Fabric · Faux Leather · Leather'), ('Back Pad', 'Opcional · Fabric · Faux Leather · Leather'),
+       ('Arm', 'Opcional'), ('Base/Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard) · Plastic Low (Hard/Soft/Two Tone Hard) · Aluminum Low (Hard/Soft/Two Tone Hard)'), ('Fabric Treatment', 'None · Stain Repellent')]},
+    {'pre': 'SCF', 'rx': r'^SCF-', 'n': 'Very Conference Stool', 'feats': [('Seat Pad', 'Opcional · Fabric · Faux Leather · Leather'), ('Back Pad', 'Opcional · Fabric · Faux Leather · Leather'),
+       ('Arm', 'Opcional'), ('Base/Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard)'), ('Fabric Treatment', 'None · Stain Repellent')]},
   ], 'gn': 'Grado a cotizar según el material del asiento (y del respaldo si es tapizado).'},
   'HWSEATING_ZODY': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
     {'pre': 'SZT', 'rx': r'^SZT-', 'n': 'Zody Task Chair', 'feats': [('Surface', 'Fabric · Leather · Faux Leather'), ('Back', 'Mesh'), ('Arm', 'None · Height adj. · 4D'),
@@ -69,19 +73,17 @@ for sid, F in FAMS.items():
     fn = f"{R}/{F['file']}"; s = open(fn).read()
     i = s.index(f'id="{sid}"'); i = s.rfind('<div class="section"', 0, i); j = s.find('<div class="section"', i + 10)
     if j < 0: j = s.index('</main>', i)
-    sec = s[i:j]
-    if 'cetcard' in sec: print(sid, 'ya agrupada'); continue
-    raw = re.findall(r'        <div id="p-([^"]+)" class="card[^"]*"[^>]*>.*?\n          </div>\n        </div>', sec, re.S)
-    blocks = re.findall(r'(        <div id="p-([^"]+)" class="card[^"]*"[^>]*>.*?\n          </div>\n        </div>)', sec, re.S)
-    tipo_of = lambda cid: next((t for t in F['tipos'] if re.search(t.get('rx', '^' + re.escape(t['pre'])), cid)), None)
-    otros = [b for b, cid in blocks if not tipo_of(cid)]
-    cards = re.findall(r'<div id="p-([^"]+)" class="card[^"]*" data-pg="(\d+)">\s*<div class="card-img"><img data-i="(\d+)"[^>]*></div>.*?<div class="dims">(.*?)</div>', sec, re.S)
-    out = []; rows = []
+    sec = s[i:j]; ix = f'{R}/index.html'; t_ix = open(ix).read(); hechos = 0
     for t in F['tipos']:
-        c = next(x for x in cards if tipo_of(x[0]) is t)
-        dims = inch(c[3]); fe = ''.join(f'<li><span>{html.escape(k)}</span>{html.escape(v)}</li>' for k, v in t['feats'])
-        out.append(f'''        <div id="p-{t['pre']}" class="card cetcard" data-pg="{c[1]}">
-          <div class="card-img"><img data-i="{c[2]}" alt="{t['pre']}" loading="lazy"></div>
+        if f'id="p-{t["pre"]}" class="card cetcard"' in sec: continue
+        rxt = t.get('rx', '^' + re.escape(t['pre']))
+        blocks = [m for m in re.finditer(r'        <div id="p-([^"]+)" class="card"[^>]*>.*?\n          </div>\n        </div>\n?', sec, re.S) if re.search(rxt, m.group(1))]
+        if not blocks: print(sid, t['pre'], 'sin tarjetas'); continue
+        c = re.search(r'data-pg="(\d+)">\s*<div class="card-img"><img data-i="(\d+)"', blocks[0].group(0))
+        dm = re.search(r'<div class="dims">(.*?)</div>', blocks[0].group(0)); dims = inch(dm.group(1)) if dm else ''
+        fe = ''.join(f'<li><span>{html.escape(k)}</span>{html.escape(v)}</li>' for k, v in t['feats'])
+        card = f'''        <div id="p-{t['pre']}" class="card cetcard" data-pg="{c.group(1)}">
+          <div class="card-img"><img data-i="{c.group(2)}" alt="{t['pre']}" loading="lazy"></div>
           <div class="card-body">
             <span class="grupo-badge grupo-hws">HWS</span>
             <div class="nombre">{html.escape(t['n'])}</div>
@@ -89,21 +91,26 @@ for sid, F in FAMS.items():
             <div class="dims">{dims}</div>
             <div class="feats"><b>Ajustes a elegir</b><ul>{fe}</ul><div class="gn">{F.get('gn', 'Grado a cotizar según el material de Seat y Back.')}</div></div>
           </div>
-        </div>''')
-        rows.append({'p': F['prov'], 'id': 'p-' + t['pre'], 't': ' '.join(v for _, v in t['feats']).lower(), 'n': t['n'], 'c': t['pre'], 'd': dims[:40]})
-    head = re.search(r'^.*?<div class="grid">\n', sec, re.S).group(0)
-    out += otros
-    head = re.sub(r'section-count">\d+ productos', f'section-count">{len(out)} productos', head)
-    s = s[:i] + head + '\n'.join(out) + '\n      </div>\n    </div>\n\n    ' + s[j:]
+        </div>
+'''
+        ids = [b.group(1) for b in blocks]
+        for b in reversed(blocks[1:]): sec = sec[:b.start()] + sec[b.end():]
+        b0 = blocks[0]; sec = sec[:b0.start()] + card + sec[b0.end():]
+        row = {'p': F['prov'], 'id': 'p-' + t['pre'], 't': ' '.join(v for _, v in t['feats']).lower(), 'n': t['n'], 'c': t['pre'], 'd': dims[:40]}
+        rpat = lambda cid: re.compile(r'\{"p": "' + F['prov'] + r'", "id": "p-' + re.escape(cid) + r'", "t": "(?:[^"\\]|\\.)*", "n": "(?:[^"\\]|\\.)*", "c": "[^"]*", "d": "(?:[^"\\]|\\.)*"\}')
+        primero = True
+        for cid in ids:
+            m = rpat(cid).search(t_ix)
+            if not m: continue
+            if primero: t_ix = t_ix[:m.start()] + json.dumps(row, ensure_ascii=False) + t_ix[m.end():]; primero = False
+            else:
+                a, b = m.start(), m.end()
+                if t_ix[b:b + 2] == ', ': b += 2
+                elif t_ix[a - 2:a] == ', ': a -= 2
+                t_ix = t_ix[:a] + t_ix[b:]
+        hechos += 1; print(sid, t['pre'], len(ids), '-> 1')
+    n = len(re.findall(r'<div id="p-[^"]+" class="card', sec))
+    sec = re.sub(r'section-count">\d+ productos', f'section-count">{n} productos', sec, count=1)
+    s = s[:i] + sec + s[j:]
     if 'id="hw-cet"' not in s: s = s.replace('</head>', CSS + '</head>', 1)
-    open(fn, 'w').write(s)
-    # índice global
-    ix = f'{R}/index.html'; t = open(ix).read()
-    pres = '|'.join(x.get('rx', '^' + re.escape(x['pre'])).lstrip('^') for x in F['tipos'])
-    pat = re.compile(r'\{"p": "' + F['prov'] + r'", "id": "p-(?:' + pres + r')[^"]*", "t": "(?:[^"\\]|\\.)*", "n": "(?:[^"\\]|\\.)*", "c": "[^"]*", "d": "(?:[^"\\]|\\.)*"\}(?:, )?')
-    ms = list(pat.finditer(t))
-    if ms:
-        a, b = ms[0].start(), ms[-1].end(); tail = ', ' if t[ms[-1].end() - 2:ms[-1].end()] == ', ' else ''
-        new = ', '.join(json.dumps(r, ensure_ascii=False) for r in rows) + tail
-        t = t[:a] + new + t[b:]; open(ix, 'w').write(t)
-    print(sid, 'tarjetas', len(cards), '->', len(out), '| índice', len(ms), '->', len(rows))
+    open(fn, 'w').write(s); open(ix, 'w').write(t_ix)
