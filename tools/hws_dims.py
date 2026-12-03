@@ -19,6 +19,10 @@ def card(m):
         return f'<div class="dims">{c}</div>' if c else ''
     return re.sub(r'\n?\s*<div class="dims">(.*?)</div>', lambda x: ('\n            ' if x.group(0).startswith('\n') else '') + dm(x) if clean(x.group(1)) else (cl.__setitem__(cid, '') or ''), blk, count=1)
 s = re.sub(r'<div id="(p-[^"]+)" class="card[^"]*"[^>]*>.*?</div>\s*</div>\s*</div>', card, s, flags=re.S)
+# tarjetas agrupadas (cetcard): solo el Generic Code; las variantes se eligen en los ajustes
+def solo_gc(m):
+    return re.sub(r'<div class="dims">(.*?)</div>', lambda x: '<div class="dims">' + ' · '.join(t for t in x.group(1).split(' · ') if t.startswith('Generic Code')) + '</div>', m.group(0), count=1)
+s = re.sub(r'<div id="p-[^"]+" class="card cetcard"[^>]*>.*?<div class="dims">.*?</div>', solo_gc, s, flags=re.S)
 CSS = ('<style id="hw-ficha-feats">.card .feats{display:none}'
        '#f-feats{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:.82rem;line-height:1.45;color:var(--petrol,#001D34)}'
        '#f-feats:empty{display:none}#f-feats b{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:4px}'

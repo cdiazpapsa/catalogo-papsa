@@ -28,6 +28,18 @@ FAMS = {
        ('Base', 'Aluminum (Hard/Soft) · Plastic (Hard/Soft/Two-tone) · Aluminum Standard (Two-tone/White)'),
        ('Opcionales', 'Stain Repellent')]},
   ]},
+  'HWSEATING_FERN': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
+    {'pre': 'SFT', 'rx': r'^SFT-', 'n': 'Fern Task Chair', 'feats': [('Modelo', 'Task · Exec Headrest'), ('Value Model', 'Standard · Option 1 (Fort) · Option 2 (Black)'),
+       ('Seat', 'Fabric · Leather'), ('Back', 'Mesh · Upholstered'), ('Arm', 'None · Fixed · Height adjustable · 4D'),
+       ('Adjustment', 'Pneumatic w/Back stop · Pneumatic w/Back stop and forward tilt'), ('Seat Adj.', 'Fixed · Adjustable'),
+       ('Base and Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard) · Aluminum Low (Hard/Soft)'),
+       ('Opcionales', 'Lumbar · Stain Repellent (Seat Only)')]},
+    {'pre': 'SFS', 'rx': r'^SFS-', 'n': 'Fern Task Stool', 'feats': [('Value Model', 'Standard · Option 1 (Fort) · Option 2 (Black)'),
+       ('Seat', 'Fabric · Leather'), ('Back', 'Mesh · Upholstered'), ('Arm', 'None · Fixed · Height adjustable · 4D'),
+       ('Adjustment', 'Pneumatic w/Back stop'), ('Seat Adj.', 'Fixed · Adjustable'),
+       ('Base and Casters', 'Aluminum (Hard/Soft/Two Tone Hard) · Plastic (Hard/Soft/Two Tone Hard)'),
+       ('Opcionales', 'Lumbar · Stain Repellent (Seat Only)')]},
+  ], 'gn': 'Grado a cotizar según el material del asiento (tela o piel).'},
   'HWSEATING_ZODY': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
     {'pre': 'SZT', 'rx': r'^SZT-', 'n': 'Zody Task Chair', 'feats': [('Surface', 'Fabric · Leather · Faux Leather'), ('Back', 'Mesh'), ('Arm', 'None · Height adj. · 4D'),
        ('Lumbar', 'None · Lumbar · PAL'), ('Adjustments', 'Back Stop · Back Stop w. Forward Tilt'), ('Seat', 'Fixed · Adjustable'),
