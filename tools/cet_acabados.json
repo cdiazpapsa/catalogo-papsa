@@ -1,0 +1,25 @@
+{
+ "_nota": "Campos de acabado que pide CET Designer por familia (capturas de Citlali, Dic 2026). Pendiente definir si van en la Tabla de Acabados o en la Entrada de Proyecto.",
+ "familias": {
+  "zody-ii": [
+   "Seat 1 Color",
+   "Back 1 Color (Inside)",
+   "Trim Color",
+   "Frame Color",
+   "Base Color"
+  ],
+  "zody-lx": [
+   "Seat 1 Color",
+   "Back 1 Color (Inside)",
+   "Trim Color",
+   "Frame Color",
+   "Base Color"
+  ],
+  "zody": [
+   "Seat 1 Color",
+   "Back 1 Color (Inside)",
+   "Trim Color",
+   "Base Color"
+  ]
+ }
+}
