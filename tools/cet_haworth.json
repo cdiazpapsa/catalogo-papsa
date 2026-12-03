@@ -1855,37 +1855,37 @@
       "seminar"
      ],
      "ops": [
-      "Glides-Plastic",
-      "Glides-Felt",
-      "Hard Casters",
-      "Soft Casters",
-      "Two-Tone Casters"
+      "Glides Plastic",
+      "Glides Felt",
+      "Casters Hard",
+      "Casters Soft",
+      "Casters Two Tone"
      ],
-     "def": "Glides-Plastic",
+     "def": "Glides Plastic",
      "opsDep": {
       "on": "height",
       "map": {
        "Counter Ht": [
-        "Glides-Plastic",
-        "Glides-Felt"
+        "Glides Plastic",
+        "Glides Felt"
        ],
        "Stool": [
-        "Glides-Plastic",
-        "Glides-Felt"
+        "Glides Plastic",
+        "Glides Felt"
        ]
       }
      },
      "add": [
-      "Hard Casters",
-      "Soft Casters",
-      "Two-Tone Casters"
+      "Casters Hard",
+      "Casters Soft",
+      "Casters Two Tone"
      ],
      "code": {
-      "Glides-Plastic": "H",
-      "Glides-Felt": "K",
-      "Hard Casters": "1",
-      "Soft Casters": "2",
-      "Two-Tone Casters": "T"
+      "Glides Plastic": "H",
+      "Glides Felt": "K",
+      "Casters Hard": "1",
+      "Casters Soft": "2",
+      "Casters Two Tone": "T"
      }
     },
     {
