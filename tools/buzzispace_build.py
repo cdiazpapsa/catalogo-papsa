@@ -2,7 +2,7 @@
 (familias de la Recommended Retail Price List 2027 · USD, con dibujo de línea tomado del PDF).
 - buzzispace.html: una tarjeta por familia del pricebook completo (tools/buzzispace_claves_2027.json, 5,097 claves,
   sin precios); en la ficha se listan modelos, materiales y TODAS las claves de la familia. Solo se publican las
-  familias que están en el pricebook; las subfamilias de BuzziPicNic usan el dibujo de BuzziPicNic.
+  familias que están en el pricebook (las que faltan están por descontinuarse y se excluyen a propósito); las subfamilias de BuzziPicNic usan el dibujo de BuzziPicNic.
 - buzzispace-acabados.html: fieltros, telas por categoría (CAT A–E) y piel de la tabla de aplicación (pág. 142).
 - Registra el proveedor en split_summary, vigencias, lp/buzzispace/meta.json, portada, búsqueda y barras laterales.
 Después: python3 tools/build_lp.py && python3 tools/build_hubs.py && python3 tools/brand_2026.py"""
