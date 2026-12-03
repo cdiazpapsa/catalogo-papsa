@@ -67,6 +67,11 @@ FAMS = {
        ('Lumbar', 'None · Lumbar · PAL'), ('Seat', 'Fixed · Adjustable'),
        ('Base', 'Plastic · Standard'), ('Casters', 'Hard · Soft'), ('Fabric Treatment', 'None · Stain Repellent (solo con tela)'), ('Opcionales', 'Value Model')]},
   ], 'gn': 'Grado a cotizar según el material de Surface y del respaldo (malla o knit).'},
+  'HWSEATING_SOJI': {'file': 'hwseating.html', 'prov': 'HWSEATING', 'tipos': [
+    {'pre': 'SJT', 'rx': r'^SJT-', 'n': 'Soji Task Chair', 'feats': []},
+    {'pre': 'SJTX', 'rx': r'^SJTX-', 'n': 'Soji XL Task Chair', 'feats': []},
+    {'pre': 'SJTC', 'rx': r'^SJTC-', 'n': 'Soji Task Stool', 'feats': []},
+  ]},
 }
 CSS = ('<style id="hw-cet">.card.cetcard .feats{margin-top:4px;padding-top:6px;border-top:1px solid var(--border);font-size:.72rem;line-height:1.4;color:var(--petrol,#001D34)}'
        '.card.cetcard .feats b{display:block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:3px}'

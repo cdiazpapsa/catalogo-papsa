@@ -10,11 +10,13 @@ MAP = {'S2TC': ('zody-ii', ['chair']), 'S2TD': ('zody-ii', ['dp']), 'S2TS': ('zo
        'SZT': ('zody', ['chair']), 'SZTC': ('zody', ['stool']), 'SZG-22-1': ('zody-side', ['sled']), 'SZG-22-1-2': ('zody-side', ['4legs']),
        'SFT': ('fern', ['task', 'exec']), 'SFS': ('fern', ['stool']), 'SCT': ('very-task', ['chair']), 'SCTC': ('very-task', ['stool']),
        'SCC': ('very-conf', ['chair']), 'SCF': ('very-conf', ['stool']),
-       'SCH': ('very-side', ['wire']), 'SCS': ('very-side', ['side']), 'SCM': ('very-side', ['seminar'])}
+       'SCH': ('very-side', ['wire']), 'SCS': ('very-side', ['side']), 'SCM': ('very-side', ['seminar']),
+       'SJT': ('soji', ['chair']), 'SJTX': ('soji', ['xl']), 'SJTC': ('soji', ['stool'])}
 GN = {'zody-ii': 'Grado a cotizar según el material de Seat y Back.', 'zody-lx': 'Grado a cotizar según el material de Seat y Back.',
       'zody': 'Grado a cotizar según el material de Surface y del respaldo (malla o knit).', 'zody-side': 'Grado a cotizar según el material de asiento y respaldo.',
       'fern': 'Grado a cotizar según el material del asiento (tela o piel).', 'very-task': 'Grado a cotizar según el material del asiento y del back jacket.',
-      'very-conf': 'Grado a cotizar según el material de los pads.', 'very-side': 'Grado a cotizar según el material de los pads.'}
+      'very-conf': 'Grado a cotizar según el material de los pads.', 'very-side': 'Grado a cotizar según el material de los pads.',
+      'soji': 'Grado a cotizar según el material de Seat y Back (Knit no lleva grado).'}
 S = ' *'
 def up(r, v): return (r.get('add') is True and v is True) or (isinstance(r.get('add'), list) and v in r['add'])
 def ops(f, r, t):

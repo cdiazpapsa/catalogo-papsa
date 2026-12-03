@@ -1934,6 +1934,253 @@
     }
    ],
    "apilable": true
+  },
+  {
+   "id": "soji",
+   "prov": "hwseating",
+   "s": "Soji",
+   "nrx": "^Soji (Task Chair|XL Task Chair|Task Stool)",
+   "n": "Soji",
+   "ref": "Seating Price List Dic 2026 · p.86–96",
+   "telas": "Soji",
+   "d": "Elige Chair, XL o Stool y después solo sus ajustes.",
+   "tipos": [
+    {
+     "id": "chair",
+     "l": "Chair",
+     "m": "soji-chair",
+     "match": "^Soji Task Chair",
+     "pn": "SJT-{seat}{back}-{arm}{lumbar}{adj}{seatadj}{base}A{treat}"
+    },
+    {
+     "id": "xl",
+     "l": "XL",
+     "m": "soji-xl",
+     "match": "^Soji XL",
+     "pn": "SJTX-{seat}{back}-{arm}{lumbar}1A{base}A{treat}"
+    },
+    {
+     "id": "stool",
+     "l": "Stool",
+     "m": "soji-stool",
+     "match": "^Soji Task Stool",
+     "pn": "SJTC-{seat}{back}-{arm}{lumbar}1{seatadj}{base}A{treat}"
+    }
+   ],
+   "rows": [
+    {
+     "id": "back",
+     "l": "Back",
+     "k": "seg",
+     "ops": [
+      "Knit",
+      "Fabric",
+      "Faux Leather",
+      "Leather",
+      "Cleanable"
+     ],
+     "def": "Knit",
+     "add": [
+      "Fabric",
+      "Faux Leather",
+      "Leather",
+      "Cleanable"
+     ],
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1",
+      "Cleanable": "tela:3"
+     },
+     "code": {
+      "Knit": "0",
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3",
+      "Cleanable": "C"
+     }
+    },
+    {
+     "id": "seat",
+     "l": "Seat",
+     "k": "seg",
+     "ops": [
+      "Fabric",
+      "Faux Leather",
+      "Leather"
+     ],
+     "def": "Fabric",
+     "grado": {
+      "Fabric": "tela:2",
+      "Faux Leather": "tela:3",
+      "Leather": "tela:1"
+     },
+     "code": {
+      "Leather": "1",
+      "Fabric": "2",
+      "Faux Leather": "3"
+     }
+    },
+    {
+     "id": "arm",
+     "l": "Arm",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Fixed",
+      "Height Adjustable",
+      "4D"
+     ],
+     "def": "4D",
+     "add": [
+      "Fixed",
+      "Height Adjustable",
+      "4D"
+     ],
+     "code": {
+      "None": "0",
+      "Fixed": "1",
+      "Height Adjustable": "4",
+      "4D": "7"
+     }
+    },
+    {
+     "id": "lumbar",
+     "l": "Lumbar",
+     "k": "chk",
+     "def": true,
+     "add": true,
+     "code": {
+      "true": "1",
+      "false": "0"
+     }
+    },
+    {
+     "id": "seatadj",
+     "l": "Seat Adj",
+     "k": "seg",
+     "ops": [
+      "Fixed",
+      "Adjustable"
+     ],
+     "def": "Adjustable",
+     "tipos": [
+      "chair",
+      "stool"
+     ],
+     "add": [
+      "Adjustable"
+     ],
+     "code": {
+      "Fixed": "X",
+      "Adjustable": "A"
+     }
+    },
+    {
+     "id": "adj",
+     "l": "Adjustment",
+     "k": "seg",
+     "ops": [
+      "Back Lock",
+      "Back Lock Forward Tilt"
+     ],
+     "def": "Back Lock",
+     "tipos": [
+      "chair"
+     ],
+     "opsDep": {
+      "on": "seatadj",
+      "map": {
+       "Fixed": [
+        "Back Lock"
+       ]
+      }
+     },
+     "add": [
+      "Back Lock Forward Tilt"
+     ],
+     "code": {
+      "Back Lock": "1",
+      "Back Lock Forward Tilt": "4"
+     }
+    },
+    {
+     "id": "base",
+     "l": "Base/Caster",
+     "k": "sel",
+     "ops": [
+      "Pl. Base, Hard Caster",
+      "Pl. Base, Soft Caster",
+      "Pl. Base, Two-Tone Caster",
+      "Al. Base, Hard Caster",
+      "Al. Base, Soft Caster",
+      "Al. Base, Two-Tone Caster",
+      "Al. Low Base, Hard Caster",
+      "Al. Low Base, Soft Caster"
+     ],
+     "def": "Pl. Base, Hard Caster",
+     "opsT": {
+      "stool": [
+       "Pl. Base, Hard Caster",
+       "Pl. Base, Soft Caster",
+       "Pl. Base, Two-Tone Caster",
+       "Al. Base, Hard Caster",
+       "Al. Base, Soft Caster",
+       "Al. Base, Two-Tone Caster"
+      ],
+      "xl": [
+       "Pl. Base, Hard Caster",
+       "Pl. Base, Soft Caster",
+       "Pl. Base, Two-Tone Caster"
+      ]
+     },
+     "add": [
+      "Pl. Base, Soft Caster",
+      "Pl. Base, Two-Tone Caster",
+      "Al. Base, Hard Caster",
+      "Al. Base, Soft Caster",
+      "Al. Low Base, Hard Caster",
+      "Al. Base, Two-Tone Caster",
+      "Al. Low Base, Soft Caster"
+     ],
+     "code": {
+      "Pl. Base, Hard Caster": "5",
+      "Pl. Base, Soft Caster": "6",
+      "Pl. Base, Two-Tone Caster": "7",
+      "Al. Base, Hard Caster": "1",
+      "Al. Base, Soft Caster": "2",
+      "Al. Base, Two-Tone Caster": "T",
+      "Al. Low Base, Hard Caster": "3",
+      "Al. Low Base, Soft Caster": "4"
+     }
+    },
+    {
+     "id": "treat",
+     "l": "Fabric Treatment",
+     "k": "seg",
+     "ops": [
+      "None",
+      "Stain repellent"
+     ],
+     "def": "None",
+     "add": [
+      "Stain repellent"
+     ],
+     "code": {
+      "None": "",
+      "Stain repellent": "P"
+     },
+     "pnOpt": true,
+     "siAny": [
+      {
+       "seat": "Fabric"
+      },
+      {
+       "back": "Fabric"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
