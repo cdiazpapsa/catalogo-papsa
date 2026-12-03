@@ -1,6 +1,6 @@
 """Genera el catálogo de BuzziSpace (tier Best) a partir de tools/buzzispace_2027.json
 (familias de la Recommended Retail Price List 2027 · USD, con dibujo de línea tomado del PDF).
-- buzzispace.html: una tarjeta por familia del pricebook completo (tools/buzzispace_claves_2027.json, 5,097 claves,
+- buzzispace.html: una tarjeta por familia del pricebook completo, con foto de producto de buzzi.space (tools/buzzispace_claves_2027.json, 5,097 claves,
   sin precios); en la ficha se listan modelos, materiales y TODAS las claves de la familia. Solo se publican las
   familias que están en el pricebook (las que faltan están por descontinuarse y se excluyen a propósito); las subfamilias de BuzziPicNic usan el dibujo de BuzziPicNic.
 - buzzispace-acabados.html: 24 colecciones y 546 colores de buzzi.space/fabrics (fieltros, telas Gdo A–E, piel y cortinas),
@@ -56,6 +56,12 @@ for f in F:
     mods = _uniq(r[0][0] for r in rows if len(r[0]) > 1)
     f['models'] = mods if len(mods) <= 12 else mods[:12] + [f'+{len(mods) - 12}']
     if not f['mats']: f['mats'] = _uniq(r[0][-1] for r in rows)[:6]
+# foto de producto de buzzi.space (tools/buzzispace_fotos.json + tools/buzzi_productos/); si no hay, se queda el dibujo del PDF
+FOTOS = json.load(open(R + 'tools/buzzispace_fotos.json', encoding='utf-8'))
+for f in F:
+    k = f['fam'] if f['fam'] in FOTOS else ('BuzziPicNic' if f['fam'].startswith('BuzziPicNic') else None)
+    if k in FOTOS:
+        f['img'] = 'data:image/jpeg;base64,' + base64.b64encode(open(R + 'tools/buzzi_productos/' + FOTOS[k]['archivo'], 'rb').read()).decode()
 FALTAN = [x for x in FAM if x not in [f['fam'] for f in F]]
 assert not FALTAN, FALTAN
 ORDER = ['MURO', 'TECHO', 'LUZ', 'DIV', 'ESC', 'CAB', 'ASI', 'MES', 'ACC']
