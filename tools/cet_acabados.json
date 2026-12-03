@@ -20,6 +20,12 @@
    "Back 1 Color (Inside)",
    "Trim Color",
    "Base Color"
+  ],
+  "zody-side": [
+   "Seat 1 Color",
+   "Back 1 Color (Inside)",
+   "Arm Cap Color",
+   "Base Color"
   ]
  }
 }
