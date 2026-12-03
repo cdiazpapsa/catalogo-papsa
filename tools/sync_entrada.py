@@ -11,7 +11,7 @@ CAT=R; OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/entrada-site'
 os.makedirs(OUT+'/img',exist_ok=True)
 s=re.sub(r'data:[^"\')]{200,}','DATAURI',open(f'{CAT}/index.html').read())
 tiers={}
-parts=re.split(r'<div class="tier-head tier-(\d)">',s)
+parts=re.split(r'<div class="tier-head tier-(\d)"[^>]*>',s)
 for i in range(1,len(parts),2):
     for k,f in re.findall(r'data-prov-card="([^"]+)" onclick="location.href=\'([^\']+)\'',parts[i+1]):
         tiers[f.replace('-lp.html','').replace('.html','')]=int(parts[i])
