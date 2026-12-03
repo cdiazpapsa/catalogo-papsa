@@ -38,6 +38,7 @@ def feats(fid, tipos):
         if r['k'] == 'gonly': lines.append((r['l'], (r.get('vl') or '') + ' (grado)')); continue
         lines.append((r['l'], ' · '.join(ops(f, r, t))))
     if opc: lines.append(('Opcionales', ' · '.join(opc)))
+    if f.get('apilable'): lines.append(('Apilable', 'Sí'))
     li = ''.join(f'<li><span>{html.escape(k)}</span>{html.escape(v)}</li>' for k, v in lines)
     return f'<div class="feats"><b>Ajustes a elegir</b><ul>{li}</ul><div class="gn">{GN[fid]} * La opción incrementa el precio.</div></div>'
 fn = f'{R}/hwseating.html'; s = open(fn).read(); n = 0
