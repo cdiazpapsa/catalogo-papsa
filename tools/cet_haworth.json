@@ -545,11 +545,6 @@
    ],
    "rows": [
     {
-     "id": "value",
-     "l": "Value Model",
-     "k": "chk"
-    },
-    {
      "id": "surface",
      "l": "Surface",
      "k": "seg",
@@ -970,17 +965,6 @@
    ],
    "rows": [
     {
-     "id": "value",
-     "l": "Value Model",
-     "k": "seg",
-     "ops": [
-      "Standard",
-      "Option 1 (Fort)",
-      "Option 2 (Black)"
-     ],
-     "def": "Standard"
-    },
-    {
      "id": "seat",
      "l": "Seat",
      "k": "seg",
@@ -1186,11 +1170,6 @@
     }
    ],
    "rows": [
-    {
-     "id": "value",
-     "l": "Value Model",
-     "k": "chk"
-    },
     {
      "id": "seat",
      "l": "Seat",
