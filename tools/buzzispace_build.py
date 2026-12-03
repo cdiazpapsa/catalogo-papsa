@@ -1,6 +1,8 @@
 """Genera el catálogo de BuzziSpace (tier Best) a partir de tools/buzzispace_2027.json
 (familias de la Recommended Retail Price List 2027 · USD, con dibujo de línea tomado del PDF).
-- buzzispace.html: una tarjeta por familia; en la ficha se listan modelos y materiales.
+- buzzispace.html: una tarjeta por familia del pricebook completo (tools/buzzispace_claves_2027.json, 5,097 claves,
+  sin precios); en la ficha se listan modelos, materiales y TODAS las claves de la familia. Solo se publican las
+  familias que están en el pricebook; las subfamilias de BuzziPicNic usan el dibujo de BuzziPicNic.
 - buzzispace-acabados.html: fieltros, telas por categoría (CAT A–E) y piel de la tabla de aplicación (pág. 142).
 - Registra el proveedor en split_summary, vigencias, lp/buzzispace/meta.json, portada, búsqueda y barras laterales.
 Después: python3 tools/build_lp.py && python3 tools/build_hubs.py && python3 tools/brand_2026.py"""
@@ -8,8 +10,53 @@ import re, json, os, io, base64, html as H
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 P, KEY, LABEL, BADGE = 'buzzispace', 'BUZZISPACE', 'BuzziSpace', 'BZS'
 PDF = 'pricelist2027_q1_usd_20261120.pdf'
+PICNIC = {  # nombre de tarjeta de las subfamilias BuzziPicNic (tomado de la descripción del pricebook)
+    'BuzziPicNic Desk Low Wood': 'Mesa de trabajo multifuncional en madera sólida de roble',
+    'BuzziPicNic Desk Low HPL': 'Mesa de trabajo multifuncional con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic Desk High Wood': 'Mesa de trabajo multifuncional alta en madera sólida de roble',
+    'BuzziPicNic Desk High HPL': 'Mesa de trabajo multifuncional alta con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic Desk High Connect Panel': 'Panel de conexión de roble para mesa BuzziPicNic Desk High',
+    'BuzziPicNic Meet Low Wood': 'Mesa de reunión multifuncional en madera sólida de roble',
+    'BuzziPicNic Meet Low HPL': 'Mesa de reunión multifuncional con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic Meet High Wood': 'Mesa de reunión multifuncional alta en madera sólida de roble',
+    'BuzziPicNic Meet High HPL': 'Mesa de reunión multifuncional alta con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic Side Low Wood': 'Mesa auxiliar multifuncional en madera sólida de roble',
+    'BuzziPicNic Side Low HPL': 'Mesa auxiliar multifuncional con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic Side High Wood': 'Mesa auxiliar multifuncional alta en madera sólida de roble',
+    'BuzziPicNic Side High HPL': 'Mesa auxiliar multifuncional alta con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic WorkBench Wood': 'Estación de trabajo multifuncional en madera sólida de roble',
+    'BuzziPicNic WorkBench HPL': 'Estación de trabajo multifuncional con cubierta en laminado HPL blanco o negro',
+    'BuzziPicNic Bench': 'Banca en madera sólida de roble',
+    'BuzziPicNic Round': 'Mesa redonda multifuncional en madera sólida de roble'}
 D = json.load(open(R + 'tools/buzzispace_2027.json', encoding='utf-8'))
-C, F = D['C'], D['F']
+C, F0 = D['C'], D['F']
+K = json.load(open(R + 'tools/buzzispace_claves_2027.json', encoding='utf-8'))['claves']
+from collections import OrderedDict
+FAM = OrderedDict()
+for cc, pn in K:
+    seg = [x.strip() for x in cc.split(' | ')]
+    FAM.setdefault(seg[0], []).append((seg[1:], pn))
+byfam = {f['fam']: f for f in F0}
+def _uniq(xs):
+    out = []
+    for x in xs:
+        if x and x not in out: out.append(x)
+    return out
+F, SIN_PDF = [], []
+for f in F0:  # orden del catálogo; se quitan las familias que no están en el pricebook
+    if f['fam'] not in FAM: SIN_PDF.append(f['fam']); continue
+    F.append(f)
+    if f['fam'] == 'BuzziPicNic':  # subfamilias del pricebook con el dibujo de BuzziPicNic
+        for sub in [x for x in FAM if x.startswith('BuzziPicNic ') and x not in byfam]:
+            F.append(dict(f, fam=sub, n=PICNIC.get(sub, f['n']), models=[], mats=[]))
+for f in F:
+    rows = FAM[f['fam']]
+    f['claves'] = rows
+    mods = _uniq(r[0][0] for r in rows if len(r[0]) > 1)
+    f['models'] = mods if len(mods) <= 12 else mods[:12] + [f'+{len(mods) - 12}']
+    if not f['mats']: f['mats'] = _uniq(r[0][-1] for r in rows)[:6]
+FALTAN = [x for x in FAM if x not in [f['fam'] for f in F]]
+assert not FALTAN, FALTAN
 ORDER = ['MURO', 'TECHO', 'LUZ', 'DIV', 'ESC', 'CAB', 'ASI', 'MES', 'ACC']
 ACC = '#004A78'
 def read(p): return open(R + p, encoding='utf-8').read()
@@ -22,7 +69,7 @@ head = T[:T.find('<div class="layout">')]
 head = re.sub(r'<title>[^<]*</title>', f'<title>{LABEL} — Catálogos de Proveedores Papsa</title>', head)
 head = re.sub(r'<span class="prov-current"[^>]*>[^<]*</span>', f'<span class="prov-current" hidden>{LABEL}</span>', head)
 head = re.sub(r'<span class="badge-year">[^<]*</span>', '<span class="badge-year">Price List 2027 · USD</span>', head)
-head = head.replace('</head>', '<style id="hw-bzs">.grupo-bzs{background:#E9E4DA;color:#3B3B3B}.card.cetcard .card-img img{object-fit:contain;background:#fff}</style></head>', 1)
+head = head.replace('</head>', '<style id="hw-bzs">.grupo-bzs{background:#E9E4DA;color:#3B3B3B}.card.cetcard .card-img img{object-fit:contain;background:#fff}.claves{margin-top:10px}.claves .cl-wrap{max-height:340px;overflow:auto;border-top:1px solid #BFC6CC}.claves table{width:100%;border-collapse:collapse;font-size:.72rem}.claves td{padding:4px 6px;border-bottom:1px solid #E6E9EC;vertical-align:top}.claves td:last-child{font-family:var(--sans,inherit);white-space:nowrap;color:#001D34;font-weight:600}.claves td:first-child{color:#4D6171}</style></head>', 1)
 side_prov = re.search(r'    <div class="sidebar-label">Proveedores</div>\n(.*?)\n\n', T, re.S).group(1)
 tail_js = T[T.find('</script>', T.find('<script id="imgdata"')) + 9:]
 tail_js = tail_js.replace('const PROV_LABEL = "Haworth | Seating";', f'const PROV_LABEL = "{LABEL}";')
@@ -46,12 +93,15 @@ for ck in ORDER:
         clave = f['fam']; pid = 'p-' + re.sub(r'[^A-Za-z0-9]+', '-', clave).strip('-')
         mods = ' · '.join(f['models'])
         mats = ' · '.join(f['mats'])
-        dims = ' · '.join(x for x in [f'{len(f["models"])} modelo{"s" if len(f["models"]) != 1 else ""}' if len(f['models']) > 1 else (f['models'][0] if f['models'] else ''), mats] if x)
+        nk = len(f['claves'])
+        dims = ' · '.join(x for x in [f'{len(f["models"])} modelo{"s" if len(f["models"]) != 1 else ""}' if len(f['models']) > 1 else (f['models'][0] if f['models'] else ''), mats, f'{nk} clave{"s" if nk != 1 else ""}'] if x)
+        tabla = ''.join(f'<tr><td>{e(" · ".join(c) or f["fam"])}</td><td>{e(pn)}</td></tr>' for c, pn in f['claves'])
+        claves_html = f'<div class="claves"><b>Claves ({nk})</b><div class="cl-wrap"><table>{tabla}</table></div></div>'
         feats = (f'<div class="feats"><b>Modelos y materiales</b><ul>'
                  + (f'<li><span>Modelos</span>{e(mods)}</li>' if mods else '')
                  + (f'<li><span>Materiales</span>{e(mats)}</li>' if mats else '')
                  + f'<li><span>Lista</span>{e(f["en"])} · pág. {f["pg"]}</li></ul>'
-                 + '<div class="gn">Medidas, opciones y precio por categoría de tela en la lista de precios 2027.</div></div>')
+                 + '<div class="gn">Medidas, opciones y precio por categoría de tela en la lista de precios 2027.</div>' + claves_html + '</div>')
         cards += (f'        <div id="{pid}" class="card cetcard" data-pg="{f["pg"]}">\n'
                   f'          <div class="card-img"><img data-i="{i}" alt="{e(clave)}" loading="lazy"></div>\n'
                   f'          <div class="card-body">\n'
@@ -61,7 +111,7 @@ for ck in ORDER:
                   f'            <div class="dims">{e(dims)}</div>\n'
                   f'            {feats}\n'
                   f'          </div>\n        </div>\n')
-        idx.append({'p': KEY, 'id': pid, 't': f'data-pg="{f["pg"]}"> {BADGE.lower()} ⧉ {mods.lower()} {mats.lower()} {f["en"].lower()}',
+        idx.append({'p': KEY, 'id': pid, 't': f'data-pg="{f["pg"]}"> {BADGE.lower()} ⧉ {mods.lower()} {mats.lower()} {f["en"].lower()} ' + ' '.join(pn.lower() for _, pn in f['claves']),
                     'n': f['n'], 'c': clave, 'd': dims[:60]})
     secs += (f'    <div class="section" id="{sid}" data-proveedor="{KEY}">\n'
              f'      <div class="section-header" style="background:{ACC}">\n'
@@ -159,7 +209,11 @@ json.dump({PDF: {'titulo': 'BuzziSpace — Recommended Retail Price List 2027', 
 for fn in os.listdir(R):
     if not fn.endswith('.html') or fn.startswith(P): continue
     s = read(fn)
-    if 'href="andreuworld.html">Andreu World' not in s or f'href="{P}.html"' in s: continue
+    if f'href="{P}.html"' in s:
+        s2 = re.sub(rf'(href="{P}\.html">{LABEL}<span class="pi-n">)[^<]*(</span>)', lambda m: m.group(1) + str(len(F)) + m.group(2), s)
+        if s2 != s: write(fn, s2)
+        continue
+    if 'href="andreuworld.html">Andreu World' not in s: continue
     s = re.sub(r'(<a class="prov-item[^"]*" href="andreuworld\.html">Andreu World<span class="pi-n">[^<]*</span></a>\n)',
                lambda m: m.group(1) + f'<a class="prov-item" href="{P}.html">{LABEL}<span class="pi-n">{len(F)}</span></a>\n', s, count=1)
     write(fn, s)
@@ -174,7 +228,7 @@ pos = max(k for k, r in enumerate(I) if r['p'] == 'ANDREUWORLD') + 1 if any(r['p
       min(k for k, r in enumerate(I) if r['p'] == 'BYRNEESP')
 I = I[:pos] + idx + I[pos:]
 s = s[:a] + json.dumps(I, ensure_ascii=False) + s[b:]
-thumbs = ''.join(f'<img src="{F[k]["img"]}" alt="" loading="lazy">' for k in [ [x['fam'] for x in F].index(n) for n in ('BuzziMe', 'BuzziHub', 'BuzziDome') ])
+thumbs = ''.join(f'<img src="{F[k]["img"]}" alt="" loading="lazy">' for k in [ [x['fam'] for x in F].index(n) for n in ('BuzziHug', 'BuzziHub', 'BuzziDome') ])
 chips = ''.join(f'<a class="home-chip" href="{P}.html#{KEY}_{ck}" onclick="event.stopPropagation()">{e(C[ck])}</a>' for ck in ORDER)
 card = (f'<div class="home-card" data-prov-card="{KEY}" onclick="location.href=\'{P}.html\'"><div class="home-thumbs">{thumbs}</div>'
         f'<div class="home-card-top"><span class="home-card-name">{LABEL}<span class="card-tier">$$$</span></span><span class="home-card-sub">Price List 2027</span></div>'
@@ -185,4 +239,5 @@ if a >= 0: s = s[:a] + s[s.find('<div class="home-card" data-prov-card="HWSEATIN
 m = re.search(r'<div class="home-card" data-prov-card="HWSEATING"', s)
 s = s[:m.start()] + card + s[m.start():]
 write('index.html', s)
-print(f'{P}.html: {len(F)} familias · {n_acab} acabados · índice +{len(idx)}')
+print(f'{P}.html: {len(F)} familias · {sum(len(f["claves"]) for f in F)} claves · {n_acab} acabados · índice +{len(idx)}')
+print('Quitadas (no están en el pricebook):', ', '.join(SIN_PDF))
