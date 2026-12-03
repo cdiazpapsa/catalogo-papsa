@@ -120,7 +120,10 @@
      "id": "head",
      "l": "Headrest",
      "k": "chk",
-     "add": true
+     "add": true,
+     "tipos": [
+      "chair"
+     ]
     },
     {
      "id": "seat",
@@ -224,7 +227,26 @@
       "7": "Plastic Base, Two-tone Caster",
       "T": "Aluminum Standard Base, Two-tone Caster",
       "W": "Aluminum Standard Base, White Caster"
-     }
+     },
+     "excl": [
+      {
+       "tipos": [
+        "chair"
+       ],
+       "si": {
+        "arms": "No Arms"
+       },
+       "codes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "T",
+        "W"
+       ],
+       "regla": "Base de aluminio solo en sillas con brazos (p.30)"
+      }
+     ]
     },
     {
      "id": "stain",
@@ -1900,7 +1922,15 @@
      "id": "cart",
      "l": "Stacking Cart",
      "k": "chk",
-     "add": true
+     "add": true,
+     "siT": {
+      "wire": {
+       "height": "Chair"
+      },
+      "side": {
+       "height": "Chair"
+      }
+     }
     }
    ],
    "apilable": true
