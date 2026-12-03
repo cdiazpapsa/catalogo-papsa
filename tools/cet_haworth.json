@@ -1140,7 +1140,7 @@
      "l": "Stool",
      "m": "very-Task Stool",
      "match": "Task Stool",
-     "pn": "SC{head}C-{seat}{back|jacket}-{arm}{lumbar}{lock}{base}{treat}",
+     "pn": "SCTC-{seat}{back|jacket}-{arm}{lumbar}{lock}{base}{treat}",
      "base": [
       [
        "5",
@@ -1262,12 +1262,12 @@
       "chair": {
        "false": "T",
        "true": "E"
-      },
-      "stool": {
-       "false": "T"
       }
      },
-     "add": true
+     "add": true,
+     "tipos": [
+      "chair"
+     ]
     },
     {
      "id": "lumbar",
