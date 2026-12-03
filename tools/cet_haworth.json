@@ -117,15 +117,6 @@
    ],
    "rows": [
     {
-     "id": "up",
-     "l": "Up Position",
-     "k": "chk",
-     "tipos": [
-      "dp"
-     ],
-     "def": true
-    },
-    {
      "id": "head",
      "l": "Headrest",
      "k": "chk",
@@ -377,15 +368,6 @@
     }
    ],
    "rows": [
-    {
-     "id": "up",
-     "l": "Up Position",
-     "k": "chk",
-     "tipos": [
-      "dp"
-     ],
-     "def": true
-    },
     {
      "id": "seat",
      "l": "Seat",
