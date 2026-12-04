@@ -107,6 +107,12 @@ def run(fn):
         s = re.sub(r'<a class="hbtn[^"]*" href="([a-z]+)(-acabados|-lp)\.html"[^>]*>[^<]*</a>', hb, s)
         s = re.sub(r'<div class="home-actions">(?:<a class="hbtn[^"]*"[^>]*>[^<]*</a>)*</div>', '', s)  # la tarjeta entera liga al catálogo
         s = re.sub(r'<a class="hbtn" href="(?:acabados\.html#g-[a-z]+|listas\.html#[a-z]+|[a-z]+-lp\.html)"[^>]*>[^<]*</a>', '', s)
+        # aviso «Lista ya cargada en Cerulean» (tools/cerulean.json)
+        CER = json.load(open(R + 'tools/cerulean.json', encoding='utf-8'))['cargadas']
+        s = re.sub(r'<span class="hc-cer">.*?</span></span>', '', s)
+        for p in CER:
+            s = re.sub(r'(<div class="home-card" data-prov-card="' + p.upper() + r'"[^>]*>.*?)(<div class="home-card-desc">)', lambda m: m.group(1) +
+                       '<span class="hc-cer"><span class="hc-cer-ic" aria-hidden="true">✓</span><span>Lista ya cargada en Cerulean</span></span>' + m.group(2), s, count=1, flags=re.S)
     vjs = f'<script id="hw-vig">window.HW_VIG={json.dumps(V, ensure_ascii=False)};\n{VJS}</script>'
     if '<script id="hw-vig">' in s: s = re.sub(r'<script id="hw-vig">.*?</script>', lambda m: vjs, s, flags=re.S)
     else: s = s.replace('</body>', vjs + '\n</body>', 1)
