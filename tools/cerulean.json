@@ -1,2 +1,8 @@
-{"_nota": "Proveedores cuya lista ya está cargada en Cerulean: la portada les pone el aviso verde. Agregar o quitar claves de proveedor (como en el nombre de su página).",
- "cargadas": ["buzzispace", "technochairs"]}
+{
+ "_nota": "Proveedores cuya lista ya está cargada en Cerulean: la portada les pone el aviso verde. Agregar o quitar claves de proveedor (como en el nombre de su página).",
+ "cargadas": [
+  "allermuir",
+  "buzzispace",
+  "technochairs"
+ ]
+}
