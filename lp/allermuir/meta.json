@@ -1,10 +1,8 @@
 {
- "allermuir_2026_v1.pdf": {"titulo": "Allermuir — Lista de precios general 2026 (V1)", "vigencia": "2026 · USD · 299 págs.", "tag": "Lista general"},
- "aldo_2026.pdf": {"titulo": "Aldo", "vigencia": "2026 · USD", "tag": "Complemento"},
- "bastille_2026_v2.pdf": {"titulo": "Bastille (V2)", "vigencia": "2026 · USD", "tag": "Complemento"},
- "fortyseven_tables_2026_v1.pdf": {"titulo": "FortySeven Tables (V1)", "vigencia": "2026 · USD", "tag": "Complemento"},
- "kaya_2026_v2.pdf": {"titulo": "Kaya (V2)", "vigencia": "2026 · USD", "tag": "Complemento"},
- "mallow.pdf": {"titulo": "Mallow", "vigencia": "USD", "tag": "Complemento"},
- "oran_2026_v1.pdf": {"titulo": "Oran (V1)", "vigencia": "2026 · USD", "tag": "Complemento"},
- "tola_2026.pdf": {"titulo": "Tola", "vigencia": "2026 · USD", "tag": "Complemento"}
+ "allermuir_2026_v6_sillas.pdf": {"titulo": "Price Guide 2026 v6 — Sillas y bancos (págs. 1–46)", "vigencia": "16-nov-2026 · USD", "tag": "Sillas"},
+ "allermuir_2026_v6_lounge_cojines.pdf": {"titulo": "Price Guide 2026 v6 — Lounge, sofás y cojines (págs. 47–114)", "vigencia": "16-nov-2026 · USD", "tag": "Lounge"},
+ "allermuir_2026_v6_mesas_almacenaje_1.pdf": {"titulo": "Price Guide 2026 v6 — Mesas y almacenaje, parte 1 (págs. 115–194)", "vigencia": "16-nov-2026 · USD", "tag": "Mesas"},
+ "allermuir_2026_v6_mesas_almacenaje_2.pdf": {"titulo": "Price Guide 2026 v6 — Mesas y almacenaje, parte 2 (págs. 195–273)", "vigencia": "16-nov-2026 · USD", "tag": "Mesas"},
+ "allermuir_2026_v6_acustica_division.pdf": {"titulo": "Price Guide 2026 v6 — Acústica y división de espacios (págs. 274–300)", "vigencia": "16-nov-2026 · USD", "tag": "Acústica"},
+ "allermuir_2026_v6_telas_acabados.pdf": {"titulo": "Price Guide 2026 v6 — Telas y acabados (págs. 301–320)", "vigencia": "16-nov-2026 · USD", "tag": "Acabados"}
 }
