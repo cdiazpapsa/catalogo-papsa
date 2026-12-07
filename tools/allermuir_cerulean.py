@@ -49,7 +49,7 @@ for b, r in newb.items():
     sid = SECFAM.get(fam, 'ALLERMUIR_CHAIRS_STOOLS')
     imgh = f'<img data-i="{i}" alt="{H.escape(b)}" loading="lazy">' if i is not None else '<div class="no-img">—</div>'
     card = (f'\n        <div id="p-{re.sub(r"[^A-Za-z0-9-]", "-", b)}" class="card" data-pg="0">\n          <div class="card-img">{imgh}</div>\n          <div class="card-body">\n'
-            f'            <span class="grupo-badge grupo-alm">ALM</span>\n            <div class="nombre">{H.escape(fam)}</div>\n'
+            f'            <span class="grupo-badge grupo-alm">ALL</span>\n            <div class="nombre">{H.escape(fam)}</div>\n'
             f'            <div class="clave">{H.escape(b)}<button class="cp" data-clave="{H.escape(b)}" title="Copiar clave">⧉</button></div>\n'
             f'            <div class="dims">{H.escape(model)}</div>\n          </div>\n        </div>')
     s = h.find(f'id="{sid}"'); e = h.find('<div class="section"', s + 10); e = e if e > 0 else h.find('<p class="pie-vigencia">', s)

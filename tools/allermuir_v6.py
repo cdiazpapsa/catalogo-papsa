@@ -62,7 +62,7 @@ for c in added:
     cid = 'p-' + re.sub(r'[^A-Za-z0-9\-]', '-', c)
     imgh = f'<img data-i="{i}" alt="{H.escape(c)}" loading="lazy">' if i is not None else '<div class="no-img">—</div>'
     card = (f'\n        <div id="{cid}" class="card" data-pg="{p}">\n          <div class="card-img">{imgh}</div>\n          <div class="card-body">\n'
-            f'            <span class="grupo-badge grupo-alm">ALM</span>\n            <div class="nombre">{H.escape(fam)}</div>\n'
+            f'            <span class="grupo-badge grupo-alm">ALL</span>\n            <div class="nombre">{H.escape(fam)}</div>\n'
             f'            <div class="clave">{H.escape(c)}<button class="cp" data-clave="{H.escape(c)}" title="Copiar clave">⧉</button></div>\n'
             f'            <div class="dims">{H.escape(desc)}</div>\n          </div>\n        </div>')
     s = h.find(f'<div class="section" id="{sec}"'); e = h.find('<div class="section"', s + 10); e = e if e > 0 else h.find('<p class="pie-vigencia">', s)

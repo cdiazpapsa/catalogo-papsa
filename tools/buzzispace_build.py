@@ -9,7 +9,7 @@
 Después: python3 tools/build_lp.py && python3 tools/build_hubs.py && python3 tools/brand_2026.py"""
 import re, json, os, io, base64, html as H
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
-P, KEY, LABEL, BADGE = 'buzzispace', 'BUZZISPACE', 'BuzziSpace', 'BZS'
+P, KEY, LABEL, BADGE = 'buzzispace', 'BUZZISPACE', 'BuzziSpace', 'BUZ'
 PDF = 'pricelist2027_q1_usd_20261120.pdf'
 PICNIC = {  # nombre de tarjeta de las subfamilias BuzziPicNic (tomado de la descripción del pricebook)
     'BuzziPicNic Desk Low Wood': 'Mesa de trabajo multifuncional en madera sólida de roble',
