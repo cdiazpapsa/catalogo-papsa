@@ -22,12 +22,19 @@ CSS = ('<style id="qs-css">.card .qs-badge,.qs-badge{display:inline-block!import
        '#qs-toggle{margin-left:8px;padding:6px 10px;border:1px solid #006B66;background:#fff;color:#006B66;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}'
        '#qs-toggle.on{background:#006B66;color:#fff}</style>')
 JS = ('<script id="qs-js">(function(){var base=window.filterCards;window._qs=false;'
-      'window.filterCards=function(){base();if(!window._qs)return;var v=0;'
+      'var RX=/quick[\\s\\-_]*ship/gi;'
+      'window.filterCards=function(){var inp=document.getElementById("search"),orig=inp?inp.value:"",hit=!!orig.match(RX);'
+      'if(hit)inp.value=orig.replace(RX," ").replace(/\\s+/g," ").trim();base();if(hit)inp.value=orig;'
+      'if(!window._qs&&!hit)return;var v=0;'
       'document.querySelectorAll(".card").forEach(function(c){if(c.style.display!=="none"&&!c.dataset.qs)c.style.display="none";if(c.style.display!=="none")v++;});'
       'document.getElementById("result-count").textContent=v+" Quickship";'
       'document.querySelectorAll(".section").forEach(function(s){s.style.display=s.querySelector(\'.card:not([style*="none"])\')?"":"none";});};'
       'var b=document.getElementById("qs-toggle");if(b)b.addEventListener("click",function(){window._qs=!window._qs;b.classList.toggle("on",window._qs);window.filterCards();});'
-      'if(location.hash==="#quickship"&&b)b.click();})();</script>')
+      'if(location.hash==="#quickship"&&b)b.click();else{var si=document.getElementById("search");if(si&&si.value)window.filterCards();}})();</script>')
+
+# portada: «quick ship», «Quick-Ship», etc. se buscan como «quickship»
+IDXJS = ('<script id="qs-idx">(function(){var g=window.buscarGlobal;if(!g)return;window.buscarGlobal=function(){'
+         'var i=document.getElementById("search");if(i){var n=i.value.replace(/quick[\\s\\-_]+ship/gi,"quickship");if(n!==i.value)i.value=n;}g();};})();</script>')
 
 
 def main():
@@ -69,6 +76,8 @@ def main():
         return m.group(0)
     QS_IDS = set(re.findall(r'<div id="(p-[^"]*)" class="card" data-qs="1"', h))
     s = re.sub(r'(\{"p": "ALLERMUIR", "id": "(p-[^"]*)", "t": )("(?:[^"\\]|\\.)*")', fx, s)
+    s = re.sub(r'<script id="qs-idx">.*?</script>', '', s, flags=re.S)
+    s = s.replace('</body>', IDXJS + '</body>', 1)
     open(ip, 'w', encoding='utf-8').write(s)
     print(f'allermuir.html: {n} tarjetas Quickship de {len(QS)} claves · portada: {k} entradas')
 
