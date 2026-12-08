@@ -20,6 +20,7 @@
  "nacionalbancas": {"fecha": "2023",       "tipo": "lista",      "doc": "Catálogo"},
  "quinti":         {"fecha": "2026",       "tipo": "lista",      "doc": "Price List"},
  "requiez":        {"fecha": "2026",       "tipo": "lista",      "doc": "Lista A26"},
+ "senator":        {"fecha": "2026-08",    "tipo": "lista",      "doc": "US Price List 2026 v6 · USD"},
  "stockmerx":      {"fecha": "2025-11",    "tipo": "lista",      "doc": "Lista de stock"},
  "technochairs":   {"fecha": "2026-08",    "tipo": "lista",      "doc": "Lista de precios"},
  "vaiven":         {"fecha": "2026-02",    "tipo": "lista",      "doc": "Catálogo (incluye modelos 2025/2024)"},
