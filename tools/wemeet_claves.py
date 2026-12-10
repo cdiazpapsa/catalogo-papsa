@@ -52,7 +52,7 @@ def main():
         feats = (f'\n            <div class="feats wm">' + (f'<div class="wm-nota">⚠ {e(nota)}</div>' if nota else '') +
                  f'<div class="ds"><b>Familia (generic code)</b>{e(fam)}</div><div class="ds"><b>Descripción</b>{e(desc)}</div>'
                  f'<div class="claves"><b>Claves por grado · {len(rs)}</b><table><tr><th>Grado de tela</th><th>Clave</th></tr>{filas}</table></div></div><!--/wm-->')
-        blk = re.sub(r'(<span class="grupo-badge[^"]*">[^<]*</span>)', lambda b: b.group(1) + f'<span class="wm-fam">{fam}</span>', blk, count=1)
+        blk = re.sub(r'(<span class="grupo-badge[^"]*">)[^<]*(</span>)', lambda b: b.group(1) + fam + b.group(2), blk, count=1)
         if nota: blk = re.sub(r'(<div class="dims">.*?</div>)', lambda d: d.group(1) + f'\n            <div class="wm-nota">⚠ {e(nota)}</div>', blk, count=1, flags=re.S)
         return re.sub(r'(<div class="dims">.*?</div>(?:\s*<div class="wm-nota">.*?</div>)?)', lambda d: d.group(1) + feats, blk, count=1, flags=re.S)
     h = re.sub(r'<div id="p-[^"]*" class="card".*?\n        </div>\n', card, h, flags=re.S)
@@ -77,7 +77,7 @@ def main():
     def idx(m):
         t = json.loads(m.group(3)); t = re.sub(r' \[g\].*$', '', t)
         rs = POR.get(base(m.group(2).replace('p-', '').replace('-2', '') if m.group(2).endswith('QGK-2') else m.group(2)[2:]), [])
-        if rs: t += ' [g] ' + ' '.join(r['clave'].lower() for r in rs)
+        if rs: t += ' [g] ' + rs[0]['sc'].lower() + ' ' + ' '.join(r['clave'].lower() for r in rs)
         return m.group(1) + json.dumps(t, ensure_ascii=False)
     s = re.sub(r'(\{"p": "WEMEET", "id": "(p-[^"]*)", "t": )("(?:[^"\\]|\\.)*")', idx, s)
     s = re.sub(r'(data-prov-card="WEMEET".*?<span class="home-card-sub">)[^<]*(</span>)', lambda m: m.group(1) + LISTA + m.group(2), s, count=1, flags=re.S)
