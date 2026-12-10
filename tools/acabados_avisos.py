@@ -26,6 +26,7 @@ def main():
     # Silvertex es vinipiel (vinil): se indica entre paréntesis en nombre, línea y nota de la sección
     body = re.sub(r'Silvertex(?! \(vinipiel\))', 'Silvertex (vinipiel)', body)
     body = body.replace('grado C (Silvertex (vinipiel))', 'grado C (Silvertex, vinipiel)')
+    body = body.replace('Línea Silvertex (vinipiel) · 100% poliéster', 'Línea Silvertex (vinipiel) · PVC con respaldo 100% poliéster')
     n = 0
     for cl, txt in DESCONT.items():
         pat = re.compile(r'(<div id="wemeet--p-WMA-' + re.escape(cl) + r'" class="card[^"]*)(".*?<div class="dims">[^<]*</div>)', re.S)
