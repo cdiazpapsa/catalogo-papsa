@@ -29,7 +29,7 @@ SECS = [('CRISTAL_TEMPLADO_CLARO', 'Cristal Templado Claro 6 mm', '#004A78', lam
 # miniatura por tipo (tools/vycisa_img/) y notas por tipo
 IMG = {'CRISTAL_TEMPLADO_CLARO': 'transparente', 'CRISTAL_TEMPLADO_SATINADO': 'satinado', 'CRISTAL_TEMPLADO_9MM': 'transparente',
        'CRISTAL_LAMINADO_3_3_BLANCA': 'blanco', 'CRISTAL_LAMINADO_3_3_COLOR': 'color', 'CRISTAL_LAMINADO_4_4': 'transparente'}
-NOTA = {'CRISTAL_LAMINADO_3_3_COLOR': 'Importante: definir el color con referencia Pantone o Comex al cotizar.'}
+NOTA = {'CRISTAL_LAMINADO_3_3_COLOR': 'Importante: definir el color con referencia Pantone o Comex al ingresar el pedido.'}
 
 def medidas(r):
     m = re.search(r'(\d\.\d+)\s*[x×]\s*(\d\.\d+)\s*m', r['nombre'])
