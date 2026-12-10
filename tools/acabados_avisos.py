@@ -23,10 +23,12 @@ def main():
     body = re.sub(r'\s*<div id="wemeet--p-WMA-TR-NW" class="card.*?\n\s*</div>\n\s*</div>(?=\n)', '', body, flags=re.S)
     body = re.sub(r'<div class="clave neo">[^<]*<button[^>]*>⧉</button></div>', '', body)
     body = re.sub(r'<style id="aviso-css">.*?</style>', '', body, flags=re.S)
-    # Silvertex es vinipiel (vinil): se indica entre paréntesis en nombre, línea y nota de la sección
-    body = re.sub(r'Silvertex(?! \(vinipiel\))', 'Silvertex (vinipiel)', body)
-    body = body.replace('grado C (Silvertex (vinipiel))', 'grado C (Silvertex, vinipiel)')
-    body = body.replace('Línea Silvertex (vinipiel) · 100% poliéster', 'Línea Silvertex (vinipiel) · PVC con respaldo 100% poliéster')
+    # Silvertex: se indica «(vinil PVC)» en nombre, línea y nota de la sección
+    body = body.replace('Silvertex (vinil PVC), vinil PVC', 'Silvertex').replace('grado C (Silvertex, vinil PVC)', 'grado C (Silvertex)')
+    body = body.replace('Silvertex (vinipiel)', 'Silvertex').replace('grado C (Silvertex, vinipiel)', 'grado C (Silvertex)')
+    body = re.sub(r'Silvertex(?! \(vinil PVC\))', 'Silvertex (vinil PVC)', body)
+    body = body.replace('grado C (Silvertex (vinil PVC))', 'grado C (Silvertex, vinil PVC)')
+    body = body.replace('Línea Silvertex (vinil PVC) · 100% poliéster', 'Línea Silvertex (vinil PVC) · PVC con respaldo 100% poliéster')
     n = 0
     for cl, txt in DESCONT.items():
         pat = re.compile(r'(<div id="wemeet--p-WMA-' + re.escape(cl) + r'" class="card[^"]*)(".*?<div class="dims">[^<]*</div>)', re.S)
@@ -62,8 +64,8 @@ def main():
         for r in X:
             if r['p'] == 'WEMEET' and r.get('a'):
                 for k in ('n', 'd'):
-                    if 'Silvertex' in r.get(k, '') and 'vinipiel' not in r[k]: r[k] = r[k].replace('Silvertex', 'Silvertex (vinipiel)')
-                if 'silvertex' in r['t'] and 'vinipiel' not in r['t']: r['t'] += ' vinipiel'
+                    if 'Silvertex' in r.get(k, ''): r[k] = r[k].replace('Silvertex (vinipiel)', 'Silvertex').replace('Silvertex (vinil PVC)', 'Silvertex').replace('Silvertex', 'Silvertex (vinil PVC)')
+                if 'silvertex' in r['t'] and 'vinil pvc' not in r['t']: r['t'] += ' vinil pvc'
             if r['p'] == 'FORMA' and r.get('a') and r['n'] in NEOMATT and NEOMATT[r['n']].lower() not in r['t']: r['t'] += ' ' + NEOMATT[r['n']].lower()
         s = s[:a] + json.dumps(X, ensure_ascii=False) + s[b:]
         open(ip, 'w', encoding='utf-8').write(s)
