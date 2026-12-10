@@ -3,7 +3,7 @@ Imágenes en tools/wemeet_telas/<línea>-<color>.jpg. Idempotente: si la tarjeta
 Correr después de tools/build_hubs.py (que conserva las imágenes) y antes de tools/brand_2026.py."""
 import json, os, re, base64, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
-LINEA = {'TXCR': 'crepe', 'TXST': 'stella', 'TXAD': 'addison', '122-': 'silvertex', 'TXRI': 'reyna'}
+LINEA = {'TXCR': 'crepe', 'TXST': 'stella', 'TXAD': 'addison', '122-': 'silvertex', 'TXRI': 'reyna', 'CUZ': 'blazer'}
 ALIAS = {('addison', 'promo'): 'plomo'}  # el catálogo dice «Promo»; Tedesa lo llama «Plomo»
 
 def slug(t):
@@ -18,9 +18,9 @@ def main():
     def card(m):
         nonlocal hechas
         blk, cl = m.group(0), m.group(2)
-        lin = LINEA[cl[:4]]
+        lin = LINEA.get(cl[:4]) or LINEA[cl[:3]]
         color = re.search(r'<div class="nombre">[^<]*·\s*([^<]*)</div>', blk).group(1).strip()
-        s = cl if lin == 'silvertex' else ALIAS.get((lin, slug(color)), slug(color))  # Silvertex por clave (122-xxxx, imágenes de sancal.com)
+        s = cl.lower() if lin == 'blazer' else cl if lin == 'silvertex' else ALIAS.get((lin, slug(color)), slug(color))  # Silvertex por clave (122-xxxx, imágenes de sancal.com)
         f = R + f'tools/wemeet_telas/{lin}-{s}.jpg'
         if not os.path.exists(f):
             if lin in ('crepe', 'stella', 'addison'): faltan.append(f'{cl} {color}')
@@ -34,7 +34,7 @@ def main():
             blk = blk.replace('<div class="card-body">', f'<div class="card-img"><img data-i="{len(I) - 1}" alt="{color}" loading="lazy"></div>\n          <div class="card-body">', 1)
         hechas += 1
         return blk
-    body = re.sub(r'<div id="wemeet--p-WMA-((TXCR|TXST|TXAD|TXRI|122)-\d+)" class="card.*?\n\s*</div>\n\s*</div>\n', lambda m: card(type('M', (), {'group': lambda self, k: {0: m.group(0), 2: m.group(1)}[k]})()), body, flags=re.S)
+    body = re.sub(r'<div id="wemeet--p-WMA-((?:TXCR|TXST|TXAD|TXRI|122)-\d+|CUZ\w+)" class="card.*?\n\s*</div>\n\s*</div>\n', lambda m: card(type('M', (), {'group': lambda self, k: {0: m.group(0), 2: m.group(1)}[k]})()), body, flags=re.S)
     # Forma (Tapicería MOES) usa las mismas telas Addison: mismas miniaturas de Tedesa
     FALIAS = {'gray': 'grey', 'hoja': 'verde-hoja'}
     def forma(m):
