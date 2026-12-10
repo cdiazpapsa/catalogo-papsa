@@ -125,6 +125,12 @@ def main():
     s = re.sub(r'(data-prov-card="VYCISA".*?<span class="home-card-sub">)[^<]*(</span>)', lambda m: m.group(1) + LISTA + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'(data-prov-card="VYCISA".*?<div class="home-card-desc">)[^<]*(</div>)',
                lambda m: m.group(1) + 'Vidrios y Cristales Industrializados: cristal templado claro y satinado de 6 mm, templado de 9 mm y laminado 3+3 y 4+4, con canto recto pulido y esquinas redondeadas, en medidas estándar para pantallas y mamparas.' + m.group(2), s, count=1, flags=re.S)
+    from PIL import Image; import io
+    th = ''
+    for n in ('transparente', 'satinado', 'color'):
+        im = Image.open(R + f'tools/vycisa_img/{n}.jpg'); im.thumbnail((240, 180)); buf = io.BytesIO(); im.save(buf, 'JPEG', quality=80)
+        th += f'<img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="" loading="lazy">'
+    s = re.sub(r'(data-prov-card="VYCISA"[^>]*><div class="home-thumbs">).*?(</div>)', lambda m: m.group(1) + th + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'(data-prov-card="VYCISA".*?<div class="home-chips">).*?(</div>)', lambda m: m.group(1) + chips + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'Buscar en los [\d,]+', f'Buscar en los {len(I):,}', s)
     write('index.html', s)
