@@ -1,0 +1,74 @@
+[
+ {
+  "clave": "MI01A-GA",
+  "nombre": "Milano | Single Seat With Arms | Gdo A",
+  "desc": "De la línea Milano de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 0.84 × 0.87 m | 0.78 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "MI02A-GA",
+  "nombre": "Milano | Double Seat With Arms | Gdo A",
+  "desc": "De la línea Milano de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 1.46 × 0.87 m | 0.78 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "MI03A-GA",
+  "nombre": "Milano | Triple Seat With Arms | Gdo A",
+  "desc": "De la línea Milano de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 2.06 × 0.87 m | 0.78 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "VER01A-GA",
+  "nombre": "Verona | Single Seat With Arms | Gdo A",
+  "desc": "De la línea Verona de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 0.81 × 0.94 m | 0.90 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "VER02A-GA",
+  "nombre": "Verona | Double Seat With Arms | Gdo A",
+  "desc": "De la línea Verona de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 1.47 × 0.94 m | 0.90 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "VER03A-GA",
+  "nombre": "Verona | Triple Seat With Arms | Gdo A",
+  "desc": "De la línea Verona de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 2.10 × 0.94 m | 0.90 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "VER01A-BL-GE",
+  "nombre": "Verona | Single Seat With Arms Leather | Gdo E",
+  "desc": "De la línea Verona de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en piel reconstituida (bonded leather) grado E; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 0.81 × 0.94 m | 0.90 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "VER02A-BL-GE",
+  "nombre": "Verona | Double Seat With Arms Leather | Gdo E",
+  "desc": "De la línea Verona de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en piel reconstituida (bonded leather) grado E; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 1.47 × 0.94 m | 0.90 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "VER03A-BL-GE",
+  "nombre": "Verona | Triple Seat With Arms Leather | Gdo E",
+  "desc": "De la línea Verona de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en piel reconstituida (bonded leather) grado E; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 2.10 × 0.94 m | 0.90 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "PA01A-GA",
+  "nombre": "Palermo | Single Seat With Arms | Gdo A",
+  "desc": "De la línea Palermo de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 0.95 × 0.85 m | 0.86 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "PA02A-GA",
+  "nombre": "Palermo | Double Seat With Arms | Gdo A",
+  "desc": "De la línea Palermo de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 1.54 × 0.85 m | 0.86 m de alto.",
+  "sc": "MKSS"
+ },
+ {
+  "clave": "PA03A-GA",
+  "nombre": "Palermo | Triple Seat With Arms | Gdo A",
+  "desc": "De la línea Palermo de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; estructura de madera con espuma de alta resiliencia, sobre patas de madera.\nDimensiones: 2.10 × 0.85 m | 0.86 m de alto.",
+  "sc": "MKSS"
+ }
+]
