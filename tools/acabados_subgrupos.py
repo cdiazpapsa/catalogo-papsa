@@ -71,7 +71,7 @@ def main():
         for g, t, k, c in info: cuenta[(g, t)] = cuenta.get((g, t), 0) + 1
         for g, t, k, c in info:
             if (g, t) != prev:
-                out += f'\n        <div class="subg"><b>{H.escape(g)} · {H.escape(t)}</b><span>{cuenta[(g, t)]} colores</span></div><!--/subg-->'
+                out += f'\n        <div class="subg"><b>{H.escape(g)} · {H.escape(t)}</b><span>{cuenta[(g, t)]} {"color" if cuenta[(g, t)] == 1 else "colores"}</span></div><!--/subg-->'
                 prev = (g, t)
             out += c
         resumen.append(f'{prov}: {sec_tit} → {len(cuenta)} subgrupos')
