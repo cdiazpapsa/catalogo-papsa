@@ -26,6 +26,10 @@ SECS = [('CRISTAL_TEMPLADO_CLARO', 'Cristal Templado Claro 6 mm', '#004A78', lam
         ('CRISTAL_LAMINADO_3_3_BLANCA', 'Cristal Laminado 3+3 · Intercapa Blanca', '#4D6171', lambda c: c.startswith('CR3-') and c.endswith('-B')),
         ('CRISTAL_LAMINADO_3_3_COLOR', 'Cristal Laminado 3+3 · Pintado a Color', '#4D6171', lambda c: c.startswith('CR3-') and c.endswith('-CO')),
         ('CRISTAL_LAMINADO_4_4', 'Cristal Laminado 4+4 Templado', '#001D34', lambda c: c.startswith('CR4-'))]
+# miniatura por tipo (tools/vycisa_img/) y notas por tipo
+IMG = {'CRISTAL_TEMPLADO_CLARO': 'transparente', 'CRISTAL_TEMPLADO_SATINADO': 'satinado', 'CRISTAL_TEMPLADO_9MM': 'transparente',
+       'CRISTAL_LAMINADO_3_3_BLANCA': 'blanco', 'CRISTAL_LAMINADO_3_3_COLOR': 'color', 'CRISTAL_LAMINADO_4_4': 'transparente'}
+NOTA = {'CRISTAL_LAMINADO_3_3_COLOR': 'Importante: definir el color con referencia Pantone o Comex al cotizar.'}
 
 def medidas(r):
     m = re.search(r'(\d\.\d+)\s*[x×]\s*(\d\.\d+)\s*m', r['nombre'])
@@ -41,10 +45,15 @@ CSS = ('<style id="hw-ficha-feats">.card .feats{display:none}#f-feats{margin-top
        '#f-feats:empty{display:none}#f-feats b{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:4px}'
        '#f-feats .ds{margin-bottom:10px}.claves{margin-top:6px}.claves .cl-wrap{max-height:52vh;overflow:auto;border-top:1px solid #BFC6CC}'
        '.claves table{width:100%;border-collapse:collapse;font-size:.8rem}.claves th{text-align:left;font-weight:600;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#4D6171;padding:6px;border-bottom:1px solid #BFC6CC}'
+       '.card-img{position:relative}.vyc-alto{position:absolute;right:10px;bottom:8px;font-size:.7rem;font-weight:600;color:#001D34;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:2px}'
+       '.vyc-nota{margin:6px 0 2px;font-size:.74rem;line-height:1.35;color:#E51938;font-weight:600}#f-feats .vyc-nota{margin:0 0 10px;font-size:.84rem}'
        '.claves td{padding:5px 6px;border-bottom:1px solid #E6E7E8}.claves td:last-child{white-space:nowrap;color:#001D34;font-weight:600}.claves .cp{margin-left:6px}</style>')
 
 def main():
+    import base64
     h = read(P + '.html')
+    imgs = sorted(set(IMG.values()))
+    data = ['data:image/jpeg;base64,' + base64.b64encode(open(R + f'tools/vycisa_img/{n}.jpg', 'rb').read()).decode() for n in imgs]
     claves = [r['clave'] for r in rows]
     assert len(claves) == len(set(claves)), 'claves repetidas en el pricebook'
     secs, pills, chips, idx, usadas, ncards = '', '', '', [], set(), 0
@@ -63,14 +72,16 @@ def main():
             largos = [medidas(r)[1] for r in grp]
             pid = f'p-{sid0.lower().replace("_", "-")}-{alt}'
             filas = ''.join(f'<tr><td>{alt} × {medidas(r)[1]} mm</td><td>{e(r["clave"])}<button class="cp" data-clave="{e(r["clave"])}" title="Copiar clave">⧉</button></td></tr>' for r in grp)
-            feats = (f'<div class="feats"><div class="ds"><b>Especificación</b>{e(mat)}' + (f' · {e(canto)}' if canto else '') + '</div>'
+            nota = NOTA.get(sid0, '')
+            nota_html = f'<div class="vyc-nota">⚠ {e(nota)}</div>' if nota else ''
+            feats = (f'<div class="feats">{nota_html}<div class="ds"><b>Especificación</b>{e(mat)}' + (f' · {e(canto)}' if canto else '') + '</div>'
                      f'<div class="claves"><b>Medidas disponibles · {len(grp)} claves</b><div class="cl-wrap"><table><tr><th>Medida (alto × largo)</th><th>Clave</th></tr>{filas}</table></div></div></div>')
             dims = f'{len(grp)} medidas · largo de {min(largos)} a {max(largos)} mm' + (f' · {canto}' if canto else '')
-            cards += (f'        <div id="{pid}" class="card">\n          <div class="card-img"><div class="no-img">{alt} mm</div></div>\n'
+            cards += (f'        <div id="{pid}" class="card">\n          <div class="card-img"><img data-i="{imgs.index(IMG[sid0])}" alt="{e(tit)}" loading="lazy"><span class="vyc-alto">{alt} mm</span></div>\n'
                       f'          <div class="card-body">\n            <span class="grupo-badge grupo-vyc">VYC</span>\n'
                       f'            <div class="nombre">{e(tit)}</div>\n'
                       f'            <div class="clave">Alto {alt} mm</div>\n'
-                      f'            <div class="dims">{e(dims)}</div>\n            {feats}\n          </div>\n        </div>\n')
+                      f'            <div class="dims">{e(dims)}</div>\n            {nota_html}\n            {feats}\n          </div>\n        </div>\n')
             for r in grp:
                 usadas.add(r['clave']); w, l = medidas(r)
                 idx.append({'p': KEY, 'id': pid, 't': f'vyc {tit} {w} x {l} mm {r["desc"]}'.lower().replace('\n', ' ')[:220],
@@ -88,6 +99,7 @@ def main():
     h = re.sub(r'data-fecha="[^"]*"', f'data-fecha="{FECHA}"', h)
     h = re.sub(r'<span class="badge-year">[^<]*</span>', f'<span class="badge-year">{LISTA}</span>', h)
     h = re.sub(r'<style id="hw-ficha-feats">.*?</style>', '', h, flags=re.S).replace('</head>', CSS + '</head>', 1)
+    h = re.sub(r'<script id="imgdata" type="application/json">.*?</script>', lambda m: '<script id="imgdata" type="application/json">' + json.dumps(data) + '</script>', h, count=1, flags=re.S)
     if 'id="f-feats"' not in h:
         h = h.replace("""'<div class="ficha-dims" id="f-dims"></div>' +""", """'<div class="ficha-dims" id="f-dims"></div>' +   '<div id="f-feats"></div>' +""", 1)
         h = re.sub(r"(document\.getElementById\('f-dims'\)\.textContent = [^;]*;)", r"\1   document.getElementById('f-feats').innerHTML = card.querySelector('.feats')?.innerHTML || '';", h, count=1)
