@@ -83,8 +83,12 @@
  "hwmx": [
   "HWMX Metropolitan",
   9,
-  0,
-  []
+  25,
+  [
+   "HWMX_TELAS_TELA",
+   "HWMX_TELAS_PIEL",
+   "HWMX_MADERA_PATAS"
+  ]
  ],
  "nardi": [
   "HWMX Nardi",
