@@ -23,6 +23,9 @@ def main():
     body = re.sub(r'\s*<div id="wemeet--p-WMA-TR-NW" class="card.*?\n\s*</div>\n\s*</div>(?=\n)', '', body, flags=re.S)
     body = re.sub(r'<div class="clave neo">[^<]*<button[^>]*>⧉</button></div>', '', body)
     body = re.sub(r'<style id="aviso-css">.*?</style>', '', body, flags=re.S)
+    # Silvertex es vinipiel (vinil): se indica entre paréntesis en nombre, línea y nota de la sección
+    body = re.sub(r'Silvertex(?! \(vinipiel\))', 'Silvertex (vinipiel)', body)
+    body = body.replace('grado C (Silvertex (vinipiel))', 'grado C (Silvertex, vinipiel)')
     n = 0
     for cl, txt in DESCONT.items():
         pat = re.compile(r'(<div id="wemeet--p-WMA-' + re.escape(cl) + r'" class="card[^"]*)(".*?<div class="dims">[^<]*</div>)', re.S)
@@ -56,6 +59,10 @@ def main():
     if k is not None:
         X.insert(k + 1, {'p': 'WEMEET', 'id': 'p-WMA-TR-NW', 't': 'acabado remate natural white tr-nw grado a pintura en polvo nuevo', 'n': 'Remate Natural White', 'c': 'TR-NW', 'd': 'Remate (trim) grado A · Pintura en polvo', 'a': 1})
         for r in X:
+            if r['p'] == 'WEMEET' and r.get('a'):
+                for k in ('n', 'd'):
+                    if 'Silvertex' in r.get(k, '') and 'vinipiel' not in r[k]: r[k] = r[k].replace('Silvertex', 'Silvertex (vinipiel)')
+                if 'silvertex' in r['t'] and 'vinipiel' not in r['t']: r['t'] += ' vinipiel'
             if r['p'] == 'FORMA' and r.get('a') and r['n'] in NEOMATT and NEOMATT[r['n']].lower() not in r['t']: r['t'] += ' ' + NEOMATT[r['n']].lower()
         s = s[:a] + json.dumps(X, ensure_ascii=False) + s[b:]
         open(ip, 'w', encoding='utf-8').write(s)
