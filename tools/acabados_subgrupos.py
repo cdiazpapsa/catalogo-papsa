@@ -31,9 +31,9 @@ def tela(prov, nombre, dims, clave):
 
 ORD_G = lambda g: (0 if g.startswith('Grado') else 1 if g.startswith('Cortina') else 3 if g == 'Remates' else 2, g)
 
-CSS = ('<style id="subg-css">.grid > .subg{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:18px 0 2px;padding-bottom:6px;'
-       'border-bottom:1px solid #BFC6CC;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#4D6171;font-weight:600}'
-       '.grid > .subg:first-child{margin-top:0}.grid > .subg b{color:#001D34;font-weight:700}.grid > .subg span{margin-left:auto;font-weight:400;letter-spacing:0;text-transform:none}'
+CSS = ('<style id="subg-css">.grid > .subg{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:30px 0 6px;padding:10px 16px;'
+       'background:#4D6171;color:#fff;border-radius:3px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}'
+       '.grid > .subg:first-child{margin-top:4px}.grid > .subg b{color:#fff;font-weight:700}.grid > .subg span{margin-left:auto;font-weight:400;letter-spacing:.02em;text-transform:none;opacity:.85}'
        '.grid > .subg.vacio{display:none}.main.tableview .grid > .subg{display:none}</style>')
 JS = ('<script id="subg-js">(function(){function upd(){document.querySelectorAll(".grid").forEach(function(g){var h=null,n=0;'
       '[].forEach.call(g.children,function(el){if(el.classList.contains("subg")){if(h)h.classList.toggle("vacio",!n);h=el;n=0;}'
@@ -71,7 +71,7 @@ def main():
         for g, t, k, c in info: cuenta[(g, t)] = cuenta.get((g, t), 0) + 1
         for g, t, k, c in info:
             if (g, t) != prev:
-                out += f'\n        <div class="subg"><b>{H.escape(g)}</b> · {H.escape(t)}<span>{cuenta[(g, t)]}</span></div><!--/subg-->'
+                out += f'\n        <div class="subg"><b>{H.escape(g)} · {H.escape(t)}</b><span>{cuenta[(g, t)]} colores</span></div><!--/subg-->'
                 prev = (g, t)
             out += c
         resumen.append(f'{prov}: {sec_tit} → {len(cuenta)} subgrupos')
