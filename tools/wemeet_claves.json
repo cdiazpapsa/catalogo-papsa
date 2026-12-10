@@ -1,0 +1,422 @@
+[
+ {
+  "clave": "EZWM-Q30201A-GA",
+  "nombre": "Nuqui | Single Seat With Arms | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en tela grado A; sobre patas de acero cromadas o pintadas.\nDimensiones: 0.80 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201A-GC",
+  "nombre": "Nuqui | Single Seat With Arms | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en tela grado C; sobre patas de acero cromadas o pintadas.\nDimensiones: 0.80 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201A-GD",
+  "nombre": "Nuqui | Single Seat With Arms | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sillón con brazos, con asiento, respaldo y brazos tapizados en tela grado D; sobre patas de acero cromadas o pintadas.\nDimensiones: 0.80 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202A-GA",
+  "nombre": "Nuqui | Double Seat With Arms | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.50 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202A-GC",
+  "nombre": "Nuqui | Double Seat With Arms | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado C; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.50 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202A-GD",
+  "nombre": "Nuqui | Double Seat With Arms | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 2 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado D; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.50 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203A-GA",
+  "nombre": "Nuqui | Triple Seat With Arms | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado A; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.75 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203A-GC",
+  "nombre": "Nuqui | Triple Seat With Arms | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado C; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.75 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203A-GD",
+  "nombre": "Nuqui | Triple Seat With Arms | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 3 plazas con brazos, con asiento, respaldo y brazos tapizados en tela grado D; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.75 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201N-GA",
+  "nombre": "Nuqui | Single Seat With No Arms | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sillón sin brazos, con asiento y respaldo tapizados en tela grado A; sobre patas de acero cromadas o pintadas.\nDimensiones: 0.69 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201N-GC",
+  "nombre": "Nuqui | Single Seat With No Arms | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sillón sin brazos, con asiento y respaldo tapizados en tela grado C; sobre patas de acero cromadas o pintadas.\nDimensiones: 0.69 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201N-GD",
+  "nombre": "Nuqui | Single Seat With No Arms | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sillón sin brazos, con asiento y respaldo tapizados en tela grado D; sobre patas de acero cromadas o pintadas.\nDimensiones: 0.69 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202N-GA",
+  "nombre": "Nuqui | Double Seat With No Arms | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 2 plazas sin brazos, con asiento y respaldo tapizados en tela grado A; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.39 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202N-GC",
+  "nombre": "Nuqui | Double Seat With No Arms | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 2 plazas sin brazos, con asiento y respaldo tapizados en tela grado C; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.39 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202N-GD",
+  "nombre": "Nuqui | Double Seat With No Arms | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 2 plazas sin brazos, con asiento y respaldo tapizados en tela grado D; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.39 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203N-GA",
+  "nombre": "Nuqui | Triple Seat With No Arms | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 3 plazas sin brazos, con asiento y respaldo tapizados en tela grado A; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.64 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203N-GC",
+  "nombre": "Nuqui | Triple Seat With No Arms | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 3 plazas sin brazos, con asiento y respaldo tapizados en tela grado C; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.64 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203N-GD",
+  "nombre": "Nuqui | Triple Seat With No Arms | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá de 3 plazas sin brazos, con asiento y respaldo tapizados en tela grado D; sobre patas de acero cromadas o pintadas.\nDimensiones: 1.64 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QLA-GA",
+  "nombre": "Nuqui | Left Arm | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Brazo izquierdo tapizado en tela grado A, con herraje para ensamblar a sofá Nuqui sin brazos (no aplica para Nuqui Modular).\nDimensiones: 0.06 × 0.75 m | 0.70 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QLA-GC",
+  "nombre": "Nuqui | Left Arm | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Brazo izquierdo tapizado en tela grado C, con herraje para ensamblar a sofá Nuqui sin brazos (no aplica para Nuqui Modular).\nDimensiones: 0.06 × 0.75 m | 0.70 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QLA-GD",
+  "nombre": "Nuqui | Left Arm | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Brazo izquierdo tapizado en tela grado D, con herraje para ensamblar a sofá Nuqui sin brazos (no aplica para Nuqui Modular).\nDimensiones: 0.06 × 0.75 m | 0.70 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QRA-GA",
+  "nombre": "Nuqui | Right Arm | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Brazo derecho tapizado en tela grado A, con herraje para ensamblar a sofá Nuqui sin brazos (no aplica para Nuqui Modular).\nDimensiones: 0.06 × 0.75 m | 0.70 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QRA-GC",
+  "nombre": "Nuqui | Right Arm | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Brazo derecho tapizado en tela grado C, con herraje para ensamblar a sofá Nuqui sin brazos (no aplica para Nuqui Modular).\nDimensiones: 0.06 × 0.75 m | 0.70 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QRA-GD",
+  "nombre": "Nuqui | Right Arm | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Brazo derecho tapizado en tela grado D, con herraje para ensamblar a sofá Nuqui sin brazos (no aplica para Nuqui Modular).\nDimensiones: 0.06 × 0.75 m | 0.70 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201N-WS-GA",
+  "nombre": "Nuqui Modular | Single Seat Sofa (WS) | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 1 plaza sin brazos, con asiento y respaldo tapizados en tela grado A y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 0.69 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201N-WS-GC",
+  "nombre": "Nuqui Modular | Single Seat Sofa (WS) | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 1 plaza sin brazos, con asiento y respaldo tapizados en tela grado C y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 0.69 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30201N-WS-GD",
+  "nombre": "Nuqui Modular | Single Seat Sofa (WS) | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 1 plaza sin brazos, con asiento y respaldo tapizados en tela grado D y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 0.69 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202N-WS-GA",
+  "nombre": "Nuqui Modular | Double Seat Sofa (WS) | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 2 plazas sin brazos, con asiento y respaldo tapizados en tela grado A y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 1.39 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202N-WS-GC",
+  "nombre": "Nuqui Modular | Double Seat Sofa (WS) | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 2 plazas sin brazos, con asiento y respaldo tapizados en tela grado C y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 1.39 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30202N-WS-GD",
+  "nombre": "Nuqui Modular | Double Seat Sofa (WS) | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 2 plazas sin brazos, con asiento y respaldo tapizados en tela grado D y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 1.39 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203N-WS-GA",
+  "nombre": "Nuqui Modular | Triple Seat Sofa (WS) | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 3 plazas sin brazos, con asiento y respaldo tapizados en tela grado A y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 1.64 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203N-WS-GC",
+  "nombre": "Nuqui Modular | Triple Seat Sofa (WS) | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 3 plazas sin brazos, con asiento y respaldo tapizados en tela grado C y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 1.64 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q30203N-WS-GD",
+  "nombre": "Nuqui Modular | Triple Seat Sofa (WS) | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Sofá modular de 3 plazas sin brazos, con asiento y respaldo tapizados en tela grado D y costura frontal; sobre patas de acero cromadas o pintadas. Se une con kit de unión (se vende por separado).\nDimensiones: 1.64 × 0.76 m | 0.74 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q0C90NNB-GA",
+  "nombre": "Nuqui Modular | Corner No Arms No Back | Gdo A",
+  "desc": "De la línea Nuqui de Haworth. Módulo de esquina curvo sin brazos ni respaldo, con asiento tapizado en tela grado A y costuras en curvas frontal y posterior; sobre patas de acero pintado. Se une con kit de unión (se vende por separado).\nDimensiones: 1.31 × 0.76 m | 0.45 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q0C90NNB-GC",
+  "nombre": "Nuqui Modular | Corner No Arms No Back | Gdo C",
+  "desc": "De la línea Nuqui de Haworth. Módulo de esquina curvo sin brazos ni respaldo, con asiento tapizado en tela grado C y costuras en curvas frontal y posterior; sobre patas de acero pintado. Se une con kit de unión (se vende por separado).\nDimensiones: 1.31 × 0.76 m | 0.45 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-Q0C90NNB-GD",
+  "nombre": "Nuqui Modular | Corner No Arms No Back | Gdo D",
+  "desc": "De la línea Nuqui de Haworth. Módulo de esquina curvo sin brazos ni respaldo, con asiento tapizado en tela grado D y costuras en curvas frontal y posterior; sobre patas de acero pintado. Se une con kit de unión (se vende por separado).\nDimensiones: 1.31 × 0.76 m | 0.45 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB1-GA",
+  "nombre": "London | Pod High Back 1 Seater | Gdo A",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 1 plaza, con asiento, respaldo y brazos tapizados en tela grado A; sobre patas de acero pintado.\nDimensiones: 1.00 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB1-GC",
+  "nombre": "London | Pod High Back 1 Seater | Gdo C",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 1 plaza, con asiento, respaldo y brazos tapizados en tela grado C; sobre patas de acero pintado.\nDimensiones: 1.00 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB1-GD",
+  "nombre": "London | Pod High Back 1 Seater | Gdo D",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 1 plaza, con asiento, respaldo y brazos tapizados en tela grado D; sobre patas de acero pintado.\nDimensiones: 1.00 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB2-GA",
+  "nombre": "London | Pod High Back 2 Seater | Gdo A",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 2 plazas, con asiento, respaldo y brazos tapizados en tela grado A; sobre patas de acero pintado.\nDimensiones: 1.42 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB2-GC",
+  "nombre": "London | Pod High Back 2 Seater | Gdo C",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 2 plazas, con asiento, respaldo y brazos tapizados en tela grado C; sobre patas de acero pintado.\nDimensiones: 1.42 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB2-GD",
+  "nombre": "London | Pod High Back 2 Seater | Gdo D",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 2 plazas, con asiento, respaldo y brazos tapizados en tela grado D; sobre patas de acero pintado.\nDimensiones: 1.42 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB3-GA",
+  "nombre": "London | Pod High Back 3 Seater | Gdo A",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 3 plazas, con asiento, respaldo y brazos tapizados en tela grado A; sobre patas de acero pintado.\nDimensiones: 1.72 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB3-GC",
+  "nombre": "London | Pod High Back 3 Seater | Gdo C",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 3 plazas, con asiento, respaldo y brazos tapizados en tela grado C; sobre patas de acero pintado.\nDimensiones: 1.72 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-LPHB3-GD",
+  "nombre": "London | Pod High Back 3 Seater | Gdo D",
+  "desc": "De la línea London de Haworth. Sofá tipo pod de respaldo alto de 3 plazas, con asiento, respaldo y brazos tapizados en tela grado D; sobre patas de acero pintado.\nDimensiones: 1.72 × 0.70 m | 1.23 m de alto.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "EZWM-QGK",
+  "nombre": "WeMeeT | Kit de Unión",
+  "desc": "De la línea WeMeeT de Haworth. Kit de unión para configuraciones modulares de Nuqui Modular y Urban; incluye 2 piezas y tornillería. Se recomienda un kit por lado, en sentido opuesto.\nDimensiones: 0.13 m de largo.",
+  "sc": "MFWM"
+ },
+ {
+  "clave": "UR-B60NB-GA",
+  "nombre": "Urban | Bench 2-Seater No Back | Gdo A",
+  "desc": "De la línea Urban de Haworth. Banca modular de 2 plazas sin respaldo, con asiento tapizado en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-B60NB-GC",
+  "nombre": "Urban | Bench 2-Seater No Back | Gdo C",
+  "desc": "De la línea Urban de Haworth. Banca modular de 2 plazas sin respaldo, con asiento tapizado en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-B60NB-GD",
+  "nombre": "Urban | Bench 2-Seater No Back | Gdo D",
+  "desc": "De la línea Urban de Haworth. Banca modular de 2 plazas sin respaldo, con asiento tapizado en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-B30NB-GA",
+  "nombre": "Urban | Bench 1-Seater No Back | Gdo A",
+  "desc": "De la línea Urban de Haworth. Banca modular de 1 plaza sin respaldo, con asiento tapizado en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-B30NB-GC",
+  "nombre": "Urban | Bench 1-Seater No Back | Gdo C",
+  "desc": "De la línea Urban de Haworth. Banca modular de 1 plaza sin respaldo, con asiento tapizado en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-B30NB-GD",
+  "nombre": "Urban | Bench 1-Seater No Back | Gdo D",
+  "desc": "De la línea Urban de Haworth. Banca modular de 1 plaza sin respaldo, con asiento tapizado en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-SC602WB-E-GA",
+  "nombre": "Urban | Sofa Curve 60 Degrees 2-Seater W/Back External | Gdo A",
+  "desc": "De la línea Urban de Haworth. Sofá modular curvo de 60° de 2 plazas con respaldo convexo, con asiento y respaldo tapizados en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-SC602WB-E-GC",
+  "nombre": "Urban | Sofa Curve 60 Degrees 2-Seater W/Back External | Gdo C",
+  "desc": "De la línea Urban de Haworth. Sofá modular curvo de 60° de 2 plazas con respaldo convexo, con asiento y respaldo tapizados en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-SC602WB-E-GD",
+  "nombre": "Urban | Sofa Curve 60 Degrees 2-Seater W/Back External | Gdo D",
+  "desc": "De la línea Urban de Haworth. Sofá modular curvo de 60° de 2 plazas con respaldo convexo, con asiento y respaldo tapizados en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-SC1WB-I-GA",
+  "nombre": "Urban | Sofa Curve 60 Degrees 1-Seater W/Back Internal | Gdo A",
+  "desc": "De la línea Urban de Haworth. Sofá modular curvo de 60° de 1 plaza con respaldo cóncavo, con asiento y respaldo tapizados en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-SC1WB-I-GC",
+  "nombre": "Urban | Sofa Curve 60 Degrees 1-Seater W/Back Internal | Gdo C",
+  "desc": "De la línea Urban de Haworth. Sofá modular curvo de 60° de 1 plaza con respaldo cóncavo, con asiento y respaldo tapizados en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-SC1WB-I-GD",
+  "nombre": "Urban | Sofa Curve 60 Degrees 1-Seater W/Back Internal | Gdo D",
+  "desc": "De la línea Urban de Haworth. Sofá modular curvo de 60° de 1 plaza con respaldo cóncavo, con asiento y respaldo tapizados en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-S30WB-GA",
+  "nombre": "Urban | Sofa 1-Seater With Back | Gdo A",
+  "desc": "De la línea Urban de Haworth. Sofá modular de 1 plaza con respaldo, con asiento y respaldo tapizados en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-S30WB-GC",
+  "nombre": "Urban | Sofa 1-Seater With Back | Gdo C",
+  "desc": "De la línea Urban de Haworth. Sofá modular de 1 plaza con respaldo, con asiento y respaldo tapizados en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-S30WB-GD",
+  "nombre": "Urban | Sofa 1-Seater With Back | Gdo D",
+  "desc": "De la línea Urban de Haworth. Sofá modular de 1 plaza con respaldo, con asiento y respaldo tapizados en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-S60WB-GA",
+  "nombre": "Urban | Sofa 2-Seater With Back | Gdo A",
+  "desc": "De la línea Urban de Haworth. Sofá modular de 2 plazas con respaldo, con asiento y respaldo tapizados en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-S60WB-GC",
+  "nombre": "Urban | Sofa 2-Seater With Back | Gdo C",
+  "desc": "De la línea Urban de Haworth. Sofá modular de 2 plazas con respaldo, con asiento y respaldo tapizados en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-S60WB-GD",
+  "nombre": "Urban | Sofa 2-Seater With Back | Gdo D",
+  "desc": "De la línea Urban de Haworth. Sofá modular de 2 plazas con respaldo, con asiento y respaldo tapizados en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.82 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-BC60NB-I-GA",
+  "nombre": "Urban | Bench Curve 60 Degrees 1-Seater No Back Internal | Gdo A",
+  "desc": "De la línea Urban de Haworth. Banca modular curva de 60° de 1 plaza sin respaldo, para el lado interior de la curva, con asiento tapizado en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-BC60NB-I-GC",
+  "nombre": "Urban | Bench Curve 60 Degrees 1-Seater No Back Internal | Gdo C",
+  "desc": "De la línea Urban de Haworth. Banca modular curva de 60° de 1 plaza sin respaldo, para el lado interior de la curva, con asiento tapizado en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-BC60NB-I-GD",
+  "nombre": "Urban | Bench Curve 60 Degrees 1-Seater No Back Internal | Gdo D",
+  "desc": "De la línea Urban de Haworth. Banca modular curva de 60° de 1 plaza sin respaldo, para el lado interior de la curva, con asiento tapizado en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 0.70 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-BC60NB-E-GA",
+  "nombre": "Urban | Bench Curve 60 Degrees 2-Seater No Back External | Gdo A",
+  "desc": "De la línea Urban de Haworth. Banca modular curva de 60° de 2 plazas sin respaldo, para el lado exterior de la curva, con asiento tapizado en tela grado A; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-BC60NB-E-GC",
+  "nombre": "Urban | Bench Curve 60 Degrees 2-Seater No Back External | Gdo C",
+  "desc": "De la línea Urban de Haworth. Banca modular curva de 60° de 2 plazas sin respaldo, para el lado exterior de la curva, con asiento tapizado en tela grado C; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ },
+ {
+  "clave": "UR-BC60NB-E-GD",
+  "nombre": "Urban | Bench Curve 60 Degrees 2-Seater No Back External | Gdo D",
+  "desc": "De la línea Urban de Haworth. Banca modular curva de 60° de 2 plazas sin respaldo, para el lado exterior de la curva, con asiento tapizado en tela grado D; sobre patas tipo trineo de acero pintado.\nDimensiones: 1.40 × 0.70 m | 0.44 m de alto.",
+  "sc": "MFUR"
+ }
+]
