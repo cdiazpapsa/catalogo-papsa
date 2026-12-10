@@ -24,5 +24,5 @@
  "stockmerx":      {"fecha": "2025-11",    "tipo": "lista",      "doc": "Lista de stock"},
  "technochairs":   {"fecha": "2026-08",    "tipo": "lista",      "doc": "Lista de precios"},
  "vaiven":         {"fecha": "2026-02",    "tipo": "lista",      "doc": "Catálogo (incluye modelos 2025/2024)"},
- "vycisa":         {"fecha": "2025-07",    "tipo": "lista",      "doc": "Lista V3"}
+ "vycisa":         {"fecha": "2026-12",    "tipo": "lista",      "doc": "Lista Dic 2026"}
 }
