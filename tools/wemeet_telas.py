@@ -1,4 +1,4 @@
-"""WeMeeT · Acabados: pone miniatura a las telas Crepe, Stella y Addison (tedesa.com.mx) y Silvertex (silvertex.spradling.group) en acabados.html.
+"""WeMeeT · Acabados: pone miniatura a las telas Crepe, Stella y Addison (tedesa.com.mx) y Silvertex por clave (sancal.com) en acabados.html.
 Imágenes en tools/wemeet_telas/<línea>-<color>.jpg. Idempotente: si la tarjeta ya tiene imagen, la reemplaza.
 Correr después de tools/build_hubs.py (que conserva las imágenes) y antes de tools/brand_2026.py."""
 import json, os, re, base64, unicodedata
@@ -20,7 +20,7 @@ def main():
         blk, cl = m.group(0), m.group(2)
         lin = LINEA[cl[:4]]
         color = re.search(r'<div class="nombre">[^<]*·\s*([^<]*)</div>', blk).group(1).strip()
-        s = ALIAS.get((lin, slug(color)), slug(color))
+        s = cl if lin == 'silvertex' else ALIAS.get((lin, slug(color)), slug(color))  # Silvertex por clave (122-xxxx, imágenes de sancal.com)
         f = R + f'tools/wemeet_telas/{lin}-{s}.jpg'
         if not os.path.exists(f):
             if lin in ('crepe', 'stella', 'addison'): faltan.append(f'{cl} {color}')
