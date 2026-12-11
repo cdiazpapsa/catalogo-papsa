@@ -1,6 +1,6 @@
 """Prepara en /home/claude/mirror las páginas para el espejo en artifact (ver tools/artifact.json).
 Copia todos los .html y aplica las variantes del espejo: andreuworld-lp.html sin iframe y con PDF en GitHub Pages;
-allermuir-lp.html, hwseating-lp.html, buzzispace-lp.html y wemeet-lp.html sin botones Descargar. Uso: python3 tools/mirror_build.py [archivo.html ...]"""
+allermuir-lp.html, hwseating-lp.html, buzzispace-lp.html, wemeet-lp.html y epure-lp.html sin botones Descargar. Uso: python3 tools/mirror_build.py [archivo.html ...]"""
 import re, os, sys, glob, shutil
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 G = 'https://cdiazpapsa.github.io/catalogo-papsa/'
@@ -14,7 +14,7 @@ for f in fs:
         s = re.sub(r'onclick="document.querySelector\(\'\.lp-view\'\)\.src=[^"]*"', '', s)
         s = re.sub(r'<a class="lp-btn lp-dl"[^>]*>Descargar</a>', '', s)
         s = s.replace('href="lp/andreuworld/', f'target="_blank" rel="noopener" href="{G}lp/andreuworld/')
-    if f in ('allermuir-lp.html', 'hwseating-lp.html', 'buzzispace-lp.html', 'wemeet-lp.html'):
+    if f in ('allermuir-lp.html', 'hwseating-lp.html', 'buzzispace-lp.html', 'wemeet-lp.html', 'epure-lp.html'):
         s = re.sub(r'<a class="lp-btn lp-dl"[^>]*>Descargar</a>', '', s)
     open(OUT + f, 'w', encoding='utf-8').write(s)
 print(len(fs), 'páginas en', OUT)

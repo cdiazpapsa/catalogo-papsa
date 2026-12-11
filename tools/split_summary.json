@@ -80,6 +80,16 @@
   0,
   []
  ],
+ "epure": [
+  "HWMX Epure",
+  26,
+  16,
+  [
+   "EPURE_MADERA_LPL_A",
+   "EPURE_MADERA_LPL_B",
+   "EPURE_PINTURA_TRIM"
+  ]
+ ],
  "hwmx": [
   "HWMX Metropolitan",
   9,

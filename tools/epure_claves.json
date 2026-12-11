@@ -1,0 +1,158 @@
+[
+ {
+  "clave": "EPFCS-12",
+  "nombre": "Epure | Single Sided Cable Tray | 1.20 m",
+  "desc": "De la línea Epure de Haworth. Charola para cableado de longitud completa para estación de trabajo sencilla de 1.20 m, con charola colgante y tapas laterales. Color negro.\nDimensiones: 0.70 × 0.19 m | 0.15 m de alto.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "EPFCS-15",
+  "nombre": "Epure | Single Sided Cable Tray | 1.50 m",
+  "desc": "De la línea Epure de Haworth. Charola para cableado de longitud completa para estación de trabajo sencilla de 1.50 m, con charola colgante y tapas laterales. Color negro.\nDimensiones: 0.96 × 0.19 m | 0.15 m de alto.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "EPFCD-12",
+  "nombre": "Epure | Double Sided Cable Tray | 1.20 m",
+  "desc": "De la línea Epure de Haworth. Charola para cableado de longitud completa para estación de trabajo doble de 1.20 m, con charola colgante y tapas laterales. Color negro.\nDimensiones: 0.70 × 0.40 m | 0.14 m de alto.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "EPFCD-15",
+  "nombre": "Epure | Double Sided Cable Tray | 1.50 m",
+  "desc": "De la línea Epure de Haworth. Charola para cableado de longitud completa para estación de trabajo doble de 1.50 m, con charola colgante y tapas laterales. Color negro.\nDimensiones: 0.96 × 0.40 m | 0.14 m de alto.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "EPST-12",
+  "nombre": "Epure | Stiffener | 1.20 m",
+  "desc": "De la línea Epure de Haworth. Larguero de refuerzo para estación de trabajo doble de 1.20 m de fondo; se coloca en ambos lados de la estación. Color negro.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "USAM-44",
+  "nombre": "Epure | Mid Cap 44 mm",
+  "desc": "De la línea Epure de Haworth. Tapa intermedia de 44 mm para cubrir la separación entre dos estaciones de trabajo dobles contiguas, para uso con pantallas montadas en cubierta.\nDimensiones: 20 × 10.8 cm | 2.5 cm de alto.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "USAE-44",
+  "nombre": "Epure | End Cap 44 mm",
+  "desc": "De la línea Epure de Haworth. Tapa de remate de 44 mm para cubrir el extremo de estaciones de trabajo dobles, para uso con pantallas montadas en cubierta.\nDimensiones: 10 × 10 cm | 2.5 cm de alto.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "EPLP",
+  "nombre": "Epure | Linking Plate",
+  "desc": "De la línea Epure de Haworth. Placa de unión para conectar y nivelar cubiertas contiguas en estaciones de trabajo; no sustituye el canal de refuerzo. Color negro.\nDimensiones: 25 × 5 cm.",
+  "sc": "MBEP"
+ },
+ {
+  "clave": "WKTL-6001500-EP",
+  "nombre": "Epure | Rectangle Worktop Con Corte | 1.50 × 0.60 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y corte para tapa abatible (FlipTop); incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.50 × 0.60 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-6001500-EP-N",
+  "nombre": "Epure | Rectangle Worktop Sin Corte | 1.50 × 0.60 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y sin cortes; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.50 × 0.60 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-7001500-EP",
+  "nombre": "Epure | Rectangle Worktop Con Corte | 1.50 × 0.70 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y corte para tapa abatible (FlipTop); incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.50 × 0.70 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-7001500-EP-N",
+  "nombre": "Epure | Rectangle Worktop Sin Corte | 1.50 × 0.70 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y sin cortes; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.50 × 0.70 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-6001200-EP",
+  "nombre": "Epure | Rectangle Worktop Con Corte | 1.20 × 0.60 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y corte para tapa abatible (FlipTop); incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.20 × 0.60 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-6001200-EP-N",
+  "nombre": "Epure | Rectangle Worktop Sin Corte | 1.20 × 0.60 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y sin cortes; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.20 × 0.60 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-7001200-EP",
+  "nombre": "Epure | Rectangle Worktop Con Corte | 1.20 × 0.70 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y corte para tapa abatible (FlipTop); incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.20 × 0.70 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-7001200-EP-N",
+  "nombre": "Epure | Rectangle Worktop Sin Corte | 1.20 × 0.70 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para estación de trabajo en laminado de 28 mm grado A, con canto recto de ABS de 2 mm y sin cortes; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.20 × 0.70 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-12001200-MEP",
+  "nombre": "Epure | Square Meeting Worktop | 1.20 × 1.20 m",
+  "desc": "De la línea Epure de Haworth. Cubierta cuadrada para mesa de juntas en laminado de 28 mm grado A, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 1.20 × 1.20 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-15001500-MEP",
+  "nombre": "Epure | Square Meeting Worktop | 1.50 × 1.50 m",
+  "desc": "De la línea Epure de Haworth. Cubierta cuadrada para mesa de juntas en laminado de 28 mm grado A, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 2 secciones (una pieza solo en Blanco Ártico).\nDimensiones: 1.50 × 1.50 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WTLK-1200-MEP",
+  "nombre": "Epure | Circular Meeting Worktop | Ø1.20 m",
+  "desc": "De la línea Epure de Haworth. Cubierta circular para mesa de juntas en laminado de 28 mm grado A, con canto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: Ø1.20 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WTLK-1500-MEP",
+  "nombre": "Epure | Circular Meeting Worktop | Ø1.50 m",
+  "desc": "De la línea Epure de Haworth. Cubierta circular para mesa de juntas en laminado de 28 mm grado A, con canto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 2 secciones (una pieza solo en Blanco Ártico).\nDimensiones: Ø1.50 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-12002400-MEP",
+  "nombre": "Epure | Rectangular Meeting Worktop | 2.40 × 1.20 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para mesa de juntas en laminado de 28 mm grado A, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica.\nDimensiones: 2.40 × 1.20 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-12003000-MEP",
+  "nombre": "Epure | Rectangular Meeting Worktop | 3.00 × 1.20 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para mesa de juntas en laminado de 28 mm grado A, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 2 secciones de 1.50 × 1.20 m.\nDimensiones: 3.00 × 1.20 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-12004000-MEP",
+  "nombre": "Epure | Rectangular Meeting Worktop | 4.00 × 1.20 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para mesa de juntas en laminado de 28 mm grado A, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 2 secciones de 2.00 × 1.20 m.\nDimensiones: 4.00 × 1.20 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-15002400-MEP",
+  "nombre": "Epure | Rectangular Meeting Worktop | 2.40 × 1.50 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para mesa de juntas en laminado de 28 mm grado A, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 2 secciones de 1.20 × 1.50 m.\nDimensiones: 2.40 × 1.50 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-15003000-MEP",
+  "nombre": "Epure | Rectangular Meeting Worktop (solo grado A, Blanco Ártico) | 3.00 × 1.50 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para mesa de juntas en laminado de 28 mm grado A color Blanco Ártico, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 2 secciones de 1.50 × 1.50 m.\nDimensiones: 3.00 × 1.50 m.",
+  "sc": "MNEP"
+ },
+ {
+  "clave": "WKTL-15004000-MEP",
+  "nombre": "Epure | Rectangular Meeting Worktop (solo grado A, Blanco Ártico) | 4.00 × 1.50 m",
+  "desc": "De la línea Epure de Haworth. Cubierta rectangular para mesa de juntas en laminado de 28 mm grado A color Blanco Ártico, con canto recto de ABS de 2 mm; incluye insertos metálicos para componentes Epure. No incluye estructura metálica. En 3 secciones.\nDimensiones: 4.00 × 1.50 m.",
+  "sc": "MNEP"
+ }
+]

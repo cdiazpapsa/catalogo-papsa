@@ -12,6 +12,7 @@
  "hwseating":      {"fecha": "2026-12",    "tipo": "lista",      "doc": "Seating NA Price List · USD"},
  "hwmx":           {"fecha": "2026-12",    "tipo": "lista",      "doc": "Social Spaces"},
  "nardi":          {"fecha": "2023-05",    "tipo": "lista",      "doc": "Exteriores"},
+ "epure":          {"fecha": "2026-12",    "tipo": "lista",      "doc": "Lista de precios"},
  "wemeet":         {"fecha": "2026-12",    "tipo": "lista",      "doc": "Lista de precios"},
  "labenze":        {"fecha": "2026",       "tipo": "lista",      "doc": "Lista de precios"},
  "panorama":       {"fecha": "2025-09",    "tipo": "lista",      "doc": "Especiales"},
