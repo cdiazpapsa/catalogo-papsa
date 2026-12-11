@@ -82,12 +82,14 @@
  ],
  "epure": [
   "HWMX Epure",
-  26,
-  16,
+  14,
+  33,
   [
    "EPURE_MADERA_LPL_A",
    "EPURE_MADERA_LPL_B",
-   "EPURE_PINTURA_TRIM"
+   "EPURE_PINTURA_TRIM_MTX",
+   "EPURE_PINTURA_TRIM_MATE",
+   "EPURE_PINTURA_TRIM_BRILLO"
   ]
  ],
  "hwmx": [

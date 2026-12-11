@@ -24,7 +24,7 @@ rows = json.load(open(J, encoding='utf-8'))
 # (prefijo/regex de clave, nombre en español, sección, imagen, página de la lista)
 TIPOS = [(r'EPFCS-', 'Charola para cableado sencilla', 'CABLEADO', 'charola-sencilla', 6),
          (r'EPFCD-', 'Charola para cableado doble', 'CABLEADO', 'charola-doble', 7),
-         (r'EPST-', 'Larguero de refuerzo', 'ACCESORIOS', 'larguero', 9),
+         (r'EPST-', 'Larguero de refuerzo (Stiffener)', 'ACCESORIOS', 'larguero', 9),
          (r'USAM-', 'Tapa intermedia 44 mm', 'ACCESORIOS', 'tapa-intermedia', 10),
          (r'USAE-', 'Tapa de remate 44 mm', 'ACCESORIOS', 'tapa-remate', 10),
          (r'EPLP$', 'Placa de unión', 'ACCESORIOS', 'placa-union', 10),
@@ -38,13 +38,39 @@ SECS = [('CABLEADO', 'Manejo de cables', '#004A78'), ('ACCESORIOS', 'Accesorios 
 NOTA_SEC = {'CUBIERTAS_ESTACION': 'Laminado LPL de 28 mm grado A o B; las cubiertas no incluyen estructura metálica.',
             'CUBIERTAS_JUNTAS': 'Laminado LPL de 28 mm grado A o B; no incluyen estructura metálica (ver guía de patas, vigas y placas en la lista, pág. 19).'}
 
-# acabados (lista pág. 20). Imagen tomada de los acabados de Forma (misma melamina Arauco) cuando el nombre coincide.
-ACAB = [('MADERA_LPL_A', 'LPL grado A', [('L-AZ', 'Azul Zafiro', None), ('L-AW', 'Blanco Ártico', None), ('L-GC', 'Gris Claro', 'forma--p-3159-65'),
-                                          ('L-GR', 'Gris', 'forma--p-3155-65'), ('L-OX', 'Oxford', 'forma--p-0103'), ('L-VI', 'Visión', None), ('L-NG', 'Negro', None)]),
-        ('MADERA_LPL_B', 'LPL grado B · textura Foresta', [('L-EP', 'Encino Polar', 'forma--p-16708-60'), ('L-MO', 'Monarca', 'forma--p-i777'),
-                                          ('L-NB', 'Nogal Británico', 'forma--p-i769'), ('L-NN', 'Nogal Neo', 'forma--p-16723'),
-                                          ('L-PC', 'Precompuesto Ceniza', 'forma--p-i782'), ('L-RM', 'Roble Mérida', 'forma--p-16737'), ('L-RS', 'Roble Santana', 'forma--p-i770')]),
-        ('PINTURA_TRIM', 'Remate (trim) grado A · microtexturizado', [('TR-BL', 'Black', 'wemeet--p-WMA-TR-BL'), ('TR-WH', 'White', 'wemeet--p-WMA-TR-WH')])]
+# acabados: Haworth LATAM Color Collection Dic 2026, solo México (págs. 19, 20 y 24). Imágenes en tools/epure_acab/<clave>.jpg
+ACAB = [('MADERA_LPL_A', 'LPL sólido grado A', 'Laminado LPL grado A · textura Neomatt', [
+            ('L-AW', 'Blanco Ártico', 'Laminado LPL grado A · textura estándar'), ('L-BAN', 'Blanco Absoluto', ''), ('L-BFN', 'Blanco Frosty', ''),
+            ('L-AZN', 'Azul Zafiro', ''), ('L-GRN', 'Gris', ''), ('L-GCN', 'Gris Claro', ''), ('L-NGN', 'Negro', ''), ('L-OXN', 'Oxford', ''), ('L-VIN', 'Visión', '')]),
+        ('MADERA_LPL_B', 'LPL texturizado grado B', 'Laminado LPL grado B · textura Foresta', [
+            ('L-DU', 'Durango', ''), ('L-EI', 'Ébano Indi', ''), ('L-EP', 'Encino Polar', ''), ('L-FB', 'Fresno Bruma', ''), ('L-MO', 'Monarca', ''),
+            ('L-NB', 'Nogal Británico', ''), ('L-NN', 'Nogal Neo', ''), ('L-PC', 'Precompuesto Ceniza', ''), ('L-RM', 'Roble Mérida', ''), ('L-RS', 'Roble Santana', ''),
+            ('L-TURN', 'Turmalina', 'NEO'), ('L-NQN', 'Niquel', 'NEO'), ('L-TULN', 'Tulum', 'NEO'), ('L-ROMN', 'Romero', 'NEO')]),
+        ('PINTURA_TRIM_MTX', 'Remate metálico microtexturizado grado A', 'Remate metálico grado A · microtexturizado', [
+            ('TR-BL', 'Black', ''), ('TR-GS', 'Metallic Gray', ''), ('TR-NW', 'Natural White', '')]),
+        ('PINTURA_TRIM_MATE', 'Remate metálico liso mate grado A', 'Remate metálico grado A · liso mate', [('TR-MXJ', 'Graphite', '')]),
+        ('PINTURA_TRIM_BRILLO', 'Remate metálico liso brillante grado A', 'Remate metálico grado A · liso brillante', [
+            ('TR-VJ', 'Met Green', ''), ('TR-AP', 'Polar Blue', ''), ('TR-AD', 'Nordic Blue', ''), ('TR-AX', 'Extra Blue', ''), ('TR-MR', 'Wine', ''), ('TR-RD', 'Red', '')])]
+NOTA_NEO = 'Textura Neomatt · entrega 10 a 12 semanas y pedido mínimo equivalente a 50 cubiertas laminadas; confirmar disponibilidad.'
+NOTA_ACAB_SEC = {'MADERA_LPL_A': 'Todos en textura Arauco Neomatt, excepto Blanco Ártico (textura estándar). Medidas especiales de cubierta: confirmar disponibilidad.',
+                 'PINTURA_TRIM_MTX': 'En Epure, charolas de cableado, larguero (Stiffener) y placa de unión se surten solo en Black (TR-BL).'}
+
+# agrupación: una tarjeta por tipo (y por profundidad en cubiertas); la ficha lista las medidas con su clave
+def grupo(r):
+    c = r['clave']; nom, sec, im, pg = tipo(c)
+    m = re.match(r'WKTL-(\d{3,4})(\d{4})-', c)
+    if m and not c.startswith('WKTL-12001200') and not c.startswith('WKTL-15001500'):
+        prof = int(m.group(1)) / 1000
+        return f'{nom} · {prof:.2f} m de profundidad', f'{nom}-{m.group(1)}', sec, im, pg
+    return nom, nom, sec, im, pg
+
+def opcion(r):
+    c = r['clave']
+    if c.startswith('EPST-'): return 'Estación doble de 1.20 m de fondo'
+    m = re.match(r'WKTL-(\d{3,4})(\d{4})-', c)
+    if m and not (c.startswith('WKTL-12001200') or c.startswith('WKTL-15001500')):
+        return f'{int(m.group(2)) / 1000:.2f} m de ancho'
+    return medida(r) or '—'
 
 def tipo(c):
     for rx, nom, sec, img, pg in TIPOS:
@@ -57,7 +83,9 @@ def medida(r):
 
 CSS = ('<style id="hw-ficha-feats">.card .feats{display:none}#f-feats{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:.82rem;line-height:1.45;color:var(--petrol,#001D34)}'
        '#f-feats:empty{display:none}#f-feats b{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;margin-bottom:4px}'
-       '#f-feats .ds{margin-bottom:10px}.card.epcard .card-img img{object-fit:contain;background:#fff;padding:6px}.ep-nota{font-size:.8rem;color:#4D6171;margin:-4px 0 14px}</style>')
+       '#f-feats .ds{margin-bottom:10px}.card.epcard .card-img img{object-fit:contain;background:#fff;padding:6px}.ep-nota{font-size:.8rem;color:#4D6171;margin:-4px 0 14px}'
+       '.claves table{width:100%;border-collapse:collapse;font-size:.8rem}.claves th{text-align:left;font-weight:600;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#4D6171;padding:6px;border-bottom:1px solid #BFC6CC}'
+       '.claves td{padding:5px 6px;border-bottom:1px solid #E6E7E8;vertical-align:top}.claves td:nth-child(2){white-space:nowrap;color:#001D34;font-weight:600}.claves td.nt{color:#4D6171;font-size:.74rem}.claves .cp{margin-left:6px}</style>')
 
 def sidebar_with(lines, active, n):
     items = re.findall(r'<a class="prov-item[^"]*" href="([a-z]+)\.html">([^<]*)<span class="pi-n">([^<]*)</span></a>', lines)
@@ -86,35 +114,54 @@ def main():
             imgs.append('data:image/jpeg;base64,' + base64.b64encode(open(R + f'tools/epure_img/{nombre}.jpg', 'rb').read()).decode())
         return imgidx[nombre]
     grp = {}
-    for r in rows: grp.setdefault(tipo(r['clave'])[1], []).append(r)
-    secs, pills, chips, idx = '', '', '', []
+    for r in rows:
+        g = grupo(r); grp.setdefault(g[2], {}).setdefault(g[1], [g, []])[1].append(r)
+    secs, pills, chips, idx, ncards = '', '', '', [], 0
     for sid0, tit, col in SECS:
-        rs = grp.get(sid0, [])
-        if not rs: continue
+        gs = grp.get(sid0, {})
+        if not gs: continue
         sid = f'{KEY}_{sid0}'
         pills += f'      <a href="#{sid}" class="nav-pill" style="--accent:{col}">{e(tit)}</a>\n'
         chips += f'<a class="home-chip" href="{P}.html#{sid}" onclick="event.stopPropagation()">{e(tit)}</a>'
-        cards = ''
-        for r in rs:
-            c = r['clave']; nom, _, im, pg = tipo(c); med = medida(r)
-            lineas = r['desc'].split('\n'); desc = lineas[0].strip()
-            dimtxt = next((l.replace('Dimensiones:', '').strip().rstrip('.') for l in lineas[1:] if 'Dimensiones' in l), '')
-            dims = ' · '.join(x for x in (dimtxt or med, 'Laminado LPL 28 mm' if c.startswith(('WKTL', 'WTLK')) else 'Color negro' if 'negro' in desc.lower() else '') if x)
-            pid = 'p-' + re.sub(r'[^A-Za-z0-9-]', '-', c)
-            feats = (f'<div class="feats"><div class="ds"><b>Familia (generic code)</b>{e(r["sc"])}</div><div class="ds"><b>Descripción</b>{e(desc)}</div>'
-                     f'<div class="ds"><b>Lista</b>Epure Mexico Blending Program · {LISTA} · pág. {pg}</div></div>')
+        cards = ''; nclaves = 0
+        for gk, ((titulo, _, _, im, pg), rs) in gs.items():
+            rs = sorted(rs, key=lambda r: [float(x) for x in re.findall(r'\d+\.\d+', opcion(r))] or [0])
+            ncards += 1; nclaves += len(rs)
+            r0 = rs[0]; desc = r0['desc'].split('\n')[0].strip()
+            desc = re.sub(r' de (1\.20|1\.50) m(?=[,.;])', '', desc)
+            desc = re.sub(r'\s*En [23] secciones(?: de \d+\.\d+ × \d+\.\d+ m| \(una pieza solo en Blanco Ártico\))?\.', '', desc).strip()
+            filas = ''
+            for r in rs:
+                ex = re.findall(r'(En [23] secciones(?: de \d+\.\d+ × \d+\.\d+ m)?|una pieza solo en Blanco Ártico|solo grado A, Blanco Ártico)', r['desc'] + ' ' + r['nombre'])
+                nota = ' · '.join(dict.fromkeys(x.rstrip('.').replace('una pieza solo en Blanco Ártico', 'en una pieza solo en Blanco Ártico').replace('solo grado A, Blanco Ártico', 'solo Blanco Ártico grado A') for x in ex))
+                filas += (f'<tr><td>{e(opcion(r))}</td><td>{e(r["clave"])}<button class="cp" data-clave="{e(r["clave"])}" title="Copiar clave">⧉</button></td>'
+                          f'<td class="nt">{e(nota)}</td></tr>')
+            ops = [opcion(r) for r in rs]
+            cl_txt = rs[0]['clave'] if len(rs) == 1 else f'{len(rs)} medidas'
+            dims = (' / '.join(o.replace(' m de ancho', ' m') for o in ops) + (' de ancho' if 'de ancho' in ops[0] else '')) if len(rs) > 1 else (ops[0] if ops[0] != '—' else '')
+            dimx = next((l.replace('Dimensiones:', '').strip().rstrip('.') for l in r0['desc'].split('\n')[1:] if 'Dimensiones' in l), '')
+            if len(rs) == 1 and dimx: dims = dimx
+            extra = 'Laminado LPL 28 mm' if r0['clave'].startswith(('WKTL', 'WTLK')) else 'Color negro' if 'negro' in desc.lower() else ''
+            dims = ' · '.join(x for x in (dims, extra) if x)
+            pid = 'p-' + re.sub(r'[^A-Za-z0-9]+', '-', gk).strip('-').lower()
+            tabla = (f'<div class="claves"><b>Medidas disponibles · {len(rs)}</b><table><tr><th>Medida</th><th>Clave</th><th></th></tr>{filas}</table></div>')
+            feats = (f'<div class="feats"><div class="ds"><b>Familia (generic code)</b>{e(r0["sc"])}</div><div class="ds"><b>Descripción</b>{e(desc)}</div>'
+                     f'{tabla}<div class="ds" style="margin-top:10px"><b>Lista</b>Epure Mexico Blending Program · {LISTA} · pág. {pg}</div></div>')
+            clave_html = (f'{e(cl_txt)}<button class="cp" data-clave="{e(cl_txt)}" title="Copiar clave">⧉</button>' if len(rs) == 1 else e(cl_txt))
             cards += (f'        <div id="{pid}" class="card epcard" data-pg="{pg}">\n'
-                      f'          <div class="card-img"><img data-i="{img(im)}" alt="{e(nom)}" loading="lazy"></div>\n          <div class="card-body">\n'
-                      f'            <span class="grupo-badge grupo-wmt">{e(r["sc"])}</span>\n'
-                      f'            <div class="nombre">{e(nom)}{(" · " + e(med)) if med else ""}</div>\n'
-                      f'            <div class="clave">{e(c)}<button class="cp" data-clave="{e(c)}" title="Copiar clave">⧉</button></div>\n'
+                      f'          <div class="card-img"><img data-i="{img(im)}" alt="{e(titulo)}" loading="lazy"></div>\n          <div class="card-body">\n'
+                      f'            <span class="grupo-badge grupo-wmt">{e(r0["sc"])}</span>\n'
+                      f'            <div class="nombre">{e(titulo)}</div>\n'
+                      f'            <div class="clave">{clave_html}</div>\n'
                       f'            <div class="dims">{e(dims)}</div>\n            {feats}\n          </div>\n        </div>\n')
-            idx.append({'p': KEY, 'id': pid, 't': f'epure {r["sc"].lower()} {nom} {med} {desc} {r["nombre"]}'.lower()[:240], 'n': f'{nom}{(" · " + med) if med else ""}', 'c': c, 'd': dims[:40]})
+            for r in rs:
+                idx.append({'p': KEY, 'id': pid, 't': f'epure {r["sc"].lower()} {titulo} {opcion(r)} {desc} {r["nombre"]}'.lower()[:240],
+                            'n': f'{titulo} · {opcion(r)}', 'c': r['clave'], 'd': dims[:40]})
         nota = f'      <p class="ep-nota">{e(NOTA_SEC[sid0])}</p>\n' if sid0 in NOTA_SEC else ''
         secs += (f'    <div class="section" id="{sid}" data-proveedor="{KEY}">\n      <div class="section-header" style="background:{col}">\n'
-                 f'        <span class="section-title">{e(tit)}</span>\n        <span class="section-count">{len(rs)} productos</span>\n      </div>\n{nota}'
+                 f'        <span class="section-title">{e(tit)}</span>\n        <span class="section-count">{len(gs)} productos · {nclaves} claves</span>\n      </div>\n{nota}'
                  f'      <div class="grid">\n{cards}      </div>\n    </div>\n\n')
-    N = len(idx)
+    N = ncards
     pie = (f'    <p class="pie-vigencia">{LABEL} — Epure Mexico Blending Program (LATAM-MX-010), {LISTA}. Componentes metálicos (MBEP) ExWorks Toluca y '
            f'cubiertas (MNEP) ExWorks Naucalpan. Catálogo interno Haworth by Papsa; precios y disponibilidad sujetos a confirmación con el proveedor.</p>\n')
     page = (head + '<div class="layout">\n  <nav class="sidebar">\n    <div class="sidebar-label">Proveedores</div>\n' + sidebar_with(side_prov, P, N)
@@ -132,27 +179,24 @@ def main():
     a = ah.find('<script id="imgdata" type="application/json">') + len('<script id="imgdata" type="application/json">'); b = ah.find('</script>', a)
     AI = json.loads(ah[a:b])
     aimgs, asecs, ids, na, aidx = [], '', [], 0, []
-    for sid0, tit, cols in ACAB:
+    for sid0, tit, txt0, cols in ACAB:
         sid = f'{KEY}_{sid0}'; ids.append(sid); cards = ''
-        for cl, nom, src in cols:
-            imh = '<div class="no-img">—</div>'
-            if src:
-                m = re.search(r'<div id="' + re.escape(src) + r'" class="card[^"]*"[^>]*>\s*<div class="card-img"><img data-i="(\d+)"', ah)
-                if m: aimgs.append(AI[int(m.group(1))]); imh = f'<img data-i="{len(aimgs) - 1}" alt="{e(nom)}" loading="lazy">'
-            pid = 'p-' + cl
-            grado = 'GR. B' if sid0.endswith('_B') else 'GR. A'
-            txt = ('Laminado LPL grado B · textura Foresta · cubiertas Epure' if sid0.endswith('_B') else
-                   'Laminado LPL grado A · cubiertas Epure' if sid0.endswith('_A') else 'Remate grado A · microtexturizado · componentes metálicos Epure')
-            cards += (f'        <div id="{pid}" class="card">\n          <div class="card-img">{imh}</div>\n          <div class="card-body">\n'
+        for cl, nom, flag in cols:
+            aimgs.append('data:image/jpeg;base64,' + base64.b64encode(open(R + f'tools/epure_acab/{cl}.jpg', 'rb').read()).decode())
+            txt = 'Laminado LPL grado B · textura Neomatt' if flag == 'NEO' else (flag or txt0)
+            grado = 'GR. B' if '_B' in sid0 else 'GR. A'
+            nota = f'\n            <div class="av-nota cond">{e(NOTA_NEO)}</div>' if flag == 'NEO' else ''
+            cards += (f'        <div id="p-{cl}" class="card">\n          <div class="card-img"><img data-i="{len(aimgs) - 1}" alt="{e(nom)}" loading="lazy"></div>\n          <div class="card-body">\n'
                       f'            <span class="grupo-badge grupo-acab">{grado}</span>\n            <div class="nombre">{e(nom)}</div>\n'
                       f'            <div class="clave">{e(cl)}<button class="cp" data-clave="{e(cl)}" title="Copiar clave">⧉</button></div>\n'
-                      f'            <div class="dims">{e(txt)}</div>\n          </div>\n        </div>\n')
-            aidx.append({'p': KEY, 'id': pid, 't': f'epure acabado {nom} {cl} {txt}'.lower(), 'n': nom, 'c': cl, 'd': txt[:60], 'a': 1}); na += 1
+                      f'            <div class="dims">{e(txt)}</div>{nota}\n          </div>\n        </div>\n')
+            aidx.append({'p': KEY, 'id': f'p-{cl}', 't': f'epure acabado {nom} {cl} {txt}'.lower(), 'n': nom, 'c': cl, 'd': txt[:60], 'a': 1}); na += 1
+        nsec = f'      <p class="ep-nota" style="font-size:.8rem;color:#4D6171;margin:-4px 0 14px">{e(NOTA_ACAB_SEC[sid0])}</p>\n' if sid0 in NOTA_ACAB_SEC else ''
         asecs += (f'    <div class="section" id="{sid}" data-proveedor="{KEY}">\n      <div class="section-header" style="background:#004A78">\n'
-                  f'        <span class="section-title">{e(tit)}</span>\n        <span class="section-count">{len(cols)} acabados</span>\n      </div>\n'
+                  f'        <span class="section-title">{e(tit)}</span>\n        <span class="section-count">{len(cols)} acabados</span>\n      </div>\n{nsec}'
                   f'      <div class="grid">\n{cards}      </div>\n    </div>\n\n')
     x0 = page.find('    <div class="section"'); x1 = page.find('    <p class="pie-vigencia">')
-    acab = (page[:x0] + asecs + '    <p class="pie-vigencia">HWMX Epure — Acabados de la lista LATAM-MX-010 (pág. 20). Un acabado con textura distinta a la estándar se pide como especial '
+    acab = (page[:x0] + asecs + '    <p class="pie-vigencia">HWMX Epure — Acabados Haworth México, LATAM Color Collection Dic 2026. Un acabado con textura distinta a la estándar se pide como especial '
             '(mínimo 5 paquetes, aprox. 125 hojas de material) y puede no ser factible.</p>\n' + page[page.find('  </main>', x1):])
     acab = re.sub(r'<script id="imgdata" type="application/json">.*?</script>', lambda m: '<script id="imgdata" type="application/json">' + json.dumps(aimgs) + '</script>', acab, count=1, flags=re.S)
     write(P + '-acabados.html', acab)
@@ -205,7 +249,7 @@ def main():
     s = s[:m] + card + '\n' + s[m:]
     s = re.sub(r'Buscar en los [\d,]+', f'Buscar en los {len(I):,}', s)
     write('index.html', s)
-    print(f'{P}.html: {N} claves · {na} acabados ({sum(1 for _, _, cs in ACAB for x in cs if x[2])} con imagen)')
+    print(f'{P}.html: {N} productos · {len(idx)} claves · {na} acabados')
 
 if __name__ == '__main__':
     main()
