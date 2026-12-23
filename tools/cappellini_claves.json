@@ -1,0 +1,1208 @@
+[
+ {
+  "clave": "EC-1",
+  "nombre": "Embryo Chair | Small Armchair",
+  "desc": "De la línea Embryo Chair de Cappellini. Sillón pequeño tapizado en tela bielástica; sobre base de acero.\nDimensiones: 0.80 × 0.85 m | 0.80 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "FC-1L",
+  "nombre": "Felt Chair | Small Armchair",
+  "desc": "De la línea Felt Chair de Cappellini. Sillón pequeño con cuerpo de fibra de vidrio con acabado brillante; sobre base de aluminio.\nDimensiones: 0.67 × 1.06 m | 0.82 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "IO-2S",
+  "nombre": "InOut | Bench | 209 x 42 cm",
+  "desc": "De la línea InOut de Cappellini. Banca con estructura de fibra de vidrio con acabado brillante; sobre base de acero inoxidable.\nDimensiones: 2.09 × 0.42 m | 0.36 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "IO-1S",
+  "nombre": "InOut | Bench | 299 x 62 cm",
+  "desc": "De la línea InOut de Cappellini. Banca con estructura de fibra de vidrio con acabado brillante; sobre base de acero inoxidable.\nDimensiones: 2.99 × 0.62 m | 0.55 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PCK1",
+  "nombre": "Peacock | Armchair",
+  "desc": "De la línea Peacock de Cappellini. Sillón con asiento de láminas de fieltro enrolladas; sobre base metálica.\nDimensiones: 1.10 × 0.90 m | 0.90 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PR-1",
+  "nombre": "Proust | Armchair | Blue/Grey/Yellow Dotted Pattern",
+  "desc": "De la línea Proust de Cappellini. Sillón con estructura de madera maciza de haya tallada y pintada a mano, tapizado en tela multicolor con patrón de puntos azul, gris y amarillo.\nDimensiones: 1.05 × 0.93 m | 1.09 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PR-3",
+  "nombre": "Proust Geometrica | Armchair | Geometric Pattern",
+  "desc": "De la línea Proust Geometrica de Cappellini. Sillón con estructura de madera maciza de haya tallada y pintada a mano, tapizado en tela multicolor con patrón geométrico.\nDimensiones: 1.05 × 0.93 m | 1.09 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-17-F",
+  "nombre": "Sofa with Arms | Armchair | Gdo F",
+  "desc": "De la línea Sofa with Arms de Cappellini. Sillón con asiento y respaldo tapizados en tela grado F; sobre estructura metálica.\nDimensiones: 0.62 × 0.92 m | 0.66 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-17-L",
+  "nombre": "Sofa with Arms | Armchair | Gdo L",
+  "desc": "De la línea Sofa with Arms de Cappellini. Sillón con asiento y respaldo tapizados en tela grado L; sobre estructura metálica.\nDimensiones: 0.62 × 0.92 m | 0.66 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-17-O",
+  "nombre": "Sofa with Arms | Armchair | Gdo O",
+  "desc": "De la línea Sofa with Arms de Cappellini. Sillón con asiento y respaldo tapizados en tela grado O; sobre estructura metálica.\nDimensiones: 0.62 × 0.92 m | 0.66 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-17-Y",
+  "nombre": "Sofa with Arms | Armchair | Gdo Y",
+  "desc": "De la línea Sofa with Arms de Cappellini. Sillón con asiento y respaldo tapizados en piel grado Y; sobre estructura metálica.\nDimensiones: 0.62 × 0.92 m | 0.66 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TM-1",
+  "nombre": "Thinking Man's Chair | Painted Metal Armchair | Without Lettering",
+  "desc": "De la línea Thinking Man's Chair de Cappellini. Sillón de metal pintado, sin rotulación.\nDimensiones: 0.64 × 0.90 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TM-2",
+  "nombre": "Thinking Man's Chair | Painted Metal Armchair | With Lettering",
+  "desc": "De la línea Thinking Man's Chair de Cappellini. Sillón de metal pintado, con texto rotulado.\nDimensiones: 0.64 × 0.90 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TUC1-BIELASTICO",
+  "nombre": "Tube Chair | Modular Cylindrical Armchair | Bielastico",
+  "desc": "De la línea Tube Chair de Cappellini. Sillón modular de cuerpos cilíndricos, tapizado en tela bielástica.\nDimensiones: 1.05 × 0.93 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TUC1-Y",
+  "nombre": "Tube Chair | Modular Cylindrical Armchair | Gdo Y",
+  "desc": "De la línea Tube Chair de Cappellini. Sillón modular de cuerpos cilíndricos, tapizado en piel grado Y.\nDimensiones: 1.05 × 0.93 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "MN-30",
+  "nombre": "Wooden Chair | Armchair",
+  "desc": "De la línea Wooden Chair de Cappellini. Sillón con estructura de madera maciza de haya.\nDimensiones: 0.82 × 1.03 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-22C-Y",
+  "nombre": "01 Chair | Chair | Gdo Y",
+  "desc": "De la línea 01 Chair de Cappellini. Silla con asiento y respaldo tapizados en piel grado Y; sobre estructura metálica.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TD-1-M",
+  "nombre": "S-Chair | Chair | Wicker",
+  "desc": "De la línea S-Chair de Cappellini. Silla con cuerpo tejido en mimbre; sobre estructura de acero.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TD-1-P",
+  "nombre": "S-Chair | Chair | Straw",
+  "desc": "De la línea S-Chair de Cappellini. Silla con cuerpo tejido en paja; sobre estructura de acero.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TD-1T-L",
+  "nombre": "S-Chair | Chair with Upholstery | Gdo L",
+  "desc": "De la línea S-Chair de Cappellini. Silla con cuerpo tapizado en tela grado L; sobre estructura de acero.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TD-1T-Y",
+  "nombre": "S-Chair | Chair with Upholstery | Gdo Y",
+  "desc": "De la línea S-Chair de Cappellini. Silla con cuerpo tapizado en piel grado Y; sobre estructura de acero.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TD-1T-Z",
+  "nombre": "S-Chair | Chair with Upholstery | Gdo Z",
+  "desc": "De la línea S-Chair de Cappellini. Silla con cuerpo tapizado en piel grado Z; sobre estructura de acero.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOL1-MT",
+  "nombre": "Dolmen | Marble Table | 220 x 110 cm | Travertine",
+  "desc": "De la línea Dolmen de Cappellini. Mesa con cubierta tipo cápsula sobre dos bases semicirculares, ambas en travertino.\nDimensiones: 2.20 × 1.10 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOL1-MV",
+  "nombre": "Dolmen | Marble Table | 220 x 110 cm | Verde Alpi Marble",
+  "desc": "De la línea Dolmen de Cappellini. Mesa con cubierta tipo cápsula sobre dos bases semicirculares, ambas en mármol Verde Alpi.\nDimensiones: 2.20 × 1.10 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOL3-MT",
+  "nombre": "Dolmen | Marble Table | 260 x 115 cm | Travertine",
+  "desc": "De la línea Dolmen de Cappellini. Mesa con cubierta tipo cápsula sobre dos bases semicirculares, ambas en travertino.\nDimensiones: 2.60 × 1.15 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOL3-MV",
+  "nombre": "Dolmen | Marble Table | 260 x 115 cm | Verde Alpi Marble",
+  "desc": "De la línea Dolmen de Cappellini. Mesa con cubierta tipo cápsula sobre dos bases semicirculares, ambas en mármol Verde Alpi.\nDimensiones: 2.60 × 1.15 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOC4-OP",
+  "nombre": "Dolmen Color | Table | Round Ø 158 cm | Mat Lacquered",
+  "desc": "De la línea Dolmen Color de Cappellini. Mesa circular con cubierta de madera sobre dos bases semicirculares de poliuretano rígido, acabado laqueado mate.\nDimensiones: Ø1.58 m × 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOC4-LL",
+  "nombre": "Dolmen Color | Table | Round Ø 158 cm | Polished Lacquered",
+  "desc": "De la línea Dolmen Color de Cappellini. Mesa circular con cubierta de madera sobre dos bases semicirculares de poliuretano rígido, acabado laqueado brillante.\nDimensiones: Ø1.58 m × 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOC1-OP",
+  "nombre": "Dolmen Color | Table | Oval 220 x 110 cm | Mat Lacquered",
+  "desc": "De la línea Dolmen Color de Cappellini. Mesa con cubierta tipo cápsula de madera sobre dos bases semicirculares de poliuretano rígido, acabado laqueado mate.\nDimensiones: 2.20 × 1.10 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOC1-LL",
+  "nombre": "Dolmen Color | Table | Oval 220 x 110 cm | Polished Lacquered",
+  "desc": "De la línea Dolmen Color de Cappellini. Mesa con cubierta tipo cápsula de madera sobre dos bases semicirculares de poliuretano rígido, acabado laqueado brillante.\nDimensiones: 2.20 × 1.10 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOC3-OP",
+  "nombre": "Dolmen Color | Table | Oval 260 x 115 cm | Mat Lacquered",
+  "desc": "De la línea Dolmen Color de Cappellini. Mesa con cubierta tipo cápsula de madera sobre dos bases semicirculares de poliuretano rígido, acabado laqueado mate.\nDimensiones: 2.60 × 1.15 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DOC3-LL",
+  "nombre": "Dolmen Color | Table | Oval 260 x 115 cm | Polished Lacquered",
+  "desc": "De la línea Dolmen Color de Cappellini. Mesa con cubierta tipo cápsula de madera sobre dos bases semicirculares de poliuretano rígido, acabado laqueado brillante.\nDimensiones: 2.60 × 1.15 m | 0.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "AH-1-LV",
+  "nombre": "DueVolte | Side Table | Tall 31 x 30 cm | Textured Finish",
+  "desc": "De la línea DueVolte de Cappellini. Mesa lateral alta en EPS recubierto con resina, acabado cemento texturizado.\nDimensiones: 0.31 × 0.30 m | 0.51 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "AH-1",
+  "nombre": "DueVolte | Side Table | Tall 31 x 30 cm | Polished Pewter",
+  "desc": "De la línea DueVolte de Cappellini. Mesa lateral alta en EPS recubierto con resina, acabado peltre pulido.\nDimensiones: 0.31 × 0.30 m | 0.51 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "AH-2-LV",
+  "nombre": "DueVolte | Side Table | Small 41 x 40 cm | Textured Finish",
+  "desc": "De la línea DueVolte de Cappellini. Mesa lateral pequeña en EPS recubierto con resina, acabado cemento texturizado.\nDimensiones: 0.41 × 0.40 m | 0.42 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "AH-3-LV",
+  "nombre": "DueVolte | Side Table | Large 100 x 100 cm | Textured Finish",
+  "desc": "De la línea DueVolte de Cappellini. Mesa lateral grande en EPS recubierto con resina, acabado cemento texturizado.\nDimensiones: 1.00 × 1.00 m | 0.27 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "AH-4-LV",
+  "nombre": "DueVolte | Side Table | Oval 140 x 75 cm | Textured Finish",
+  "desc": "De la línea DueVolte de Cappellini. Mesa lateral ovalada en EPS recubierto con resina, acabado cemento texturizado.\nDimensiones: 1.40 × 0.75 m | 0.27 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "AH-4",
+  "nombre": "DueVolte | Side Table | Oval 140 x 75 cm | Polished Pewter",
+  "desc": "De la línea DueVolte de Cappellini. Mesa lateral ovalada en EPS recubierto con resina, acabado peltre pulido.\nDimensiones: 1.40 × 0.75 m | 0.27 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "GNT1-OP",
+  "nombre": "Giunto | Side Table with Swivel Top | Ø 60 cm H 34 cm | Mat Lacquered",
+  "desc": "De la línea Giunto de Cappellini. Mesa lateral circular de madera con cubierta giratoria, acabado laqueado mate.\nDimensiones: Ø0.60 m × 0.34 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "GNT1-LL",
+  "nombre": "Giunto | Side Table with Swivel Top | Ø 60 cm H 34 cm | Polished Lacquered",
+  "desc": "De la línea Giunto de Cappellini. Mesa lateral circular de madera con cubierta giratoria, acabado laqueado brillante.\nDimensiones: Ø0.60 m × 0.34 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "GNT2-OP",
+  "nombre": "Giunto | Side Table with Swivel Top | Ø 36 cm H 50 cm | Mat Lacquered",
+  "desc": "De la línea Giunto de Cappellini. Mesa lateral circular de madera con cubierta giratoria, acabado laqueado mate.\nDimensiones: Ø0.36 m × 0.50 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "GNT2-LL",
+  "nombre": "Giunto | Side Table with Swivel Top | Ø 36 cm H 50 cm | Polished Lacquered",
+  "desc": "De la línea Giunto de Cappellini. Mesa lateral circular de madera con cubierta giratoria, acabado laqueado brillante.\nDimensiones: Ø0.36 m × 0.50 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-14",
+  "nombre": "Ko-Ko | Side Table",
+  "desc": "De la línea Ko-Ko de Cappellini. Mesa lateral con estructura de madera de fresno y asa metálica.\nDimensiones: 0.45 × 0.50 m | 0.61 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "LUX3",
+  "nombre": "Luce | Glass Side Table | Small 35 x 35 x 35 cm",
+  "desc": "De la línea Luce de Cappellini. Mesa lateral cúbica pequeña de cristal de color.\nDimensiones: 0.35 × 0.35 m | 0.35 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "LUX2",
+  "nombre": "Luce | Glass Side Table | Medium 40 x 40 x 40 cm",
+  "desc": "De la línea Luce de Cappellini. Mesa lateral cúbica mediana de cristal de color.\nDimensiones: 0.40 × 0.40 m | 0.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "LUX1",
+  "nombre": "Luce | Glass Side Table | Large 45 x 45 x 45 cm",
+  "desc": "De la línea Luce de Cappellini. Mesa lateral cúbica grande de cristal de color.\nDimensiones: 0.45 × 0.45 m | 0.45 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC1-AL",
+  "nombre": "A.B.C. | Wall Upright | Ø 6 - H 198 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste de pared en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 1.98 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC1-OP",
+  "nombre": "A.B.C. | Wall Upright | Ø 6 - H 198 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste de pared en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 1.98 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC2-AL",
+  "nombre": "A.B.C. | Wall Upright | Ø 6 - H 238 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste de pared en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 2.38 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC2-OP",
+  "nombre": "A.B.C. | Wall Upright | Ø 6 - H 238 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste de pared en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 2.38 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC3-AL",
+  "nombre": "A.B.C. | Wall Upright | Ø 6 - H 268 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste de pared en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 2.68 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC3-OP",
+  "nombre": "A.B.C. | Wall Upright | Ø 6 - H 268 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste de pared en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 2.68 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABCK",
+  "nombre": "A.B.C. | Aluminium Spacer Kit for Wall Mounting",
+  "desc": "De la línea A.B.C. de Cappellini. Kit de separadores de aluminio para fijación del poste a muro.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC2S-AL",
+  "nombre": "A.B.C. | Single-Sided Floor-to-Ceiling Upright | Ø 6 - H 240 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste sencillo de piso a techo en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 2.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC2S-OP",
+  "nombre": "A.B.C. | Single-Sided Floor-to-Ceiling Upright | Ø 6 - H 240 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste sencillo de piso a techo en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 2.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC3S-AL",
+  "nombre": "A.B.C. | Single-Sided Floor-to-Ceiling Upright | Ø 6 - H 270 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste sencillo de piso a techo en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 2.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC3S-OP",
+  "nombre": "A.B.C. | Single-Sided Floor-to-Ceiling Upright | Ø 6 - H 270 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste sencillo de piso a techo en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 2.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC2SBAL",
+  "nombre": "A.B.C. | Double-Sided Floor-to-Ceiling Upright | Ø 6 - H 240 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste doble de piso a techo en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 2.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC2SBOP",
+  "nombre": "A.B.C. | Double-Sided Floor-to-Ceiling Upright | Ø 6 - H 240 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste doble de piso a techo en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 2.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC3SBAL",
+  "nombre": "A.B.C. | Double-Sided Floor-to-Ceiling Upright | Ø 6 - H 270 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste doble de piso a techo en aluminio extruido reciclado post-consumo, acabado anodizado natural.\nDimensiones: Ø0.06 m × 2.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC3SBOP",
+  "nombre": "A.B.C. | Double-Sided Floor-to-Ceiling Upright | Ø 6 - H 270 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Poste doble de piso a techo en aluminio extruido reciclado post-consumo, acabado en pintura mate.\nDimensiones: Ø0.06 m × 2.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC4R-AL",
+  "nombre": "A.B.C. | Shelf | L 92 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa en aluminio extruido, acabado anodizado natural.\nDimensiones: 0.92 × 0.25 m | 0.15 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC4R-OP",
+  "nombre": "A.B.C. | Shelf | L 92 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa en aluminio extruido, acabado en pintura mate.\nDimensiones: 0.92 × 0.25 m | 0.15 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC5R-AL",
+  "nombre": "A.B.C. | Shelf | L 122 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa en aluminio extruido, acabado anodizado natural.\nDimensiones: 1.22 × 0.25 m | 0.15 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC5R-OP",
+  "nombre": "A.B.C. | Shelf | L 122 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa en aluminio extruido, acabado en pintura mate.\nDimensiones: 1.22 × 0.25 m | 0.15 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC6R-AL",
+  "nombre": "A.B.C. | Shelf | L 182 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa en aluminio extruido, acabado anodizado natural.\nDimensiones: 1.82 × 0.25 m | 0.15 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC6R-OP",
+  "nombre": "A.B.C. | Shelf | L 182 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa en aluminio extruido, acabado en pintura mate.\nDimensiones: 1.82 × 0.25 m | 0.15 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC4M-AL",
+  "nombre": "A.B.C. | Freestanding Shelf | L 92 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado anodizado natural.\nDimensiones: 0.92 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC4M-OP",
+  "nombre": "A.B.C. | Freestanding Shelf | L 92 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado en pintura mate.\nDimensiones: 0.92 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC5M-AL",
+  "nombre": "A.B.C. | Freestanding Shelf | L 122 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado anodizado natural.\nDimensiones: 1.22 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC5M-OP",
+  "nombre": "A.B.C. | Freestanding Shelf | L 122 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado en pintura mate.\nDimensiones: 1.22 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC6M-AL",
+  "nombre": "A.B.C. | Freestanding Shelf | L 182 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado anodizado natural.\nDimensiones: 1.82 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC6M-OP",
+  "nombre": "A.B.C. | Freestanding Shelf | L 182 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado en pintura mate.\nDimensiones: 1.82 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC7M-AL",
+  "nombre": "A.B.C. | Freestanding Shelf | L 240 cm | Natural Anodised Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado anodizado natural.\nDimensiones: 2.40 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "ABC7M-OP",
+  "nombre": "A.B.C. | Freestanding Shelf | L 240 cm | Matt Painted Aluminium",
+  "desc": "De la línea A.B.C. de Cappellini. Repisa independiente con ménsulas en aluminio extruido, acabado en pintura mate.\nDimensiones: 2.40 × 0.25 m | 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-7",
+  "nombre": "Bookshelf | Double-Sided Bookcase",
+  "desc": "De la línea Bookshelf de Cappellini. Librero de doble vista en madera laqueada.\nDimensiones: 2.52 × 0.40 m | 2.54 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-20",
+  "nombre": "Dinah | Double-Sided Column Unit",
+  "desc": "De la línea Dinah de Cappellini. Columna de cajones de doble vista con estructura metálica y cajones de madera laqueada.\nDimensiones: 0.60 × 0.50 m | 1.77 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DR-1",
+  "nombre": "Drop | Double-Sided Bookcase | Low Version H 78.5 cm",
+  "desc": "De la línea Drop de Cappellini. Librero de doble vista en metal pintado, versión baja.\nDimensiones: 0.55 × 0.32 m | 0.79 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DR-2",
+  "nombre": "Drop | Double-Sided Bookcase | Medium Version H 142 cm",
+  "desc": "De la línea Drop de Cappellini. Librero de doble vista en metal pintado, versión media.\nDimensiones: 0.55 × 0.32 m | 1.42 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "DR-3",
+  "nombre": "Drop | Double-Sided Bookcase | High Version H 173.5 cm",
+  "desc": "De la línea Drop de Cappellini. Librero de doble vista en metal pintado, versión alta.\nDimensiones: 0.55 × 0.32 m | 1.74 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-18",
+  "nombre": "Homage to Mondrian | Storage Unit | 112 x 40 cm | White/Red/Blue/Yellow Front",
+  "desc": "De la línea Homage to Mondrian de Cappellini. Gabinete con frente en blanco, rojo, azul y amarillo.\nDimensiones: 1.12 × 0.40 m | 1.16 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-19",
+  "nombre": "Homage to Mondrian | Storage Unit | 99 x 40 cm | White/Yellow Front",
+  "desc": "De la línea Homage to Mondrian de Cappellini. Gabinete con frente en blanco y amarillo.\nDimensiones: 0.99 × 0.40 m | 1.16 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "OSP2",
+  "nombre": "Out Of Scale | Sideboard 254 x 52 cm",
+  "desc": "De la línea Out Of Scale de Cappellini. Credenza con estructura metálica; cuerpo, puertas corredizas y cubierta de cristal, y entrepaños de madera laqueada.\nDimensiones: 2.54 × 0.52 m | 0.61 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-3",
+  "nombre": "Progetti Compiuti | Chest of Drawers | 63 x 50 cm",
+  "desc": "De la línea Progetti Compiuti de Cappellini. Cajonera de frente ondulado con estructura de madera de fresno y cajones de madera laqueada.\nDimensiones: 0.63 × 0.50 m | 1.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-6",
+  "nombre": "Progetti Compiuti | Chest of Drawers | 45 x 60.5 cm",
+  "desc": "De la línea Progetti Compiuti de Cappellini. Cajonera de costado ondulado con estructura de madera de fresno y cajones de madera laqueada.\nDimensiones: 0.45 × 0.61 m | 1.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-8",
+  "nombre": "Progetti Compiuti | Chest of Drawers | 140 x 80 cm",
+  "desc": "De la línea Progetti Compiuti de Cappellini. Cajonera con estructura y cajones de madera de fresno, sobre base metálica.\nDimensiones: 1.40 × 0.80 m | 1.55 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-12",
+  "nombre": "Progetti Compiuti | Chest of Drawers | 120 x 50 cm",
+  "desc": "De la línea Progetti Compiuti de Cappellini. Cajonera con estructura de madera de fresno y cajones de madera laqueada.\nDimensiones: 1.20 × 0.50 m | 1.31 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-16",
+  "nombre": "Pyramid | Pyramid-Shaped Chest of Drawers on Castors",
+  "desc": "De la línea Pyramid de Cappellini. Cajonera piramidal con rodajas, estructura de metacrilato transparente y cajones de metacrilato.\nDimensiones: 0.70 × 0.60 m | 1.83 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "RTC1-R",
+  "nombre": "Reti-co | Sideboard | Tall 123 x 45 H 133 cm | Oak Door",
+  "desc": "De la línea Reti-co de Cappellini. Credenza alta con estructura de roble y puertas de roble.\nDimensiones: 1.23 × 0.45 m | 1.33 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "RTC1-T",
+  "nombre": "Reti-co | Sideboard | Tall 123 x 45 H 133 cm | Fabric Door",
+  "desc": "De la línea Reti-co de Cappellini. Credenza alta con estructura de roble y puertas tapizadas en tela.\nDimensiones: 1.23 × 0.45 m | 1.33 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "RTC2-R",
+  "nombre": "Reti-co | Sideboard | Low 235 x 45 H 80 cm | Oak Door",
+  "desc": "De la línea Reti-co de Cappellini. Credenza baja con estructura de roble y puertas de roble.\nDimensiones: 2.35 × 0.45 m | 0.80 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "RTC2-T",
+  "nombre": "Reti-co | Sideboard | Low 235 x 45 H 80 cm | Fabric Door",
+  "desc": "De la línea Reti-co de Cappellini. Credenza baja con estructura de roble y puertas tapizadas en tela.\nDimensiones: 2.35 × 0.45 m | 0.80 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "RTCR1",
+  "nombre": "Reti-co | Additional Oak Shelf | For Tall Sideboard",
+  "desc": "De la línea Reti-co de Cappellini. Entrepaño adicional de roble para credenza alta.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "RTCR2",
+  "nombre": "Reti-co | Additional Oak Shelf | For Low Sideboard",
+  "desc": "De la línea Reti-co de Cappellini. Entrepaño adicional de roble para credenza baja.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-15",
+  "nombre": "Revolving Cabinet | Chest of Drawers",
+  "desc": "De la línea Revolving Cabinet de Cappellini. Cajonera con cajones giratorios de metacrilato brillante.\nDimensiones: 0.36 × 0.25 m | 1.85 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-9Q2OP",
+  "nombre": "Uni | Unit L 120 cm | H 122 cm, 2 Doors, 2 Glass + 1 Wooden Shelf | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de cristal y 1 de madera, acabado laqueado mate.\nDimensiones: 1.20 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-9Q2LL",
+  "nombre": "Uni | Unit L 120 cm | H 122 cm, 2 Doors, 2 Glass + 1 Wooden Shelf | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de cristal y 1 de madera, acabado laqueado brillante.\nDimensiones: 1.20 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-9Q-OP",
+  "nombre": "Uni | Unit L 120 cm | H 122 cm, 2 Doors, 2 Mirrored Shelves, 1 Internal Drawer | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de espejo y 1 cajón interior, acabado laqueado mate.\nDimensiones: 1.20 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-9Q-LL",
+  "nombre": "Uni | Unit L 120 cm | H 122 cm, 2 Doors, 2 Mirrored Shelves, 1 Internal Drawer | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de espejo y 1 cajón interior, acabado laqueado brillante.\nDimensiones: 1.20 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-10-OP",
+  "nombre": "Uni | Unit L 180 cm | H 85 cm, 2 Doors, 2 Glass Shelves | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de cristal, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 0.85 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-10-LL",
+  "nombre": "Uni | Unit L 180 cm | H 85 cm, 2 Doors, 2 Glass Shelves | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de cristal, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 0.85 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-5Q-OP",
+  "nombre": "Uni | Unit L 180 cm | H 67 cm, 2 Doors, 2 Glass Shelves | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de cristal, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 0.67 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-5Q-OLL",
+  "nombre": "Uni | Unit L 180 cm | H 67 cm, 2 Doors, 2 Glass Shelves | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 2 puertas con 2 entrepaños de cristal, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 0.67 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-7Q-OP",
+  "nombre": "Uni | Unit L 180 cm | H 122 cm, 4 Doors, 4 Glass + 2 Wooden Shelves | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 4 puertas con 4 entrepaños de cristal y 2 de madera, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-7Q-OLL",
+  "nombre": "Uni | Unit L 180 cm | H 122 cm, 4 Doors, 4 Glass + 2 Wooden Shelves | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 4 puertas con 4 entrepaños de cristal y 2 de madera, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-2BQOP",
+  "nombre": "Uni | Unit L 270 cm | H 49 cm, 3 Drawers, 1 Internal Drawer | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Credenza de 3 cajones con 1 cajón interior, acabado laqueado mate.\nDimensiones: 2.70 × 0.46 m | 0.49 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-2BQLL",
+  "nombre": "Uni | Unit L 270 cm | H 49 cm, 3 Drawers, 1 Internal Drawer | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Credenza de 3 cajones con 1 cajón interior, acabado laqueado brillante.\nDimensiones: 2.70 × 0.46 m | 0.49 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-6Q-OP",
+  "nombre": "Uni | Unit L 270 cm | H 67 cm, 3 Doors, 3 Glass Shelves | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 3 puertas con 3 entrepaños de cristal, acabado laqueado mate.\nDimensiones: 2.70 × 0.46 m | 0.67 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-6Q-LL",
+  "nombre": "Uni | Unit L 270 cm | H 67 cm, 3 Doors, 3 Glass Shelves | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 3 puertas con 3 entrepaños de cristal, acabado laqueado brillante.\nDimensiones: 2.70 × 0.46 m | 0.67 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-8Q-OP",
+  "nombre": "Uni | Unit L 270 cm | H 122 cm, 6 Doors, 6 Glass + 3 Wooden Shelves | Mat Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 6 puertas con 6 entrepaños de cristal y 3 de madera, acabado laqueado mate.\nDimensiones: 2.70 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UN-8Q-OLL",
+  "nombre": "Uni | Unit L 270 cm | H 122 cm, 6 Doors, 6 Glass + 3 Wooden Shelves | Polished Lacquered",
+  "desc": "De la línea Uni de Cappellini. Gabinete de 6 puertas con 6 entrepaños de cristal y 3 de madera, acabado laqueado brillante.\nDimensiones: 2.70 × 0.46 m | 1.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN1-OP",
+  "nombre": "Uni Notte | Unit L 90 cm | H 55 cm, 2 Drawers, On Runners | Mat Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 2 cajones sobre base tipo patín, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 0.55 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN1-LL",
+  "nombre": "Uni Notte | Unit L 90 cm | H 55 cm, 2 Drawers, On Runners | Polished Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 2 cajones sobre base tipo patín, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 0.55 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN1P-OP",
+  "nombre": "Uni Notte | Unit L 90 cm | H 55 cm, 2 Drawers, On Feet | Mat Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 2 cajones sobre patas, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 0.55 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN1P-LL",
+  "nombre": "Uni Notte | Unit L 90 cm | H 55 cm, 2 Drawers, On Feet | Polished Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 2 cajones sobre patas, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 0.55 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN3-OP",
+  "nombre": "Uni Notte | Unit L 90 cm | H 125 cm, 5 Drawers, On Runners | Mat Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 5 cajones sobre base tipo patín, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 1.25 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN3-LL",
+  "nombre": "Uni Notte | Unit L 90 cm | H 125 cm, 5 Drawers, On Runners | Polished Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 5 cajones sobre base tipo patín, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 1.25 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN3P-OP",
+  "nombre": "Uni Notte | Unit L 90 cm | H 125 cm, 5 Drawers, On Feet | Mat Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 5 cajones sobre patas, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 1.25 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN3P-LL",
+  "nombre": "Uni Notte | Unit L 90 cm | H 125 cm, 5 Drawers, On Feet | Polished Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 5 cajones sobre patas, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 1.25 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN2-OP",
+  "nombre": "Uni Notte | Unit L 180 cm | H 65 cm, 4 Drawers, On Runners | Mat Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 4 cajones sobre base tipo patín, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 0.65 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN2-LL",
+  "nombre": "Uni Notte | Unit L 180 cm | H 65 cm, 4 Drawers, On Runners | Polished Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 4 cajones sobre base tipo patín, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 0.65 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN2P-OP",
+  "nombre": "Uni Notte | Unit L 180 cm | H 65 cm, 4 Drawers, On Feet | Mat Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 4 cajones sobre patas, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 0.65 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNN2P-LL",
+  "nombre": "Uni Notte | Unit L 180 cm | H 65 cm, 4 Drawers, On Feet | Polished Lacquered",
+  "desc": "De la línea Uni Notte de Cappellini. Cajonera de 4 cajones sobre patas, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 0.65 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS1M-OP",
+  "nombre": "Uni System | Wall Unit L 90 cm | H 40 cm, 2 Drawers | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 2 cajones, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 0.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS1M-LL",
+  "nombre": "Uni System | Wall Unit L 90 cm | H 40 cm, 2 Drawers | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 2 cajones, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 0.40 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS11MOP",
+  "nombre": "Uni System | Wall Unit L 90 cm | H 70 cm, 1 Left-Hand Door, 1 Glass Shelf | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 1 puerta con apertura izquierda y 1 entrepaño de cristal, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS11MLL",
+  "nombre": "Uni System | Wall Unit L 90 cm | H 70 cm, 1 Left-Hand Door, 1 Glass Shelf | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 1 puerta con apertura izquierda y 1 entrepaño de cristal, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS12MOP",
+  "nombre": "Uni System | Wall Unit L 90 cm | H 70 cm, 1 Right-Hand Door, 1 Glass Shelf | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 1 puerta con apertura derecha y 1 entrepaño de cristal, acabado laqueado mate.\nDimensiones: 0.90 × 0.46 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS12MLL",
+  "nombre": "Uni System | Wall Unit L 90 cm | H 70 cm, 1 Right-Hand Door, 1 Glass Shelf | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 1 puerta con apertura derecha y 1 entrepaño de cristal, acabado laqueado brillante.\nDimensiones: 0.90 × 0.46 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS5M-OP",
+  "nombre": "Uni System | Wall Unit L 180 cm | H 52 cm, 2 Doors, 2 Glass Shelves | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 2 puertas con 2 entrepaños de cristal, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 0.52 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS5M-LL",
+  "nombre": "Uni System | Wall Unit L 180 cm | H 52 cm, 2 Doors, 2 Glass Shelves | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 2 puertas con 2 entrepaños de cristal, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 0.52 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS10MOP",
+  "nombre": "Uni System | Wall Unit L 180 cm | H 70 cm, 2 Doors, 2 Glass Shelves | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 2 puertas con 2 entrepaños de cristal, acabado laqueado mate.\nDimensiones: 1.80 × 0.46 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS10MLL",
+  "nombre": "Uni System | Wall Unit L 180 cm | H 70 cm, 2 Doors, 2 Glass Shelves | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 2 puertas con 2 entrepaños de cristal, acabado laqueado brillante.\nDimensiones: 1.80 × 0.46 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS2M-OP",
+  "nombre": "Uni System | Wall Unit L 270 cm | H 34 cm, 3 Drawers, 1 Internal Drawer | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 3 cajones con 1 cajón interior, acabado laqueado mate.\nDimensiones: 2.70 × 0.46 m | 0.34 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS2M-LL",
+  "nombre": "Uni System | Wall Unit L 270 cm | H 34 cm, 3 Drawers, 1 Internal Drawer | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 3 cajones con 1 cajón interior, acabado laqueado brillante.\nDimensiones: 2.70 × 0.46 m | 0.34 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS6M-OP",
+  "nombre": "Uni System | Wall Unit L 270 cm | H 50 cm, 3 Doors, 3 Glass Shelves | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 3 puertas con 3 entrepaños de cristal, acabado laqueado mate.\nDimensiones: 2.70 × 0.46 m | 0.50 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNS6M-LL",
+  "nombre": "Uni System | Wall Unit L 270 cm | H 50 cm, 3 Doors, 3 Glass Shelves | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Gabinete de pared de 3 puertas con 3 entrepaños de cristal, acabado laqueado brillante.\nDimensiones: 2.70 × 0.46 m | 0.50 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM1-OP",
+  "nombre": "Uni System | Shelf | L 90 cm | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared, acabado laqueado mate.\nDimensiones: 0.90 × 0.28 m | 0.18 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM1-LL",
+  "nombre": "Uni System | Shelf | L 90 cm | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared, acabado laqueado brillante.\nDimensiones: 0.90 × 0.28 m | 0.18 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM2-OP",
+  "nombre": "Uni System | Shelf | L 180 cm | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared, acabado laqueado mate.\nDimensiones: 1.80 × 0.28 m | 0.18 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM2-LL",
+  "nombre": "Uni System | Shelf | L 180 cm | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared, acabado laqueado brillante.\nDimensiones: 1.80 × 0.28 m | 0.18 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM3-OP",
+  "nombre": "Uni System | Shelf | L 270 cm | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared, acabado laqueado mate.\nDimensiones: 2.70 × 0.28 m | 0.18 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM3-LL",
+  "nombre": "Uni System | Shelf | L 270 cm | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared, acabado laqueado brillante.\nDimensiones: 2.70 × 0.28 m | 0.18 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM4-OP",
+  "nombre": "Uni System | Shelf 45.5 cm, Thickness 4 cm | Per Linear Metre | Mat Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared de 4 cm de espesor y 0.46 m de fondo, acabado laqueado mate. Precio por metro lineal.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "UNSM4-LL",
+  "nombre": "Uni System | Shelf 45.5 cm, Thickness 4 cm | Per Linear Metre | Polished Lacquered",
+  "desc": "De la línea Uni System de Cappellini. Repisa de pared de 4 cm de espesor y 0.46 m de fondo, acabado laqueado brillante. Precio por metro lineal.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-160-E",
+  "nombre": "Bed | Upholstered Bed | 163 x 221 cm | Gdo E",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado E, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.63 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-160-F",
+  "nombre": "Bed | Upholstered Bed | 163 x 221 cm | Gdo F",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado F, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.63 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-160-L",
+  "nombre": "Bed | Upholstered Bed | 163 x 221 cm | Gdo L",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado L, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.63 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-160-O",
+  "nombre": "Bed | Upholstered Bed | 163 x 221 cm | Gdo O",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado O, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.63 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-160-Y",
+  "nombre": "Bed | Upholstered Bed | 163 x 221 cm | Gdo Y",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en piel grado Y, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.63 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-170-E",
+  "nombre": "Bed | Upholstered Bed | 173 x 221 cm | Gdo E",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado E, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.73 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-170-F",
+  "nombre": "Bed | Upholstered Bed | 173 x 221 cm | Gdo F",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado F, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.73 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-170-L",
+  "nombre": "Bed | Upholstered Bed | 173 x 221 cm | Gdo L",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado L, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.73 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-170-O",
+  "nombre": "Bed | Upholstered Bed | 173 x 221 cm | Gdo O",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado O, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.73 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-170-Y",
+  "nombre": "Bed | Upholstered Bed | 173 x 221 cm | Gdo Y",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en piel grado Y, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.73 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-180-E",
+  "nombre": "Bed | Upholstered Bed | 183 x 221 cm | Gdo E",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado E, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.83 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-180-F",
+  "nombre": "Bed | Upholstered Bed | 183 x 221 cm | Gdo F",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado F, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.83 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-180-L",
+  "nombre": "Bed | Upholstered Bed | 183 x 221 cm | Gdo L",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado L, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.83 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-180-O",
+  "nombre": "Bed | Upholstered Bed | 183 x 221 cm | Gdo O",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado O, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.83 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-180-Y",
+  "nombre": "Bed | Upholstered Bed | 183 x 221 cm | Gdo Y",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en piel grado Y, con cabecera integrada; sobre base de aluminio.\nDimensiones: 1.83 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-200-E",
+  "nombre": "Bed | Upholstered Bed | 203 x 221 cm | Gdo E",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado E, con cabecera integrada; sobre base de aluminio.\nDimensiones: 2.03 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-200-F",
+  "nombre": "Bed | Upholstered Bed | 203 x 221 cm | Gdo F",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado F, con cabecera integrada; sobre base de aluminio.\nDimensiones: 2.03 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-200-L",
+  "nombre": "Bed | Upholstered Bed | 203 x 221 cm | Gdo L",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado L, con cabecera integrada; sobre base de aluminio.\nDimensiones: 2.03 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-200-O",
+  "nombre": "Bed | Upholstered Bed | 203 x 221 cm | Gdo O",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en tela grado O, con cabecera integrada; sobre base de aluminio.\nDimensiones: 2.03 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "NB-200-Y",
+  "nombre": "Bed | Upholstered Bed | 203 x 221 cm | Gdo Y",
+  "desc": "De la línea Bed de Cappellini. Cama tapizada en piel grado Y, con cabecera integrada; sobre base de aluminio.\nDimensiones: 2.03 × 2.21 m | 0.87 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2001A",
+  "nombre": "Arya Vase | Blown-Glass Vase | Small Ø 18 cm H 22 cm",
+  "desc": "De la línea Arya Vase de Cappellini. Florero pequeño de cristal soplado.\nDimensiones: Ø0.18 m × 0.22 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2001B",
+  "nombre": "Arya Vase | Blown-Glass Vase | Medium Ø 27 cm H 35 cm",
+  "desc": "De la línea Arya Vase de Cappellini. Florero mediano de cristal soplado.\nDimensiones: Ø0.27 m × 0.35 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2001C",
+  "nombre": "Arya Vase | Blown-Glass Vase | Large Ø 32 cm H 50 cm",
+  "desc": "De la línea Arya Vase de Cappellini. Florero grande de cristal soplado.\nDimensiones: Ø0.32 m × 0.50 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-1801",
+  "nombre": "Diavoletti Family | Ceramic Vase | Red Little Devil",
+  "desc": "De la línea Diavoletti Family de Cappellini. Florero de cerámica inspirado en los ídolos de la civilización cicládica, modelo diablito rojo.\nDimensiones: 0.19 × 0.15 m | 0.38 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-1802",
+  "nombre": "Diavoletti Family | Ceramic Vase | Pink Little Devil",
+  "desc": "De la línea Diavoletti Family de Cappellini. Florero de cerámica inspirado en los ídolos de la civilización cicládica, modelo diablito rosa.\nDimensiones: 0.24 × 0.13 m | 0.31 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-1803",
+  "nombre": "Diavoletti Family | Ceramic Vase | Yellow Baby Little Devil",
+  "desc": "De la línea Diavoletti Family de Cappellini. Florero de cerámica inspirado en los ídolos de la civilización cicládica, modelo diablito bebé amarillo.\nDimensiones: 0.20 × 0.10 m | 0.26 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-9918",
+  "nombre": "Monofiore | Polycarbonate Vase",
+  "desc": "De la línea Monofiore de Cappellini. Florero de policarbonato.\nDimensiones: Ø0.15 m × 0.21 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2502",
+  "nombre": "TassTumu | Set of 4 Matt Ceramic Vases",
+  "desc": "De la línea TassTumu de Cappellini. Juego de 4 floreros de cerámica con acabado mate: horizontal pequeño, horizontal grande, vertical pequeño y vertical grande.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2101A",
+  "nombre": "Trace | Ceramic Bowl | Ø 32.5 cm",
+  "desc": "De la línea Trace de Cappellini. Cuenco de cerámica con textura cuadriculada.\nDimensiones: Ø0.33 m × 0.13 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2101B",
+  "nombre": "Trace | Ceramic Large Vase | Ø 29.5 cm",
+  "desc": "De la línea Trace de Cappellini. Florero grande de cerámica con textura cuadriculada.\nDimensiones: Ø0.30 m × 0.37 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2101C",
+  "nombre": "Trace | Ceramic Tall Vase | Ø 20 cm",
+  "desc": "De la línea Trace de Cappellini. Florero alto de cerámica con textura cuadriculada.\nDimensiones: Ø0.20 m × 0.49 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2101D",
+  "nombre": "Trace | Ceramic Small Vase | Ø 17 cm",
+  "desc": "De la línea Trace de Cappellini. Florero pequeño de cerámica con textura cuadriculada.\nDimensiones: Ø0.17 m × 0.24 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-9208B",
+  "nombre": "Cross | Magnetically Closed Painted Metal Container",
+  "desc": "De la línea Cross de Cappellini. Contenedor de pared en forma de cruz, de metal pintado, con cierre magnético.\nDimensiones: 0.44 × 0.16 m | 0.45 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PO-2501",
+  "nombre": "9217 EraOra | Anodised Aluminium Wall Clock",
+  "desc": "De la línea 9217 EraOra de Cappellini. Reloj de pared en aluminio anodizado.\nDimensiones: Ø0.30 m × 0.35 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "MI-1",
+  "nombre": "Mirror | Double-Sided Metal Mirror with Adjustable Tilt",
+  "desc": "De la línea Mirror de Cappellini. Espejo de piso de doble vista con estructura metálica e inclinación ajustable.\nDimensiones: 0.46 × 0.19 m | 1.52 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC1S",
+  "nombre": "A-Punti Collection | Flat-Weave Jute Rug | 300 x 200 cm",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de yute de tejido plano.\nDimensiones: 3.00 × 2.00 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC1L",
+  "nombre": "A-Punti Collection | Flat-Weave Jute Rug | 400 x 300 cm",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de yute de tejido plano.\nDimensiones: 4.00 × 3.00 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC2S",
+  "nombre": "A-Punti Collection | Flat-Weave Wool Rug | 300 x 200 cm",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de lana de tejido plano.\nDimensiones: 3.00 × 2.00 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC2L",
+  "nombre": "A-Punti Collection | Flat-Weave Wool Rug | 400 x 300 cm",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de lana de tejido plano.\nDimensiones: 4.00 × 3.00 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC3",
+  "nombre": "A-Punti Collection | Hand-Tufted Wool and Viscose Rug | Chess Game",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de lana y viscosa tejido a mano (tufting), con diseño juego de ajedrez.\nDimensiones: 1.40 × 0.80 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC4",
+  "nombre": "A-Punti Collection | Hand-Tufted Wool and Viscose Rug | Poems",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de lana y viscosa tejido a mano (tufting), con diseño poemas.\nDimensiones: 1.40 × 0.80 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC5",
+  "nombre": "A-Punti Collection | Hand-Tufted Wool and Viscose Rug | Peaceful Landscape",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de lana y viscosa tejido a mano (tufting), con diseño paisaje apacible.\nDimensiones: 1.40 × 0.80 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "CFC6",
+  "nombre": "A-Punti Collection | Hand-Tufted Wool and Viscose Rug | Little Devil",
+  "desc": "De la línea A-Punti Collection de Cappellini. Tapete de lana y viscosa tejido a mano (tufting), con diseño diablito.\nDimensiones: 1.40 × 0.80 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "HG-2",
+  "nombre": "Hangman | Coat Stand | 150 x 53 cm",
+  "desc": "De la línea Hangman de Cappellini. Perchero de piso en acero inoxidable.\nDimensiones: 1.50 × 0.53 m | 1.60 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "POH",
+  "nombre": "POH - Patchwork Oval Hemisphere | Numbered-Edition Bench | 233 x 50 cm",
+  "desc": "De la línea Patchwork Oval Hemisphere de Cappellini. Banca de edición numerada, ovalada, de piezas de madera recubiertas en madera maciza de nogal americano natural.\nDimensiones: 2.33 × 0.50 m | 0.34 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "PC-21",
+  "nombre": "Steel Pipe Drink Trolley | Trolley on Castors | 82 x 41.5 cm",
+  "desc": "De la línea Steel Pipe Drink Trolley de Cappellini. Carrito con rodajas, estructura metálica y entrepaños de laminado de alto espesor.\nDimensiones: 0.82 × 0.42 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TM-1E",
+  "nombre": "Thinking Man's Chair Lido | Painted Metal Armchair",
+  "desc": "De la línea Thinking Man's Chair Lido de Cappellini. Sillón de metal pintado. Uso exterior.\nDimensiones: 0.64 × 0.96 m | 0.70 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "TM-1EH",
+  "nombre": "Thinking Man's Chair Lido | Protective Cover for Armchair",
+  "desc": "De la línea Thinking Man's Chair Lido de Cappellini. Funda de protección contra la intemperie para sillón.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-5E",
+  "nombre": "Vendicari Lido | Chair 54 x 68 cm",
+  "desc": "De la línea Vendicari Lido de Cappellini. Silla con estructura de aluminio pintado. Uso exterior.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-5EH",
+  "nombre": "Vendicari Lido | Protective Cover for Chair",
+  "desc": "De la línea Vendicari Lido de Cappellini. Funda de protección contra la intemperie para silla.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-1E",
+  "nombre": "Vendicari Lido | Armchair 63.5 x 101 cm",
+  "desc": "De la línea Vendicari Lido de Cappellini. Sillón con estructura de aluminio pintado. Uso exterior.\nDimensiones: 0.64 × 1.01 m | 0.82 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-1EH",
+  "nombre": "Vendicari Lido | Protective Cover for Armchair",
+  "desc": "De la línea Vendicari Lido de Cappellini. Funda de protección contra la intemperie para sillón.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-3E",
+  "nombre": "Vendicari Lido | Table | 188 x 103 cm",
+  "desc": "De la línea Vendicari Lido de Cappellini. Mesa con cubierta rectangular de aluminio; sobre base de acero inoxidable AISI 304. Uso exterior.\nDimensiones: 1.88 × 1.03 m | 0.75 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-3EH",
+  "nombre": "Vendicari Lido | Protective Cover for Table | 188 x 103 cm",
+  "desc": "De la línea Vendicari Lido de Cappellini. Funda de protección contra la intemperie para mesa de 1.88 × 1.03 m.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-4E",
+  "nombre": "Vendicari Lido | Table | 259 x 103 cm",
+  "desc": "De la línea Vendicari Lido de Cappellini. Mesa con cubierta rectangular de aluminio; sobre base de acero inoxidable AISI 304. Uso exterior.\nDimensiones: 2.59 × 1.03 m | 0.75 m de alto.",
+  "sc": "CAPP"
+ },
+ {
+  "clave": "VN-4EH",
+  "nombre": "Vendicari Lido | Protective Cover for Table | 259 x 103 cm",
+  "desc": "De la línea Vendicari Lido de Cappellini. Funda de protección contra la intemperie para mesa de 2.59 × 1.03 m.",
+  "sc": "CAPP"
+ }
+]
