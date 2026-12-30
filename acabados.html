@@ -609,7 +609,7 @@ body,.main{background:#fff}
 /* aviso de lista cargada en Cerulean (portada) */
 .home-card .hc-cer{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;color:#006B66;margin:2px 0 8px}
 .home-card .hc-cer-ic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#006B66;color:#fff;font-size:.65rem;line-height:1}
-</style><style id="aviso-css">.card.descont .card-img img{opacity:.45;filter:grayscale(1)}.card.descont .nombre{text-decoration:line-through;color:#4D6171}.av-nota{margin-top:6px;font-size:.72rem;line-height:1.35;font-weight:600;color:#E51938}.av-nota.nuevo{color:#006B66}.av-nota.cond{color:#001D34}</style><style id="subg-css">.grid > .subg{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:30px 0 6px;padding:10px 16px;background:#4D6171;color:#fff;border-radius:3px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}.grid > .subg:first-child{margin-top:4px}.grid > .subg b{color:#fff;font-weight:700}.grid > .subg span{margin-left:auto;font-weight:400;letter-spacing:.02em;text-transform:none;opacity:.85}.grid > .subg.vacio{display:none}.main.tableview .grid > .subg{display:none}</style></head>
+</style><style id="aviso-css">.card.descont .card-img img{opacity:.45;filter:grayscale(1)}.card.descont .nombre{text-decoration:line-through;color:#4D6171}.av-nota{margin-top:6px;font-size:.72rem;line-height:1.35;font-weight:600;color:#E51938}.av-nota.nuevo{color:#006B66}.av-nota.cond{color:#001D34}</style><style id="subg-css">.grid > .subg{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:30px 0 6px;padding:10px 16px;background:#4D6171;color:#fff;border-radius:3px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}.grid > .subg:first-child{margin-top:4px}.grid > .subg b{color:#fff;font-weight:700}.grid > .subg span{margin-left:auto;font-weight:400;letter-spacing:.02em;text-transform:none;opacity:.85}.grid > .subg.vacio{display:none}.main.tableview .grid > .subg{display:none}</style><style id="esp-css">#g-forma .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}#g-forma .card-img{height:210px!important;padding:12px 12px 4px!important}#g-forma .card-img img{max-height:196px!important;width:100%;object-fit:cover;border:1px solid #BFC6CC}#g-forma .nombre{font-size:1rem!important}#g-forma .dims{font-size:.72rem!important;line-height:1.4}.esp{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 6px}.esp-l{width:100%;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#4D6171;font-weight:600}.mm{display:inline-block;padding:4px 9px;border-radius:3px;font-size:.82rem;font-weight:700;line-height:1;border:1.5px solid #001D34}.mm.on{background:#001D34;color:#fff}.mm.off{border-color:#BFC6CC;color:#BFC6CC;text-decoration:line-through;font-weight:500}.mm.mdf{background:#004A78;border-color:#004A78;color:#fff}.mm.nd{border-color:#E51938;color:#E51938;font-size:.72rem}.esp-ley{margin:0 0 14px;padding:10px 14px;background:#F2EFDE;border-left:4px solid #001D34;font-size:.8rem;color:#001D34;line-height:1.5}.esp-ley .mm{font-size:.7rem;padding:2px 6px;margin:0 2px}</style></head>
 <body>
 <header class="masthead hw26">
   <div class="hw-util"><div class="hw-util-l"><a class="hw-tab" href="index.html">Catálogos de Proveedores</a><a class="hw-tab" href="https://claude.ai/artifact/VUAyMPupePWpr486zVaUw2" target="_blank" rel="noopener">Entrada de Proyecto</a></div><div class="hw-util-r"><span>Haworth by Papsa</span></div></div>
@@ -5756,6 +5756,7 @@ body,.main{background:#fff}
     </div>
     <div class="prov-group" id="g-forma" data-prov="forma">
       <div class="prov-group-head"><h2>Forma</h2><span>170 acabados</span><a href="forma.html">Ver catálogo de productos →</a></div>
+    <div class="esp-ley"><!--esp-ley--><b>Espesores de melamina:</b> cada acabado muestra los espesores en que se surte. <span class="mm on">16 mm</span> disponible · <span class="mm off">19 mm</span> no se surte en ese acabado · <span class="mm mdf">MDF 15 mm</span> solo en MDF · <span class="mm nd">Consultar</span> sin dato en la lista. Confirma el espesor antes de cotizar cubiertas y muebles.</div>
     <div class="section" id="forma--FORMA_ACABADOS_DE_MADERA_GRADO_A" data-mat="madera" data-label="Forma" data-proveedor="FORMA">
       <div class="section-header" style="background:#006B66">
         <span class="section-title">Acabados de Madera — Grado A</span>
@@ -5768,7 +5769,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. A</span>
             <div class="nombre">Blanco Frosty</div>
             <div class="clave">16606-65<button class="cp" data-clave="16606-65" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-3173-65" class="card" data-pg="1">
@@ -5777,7 +5779,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. A</span>
             <div class="nombre">Blanco Absoluto</div>
             <div class="clave">3173-65<button class="cp" data-clave="3173-65" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW  RW PEARL WHITE</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW  RW PEARL WHITE--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson RW PEARL WHITE</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
       </div>
@@ -5795,7 +5798,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Nogal Britanico</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i770" class="card" data-pg="2">
@@ -5804,7 +5808,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Roble Santana</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-16726" class="card" data-pg="2">
@@ -5813,7 +5818,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Nogal Urbano</div>
             <div class="clave">16726<button class="cp" data-clave="16726" title="Copiar clave">⧉</button></div>
-            <div class="dims">Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RWNOGAL</div>
+            <!--d0:Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RWNOGAL--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson NOGAL</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm nd">Espesor: consultar</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-16709-60" class="card" data-pg="2">
@@ -5822,7 +5828,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Fresno Bruma</div>
             <div class="clave">16709-60<button class="cp" data-clave="16709-60" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en 16mm 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en 16mm 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-16737" class="card" data-pg="2">
@@ -5831,7 +5838,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Roble Merida</div>
             <div class="clave">16737<button class="cp" data-clave="16737" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-16716-60" class="card" data-pg="2">
@@ -5840,7 +5848,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Nebraska</div>
             <div class="clave">16716-60<button class="cp" data-clave="16716-60" title="Copiar clave">⧉</button></div>
-            <div class="dims">Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm nd">Espesor: consultar</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-16723" class="card" data-pg="2">
@@ -5849,7 +5858,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Nogal Neo</div>
             <div class="clave">16723<button class="cp" data-clave="16723" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en 16mm 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i776" class="card" data-pg="2">
@@ -5858,7 +5868,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Ebano Indi</div>
             
-            <div class="dims">Disponible en 16mm, 19mm, 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en 16mm, 19mm, 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i777" class="card" data-pg="2">
@@ -5867,7 +5878,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Monarca</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i778" class="card" data-pg="2">
@@ -5876,7 +5888,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Metropolitan</div>
             
-            <div class="dims">Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm nd">Espesor: consultar</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-16752" class="card" data-pg="2">
@@ -5885,7 +5898,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Laricina Siberia</div>
             <div class="clave">16752<button class="cp" data-clave="16752" title="Copiar clave">⧉</button></div>
-            <div class="dims">Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm nd">Espesor: consultar</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i780" class="card" data-pg="2">
@@ -5894,7 +5908,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Encino Polar</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i781" class="card" data-pg="3">
@@ -5903,7 +5918,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Durango</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i782" class="card" data-pg="3">
@@ -5912,7 +5928,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Precompuesto Ceniza</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-3147-65" class="card" data-pg="3">
@@ -5921,7 +5938,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Wengue</div>
             <div class="clave">3147-65<button class="cp" data-clave="3147-65" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW Wengue M</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera · Contratipo RW Wengue M--><div class="dims">Melamina PBO · cubiertas y muebles de madera · Contratipo Ralph Wilson Wengue M</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i784" class="card" data-pg="3">
@@ -5930,7 +5948,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Malta</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i785" class="card" data-pg="3">
@@ -5939,7 +5958,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Anahuac</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i786" class="card" data-pg="3">
@@ -5948,7 +5968,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Latte</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i787" class="card" data-pg="3">
@@ -5957,7 +5978,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Dakota</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i788" class="card" data-pg="3">
@@ -5966,7 +5988,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Chardonnay</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i789" class="card" data-pg="3">
@@ -5975,7 +5998,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Rioja</div>
             
-            <div class="dims">Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i790" class="card" data-pg="4">
@@ -5984,7 +6008,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Citrus Orange</div>
             
-            <div class="dims">Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm nd">Espesor: consultar</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i791" class="card" data-pg="4">
@@ -5993,7 +6018,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Oporto</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i792" class="card" data-pg="4">
@@ -6002,7 +6028,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Espiga</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i793" class="card" data-pg="4">
@@ -6011,7 +6038,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Citrus Orange</div>
             
-            <div class="dims">Panel Melaminico PBO para Cubiertas y Muebles De Madera</div>
+            <!--d0:Panel Melaminico PBO para Cubiertas y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm nd">Espesor: consultar</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-0103" class="card" data-pg="5">
@@ -6020,7 +6048,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Gris Oxford</div>
             <div class="clave">0103<button class="cp" data-clave="0103" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-3195-65" class="card" data-pg="5">
@@ -6029,7 +6058,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Negro Solid Black</div>
             <div class="clave">3195-65<button class="cp" data-clave="3195-65" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 12mm, 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW</div>
+            <!--d0:Disponible en Textura NEOMATT 12mm, 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">12 mm</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-3155-65" class="card" data-pg="5">
@@ -6038,7 +6068,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Gris</div>
             <div class="clave">3155-65<button class="cp" data-clave="3155-65" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW Gris MA</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW Gris MA--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson Gris MA</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-D96-60" class="card" data-pg="5">
@@ -6047,7 +6078,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Visón</div>
             <div class="clave">D96-60<button class="cp" data-clave="D96-60" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW Shadow D96-60</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW Shadow D96-60--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson Shadow D96-60</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i798" class="card" data-pg="5">
@@ -6056,7 +6088,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Zafiro</div>
             
-            <div class="dims">Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-3159-65" class="card" data-pg="5">
@@ -6065,7 +6098,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Gris Claro</div>
             <div class="clave">3159-65<button class="cp" data-clave="3159-65" title="Copiar clave">⧉</button></div>
-            <div class="dims">Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW PLATINUM</div>
+            <!--d0:Disponible en Textura NEOMATT 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera · Contratipo RW PLATINUM--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera · Contratipo Ralph Wilson PLATINUM</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i800" class="card" data-pg="5">
@@ -6108,7 +6142,9 @@ body,.main{background:#fff}
             
             
             
-            <div class="dims">Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            
+            <!--d0:Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
             <div class="av-nota cond">Tiempo de entrega 10 a 12 semanas · pedido mínimo equivalente a 50 cubiertas laminadas.</div>
           </div>
         </div>
@@ -6118,7 +6154,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Terra</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i802" class="card" data-pg="5">
@@ -6127,7 +6164,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Jade</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i803" class="card" data-pg="5">
@@ -6170,7 +6208,9 @@ body,.main{background:#fff}
             
             
             
-            <div class="dims">Disponible en Textura NEOMATT 16mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            
+            <!--d0:Disponible en Textura NEOMATT 16mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
             <div class="av-nota cond">Tiempo de entrega 10 a 12 semanas · pedido mínimo equivalente a 50 cubiertas laminadas.</div>
           </div>
         </div>
@@ -6180,7 +6220,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Cairo</div>
             
-            <div class="dims">Disponible en 16mm y 19mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm y 19mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i805" class="card" data-pg="6">
@@ -6223,7 +6264,9 @@ body,.main{background:#fff}
             
             
             
-            <div class="dims">Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            
+            <!--d0:Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
             <div class="av-nota cond">Tiempo de entrega 10 a 12 semanas · pedido mínimo equivalente a 50 cubiertas laminadas.</div>
           </div>
         </div>
@@ -6233,7 +6276,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Copal</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i807" class="card" data-pg="6">
@@ -6276,7 +6320,9 @@ body,.main{background:#fff}
             
             
             
-            <div class="dims">Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            
+            <!--d0:Disponible en Textura NEOMATT 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Neomatt · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
             <div class="av-nota cond">Tiempo de entrega 10 a 12 semanas · pedido mínimo equivalente a 50 cubiertas laminadas.</div>
           </div>
         </div>
@@ -6286,7 +6332,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Filigrana</div>
             
-            <div class="dims">Disponible en MDF 15mm y 18mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en MDF 15mm y 18mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">MDF melamínico · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm mdf">MDF 15 mm</span><span class="mm mdf">MDF 18 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i809" class="card" data-pg="6">
@@ -6295,7 +6342,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Sisal</div>
             
-            <div class="dims">Disponible en MDF 15mm y 18mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en MDF 15mm y 18mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">MDF melamínico · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm mdf">MDF 15 mm</span><span class="mm mdf">MDF 18 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i810" class="card" data-pg="6">
@@ -6304,7 +6352,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Ambar</div>
             
-            <div class="dims">Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en 16mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm off">19 mm</span><span class="mm off">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i811" class="card" data-pg="6">
@@ -6313,7 +6362,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Wengué</div>
             
-            <div class="dims">Disponible en Textura FORESTA 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en Textura FORESTA 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Foresta · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i812" class="card" data-pg="6">
@@ -6322,7 +6372,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Cerezo</div>
             
-            <div class="dims">Disponible en Textura FORESTA 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en Textura FORESTA 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Foresta · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
         <div id="forma--p-i813" class="card" data-pg="6">
@@ -6331,7 +6382,8 @@ body,.main{background:#fff}
             <span class="grupo-badge grupo-acab">GR. B</span>
             <div class="nombre">Negro Forest</div>
             
-            <div class="dims">Disponible en Textura FORESTA 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera</div>
+            <!--d0:Disponible en Textura FORESTA 16mm, 19mm y 28mm · Panel Melaminico PBO para Cubiertas Y Muebles De Madera--><div class="dims">Melamina PBO · textura Foresta · cubiertas y muebles de madera</div>
+            <div class="esp"><span class="esp-l">Espesores</span><span class="mm on">16 mm</span><span class="mm on">19 mm</span><span class="mm on">28 mm</span></div><!--/esp-->
           </div>
         </div>
       </div>
